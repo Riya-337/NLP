@@ -1,0 +1,42 @@
+# heavy / regenerable
+artifacts/
+data/raw/
+data/interim/
+data/processed/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# logs and per-run outputs (manifests are small and worth committing; logs are not)
+reports/logs/
+reports/runs/*/preds.npz
+
+# NEVER commit these: they would unblind the study or contain the annotators' raw work in progress
+data/annotations/study/key.json
+data/annotations/study/items_blinded.json
+data/annotations/study/plan.json
+data/annotations/study/labels/
+data/annotations/fresh/labels/
+data/annotations/fresh/docs.json
+# (commit data/annotations/study/codebook.md and codebook.lock.json - the protocol must be public and frozen)
+# (commit data/splits/*.json - they pin the splits)
+
+# machine-translation weights and cache (the ~300 MB model lives in <CRISK_HOME>/mt, outside the repo; fetch with scripts/download_mt.py)
+artifacts
+data/raw
+data/interim
+data/processed
+frontend/node_modules
+frontend/dist
+reports/runs/*/*_flagged.jsonl
+reports/runs/*/*.npz
+.claude/settings.local.json
+.env
+*.log
+
+# local tool configuration (machine-specific paths)
+.claude/
+.pytest_cache/

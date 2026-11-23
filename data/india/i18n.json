@@ -1,0 +1,218 @@
+{
+  "version": "0.1",
+  "note": "Hand-written Simple English and Hindi versions of lens.json and the India cues. Not reviewed by a native speaker or a lawyer. Statute names, section numbers and sources stay in English (they are citations).",
+  "lens_meta": {
+    "simple": {
+      "disclaimer": "These are pointers to read, not legal advice, and not a statement about whether any clause can be enforced. Entries marked 'to verify' were written from general knowledge. You or a lawyer MUST check them against the official text (India Code / Gazette / the judgment) before relying on or quoting them.",
+      "groups": {
+        "consumer": "people buying from or using a company",
+        "employee": "employees and contractors",
+        "b2b": "businesses dealing with each other",
+        "government": "contracts with the Union, a State or a public body"
+      },
+      "status": {"verified-secondary": "checked against a secondary source", "verified-definition": "definition checked", "to-verify": "still to be verified"}
+    },
+    "hi": {
+      "disclaimer": "ये पढ़ने के लिए संकेत हैं, क़ानूनी सलाह नहीं, और इस बारे में कोई कथन नहीं कि कोई शर्त लागू करवाई जा सकती है या नहीं। 'to verify' (जाँचना बाकी) चिह्नित प्रविष्टियाँ सामान्य जानकारी से लिखी गई हैं। उन पर भरोसा करने या उन्हें उद्धृत करने से पहले आपको या किसी वकील को उन्हें आधिकारिक पाठ (India Code / गज़ट / फ़ैसले) से ज़रूर जाँचना चाहिए।",
+      "groups": {
+        "consumer": "कंपनी से ख़रीदने या सेवा लेने वाले उपभोक्ता",
+        "employee": "कर्मचारी और ठेकेदार",
+        "b2b": "आपस में लेन-देन करने वाले व्यवसाय",
+        "government": "केंद्र, राज्य या किसी सार्वजनिक संस्था के साथ अनुबंध"
+      },
+      "status": {"verified-secondary": "द्वितीयक स्रोत से जाँचा गया", "verified-definition": "परिभाषा जाँची गई", "to-verify": "जाँचना बाकी"}
+    }
+  },
+  "lens": {
+    "ica-27": {
+      "simple": {
+        "title": "Rules against stopping you from working",
+        "gist": "The law treats an agreement that stops you from following a lawful trade, job or business as void (of no effect) to that extent. Limits that apply while you work for someone are usually treated differently from limits that apply after the job ends.",
+        "elsewhere": "Some other countries test a ban that applies after the job ends for being reasonable, instead of treating it as void.",
+        "check": "Does the ban apply during the contract or after it? Read s.27 and its exception on India Code."
+      },
+      "hi": {
+        "title": "व्यापार या पेशे पर रोक",
+        "gist": "ऐसा समझौता जो किसी को वैध पेशा, व्यापार या कारोबार करने से रोकता है, उस हद तक शून्य (void) माना जाता है। अनुबंध के दौरान लगी रोक (जैसे नौकरी के समय) को आम तौर पर अनुबंध ख़त्म होने के बाद लगी रोक से अलग देखा जाता है।",
+        "elsewhere": "कुछ दूसरी क़ानूनी व्यवस्थाएँ नौकरी ख़त्म होने के बाद की रोक को शून्य मानने के बजाय यह जाँचती हैं कि वह उचित है या नहीं।",
+        "check": "रोक अनुबंध के दौरान की है या उसके बाद की? धारा 27 और उसका अपवाद India Code पर पढ़ें।"
+      }
+    },
+    "ica-74": {
+      "simple": {
+        "title": "Fixed payments if a deal is broken",
+        "gist": "In India the law does not split \"agreed damages\" from \"penalties\" the way English law does. If a sum is named for breaking the contract, a court awards reasonable compensation up to that amount; the clause is not automatically void.",
+        "elsewhere": "Some countries separate a fair estimate of loss from a penalty and enforce only the first. In India the question is what compensation is reasonable.",
+        "check": "Is the sum a top limit on compensation? Is it fair compared with the likely loss?"
+      },
+      "hi": {
+        "title": "तय हर्जाना और जुर्माना",
+        "gist": "भारतीय क़ानून अंग्रेज़ी क़ानून की तरह 'तय हर्जाने' और 'जुर्माने' के बीच रेखा नहीं खींचता। अगर समझौता तोड़ने पर कोई रकम तय है, तो अदालत उस रकम तक उचित मुआवज़ा देती है; यह धारा अपने-आप शून्य नहीं हो जाती।",
+        "elsewhere": "कुछ व्यवस्थाएँ नुकसान के सही अनुमान और जुर्माने में फ़र्क़ करती हैं और सिर्फ़ पहले को मानती हैं; भारत में सवाल यह है कि उचित मुआवज़ा क्या है।",
+        "check": "क्या तय रकम मुआवज़े की ऊपरी सीमा है? क्या वह संभावित नुकसान के अनुपात में है?"
+      }
+    },
+    "cpa-2-46": {
+      "simple": {
+        "title": "Unfair contracts (for consumers)",
+        "gist": "The Consumer Protection Act, 2019 describes an \"unfair contract\" as one between a seller or service provider and a consumer whose terms greatly change the consumer's rights. The State and National Consumer Commissions can declare such terms null and void. It has been in force since 20 July 2020.",
+        "elsewhere": "Rules like this protect consumers specifically. The same words between two businesses are not tested under this Act.",
+        "check": "Is the other side a \"consumer\"? Read the full list in s.2(46) (for example penalties and unreasonable charges) on India Code."
+      },
+      "hi": {
+        "title": "अनुचित अनुबंध (उपभोक्ता के लिए)",
+        "gist": "उपभोक्ता संरक्षण अधिनियम, 2019 'अनुचित अनुबंध' उसे कहता है जो विक्रेता या सेवा-प्रदाता और उपभोक्ता के बीच हो और जिसकी शर्तें उपभोक्ता के अधिकारों को काफ़ी बदल दें। राज्य और राष्ट्रीय उपभोक्ता आयोग ऐसी शर्तों को शून्य घोषित कर सकते हैं। यह 20 जुलाई 2020 से लागू है।",
+        "elsewhere": "इस तरह के नियम ख़ास तौर पर उपभोक्ताओं की रक्षा करते हैं; दो व्यवसायों के बीच वही शब्द इस अधिनियम के तहत नहीं परखे जाते।",
+        "check": "क्या दूसरा पक्ष 'उपभोक्ता' है? धारा 2(46) की पूरी सूची (जैसे जुर्माने और अनुचित शुल्क) India Code पर पढ़ें।"
+      }
+    },
+    "cpa-forum": {
+      "simple": {
+        "title": "Where a consumer can file a complaint",
+        "gist": "The Act has its own rules on where a consumer can file a complaint, and consumer remedies have been treated as additional to other forums. A clause that sends a consumer to a far-away court or to arbitration should be read against these rules.",
+        "elsewhere": "Between businesses, court and arbitration clauses are usually honoured as written.",
+        "check": "Does the clause limit where a consumer can file? Check current case law on arbitration clauses in consumer contracts."
+      },
+      "hi": {
+        "title": "उपभोक्ता शिकायत कहाँ दर्ज कर सकता है",
+        "gist": "अधिनियम में यह तय करने के अपने नियम हैं कि उपभोक्ता शिकायत कहाँ दर्ज कर सकता है, और उपभोक्ता के उपायों को दूसरे मंचों के अतिरिक्त माना गया है। जो शर्त उपभोक्ता को दूर की अदालत या मध्यस्थता की ओर धकेलती है, उसे इन प्रावधानों के साथ पढ़ना चाहिए।",
+        "elsewhere": "व्यवसायों के बीच अदालत और मध्यस्थता की शर्तें आम तौर पर जैसी लिखी हों वैसी मानी जाती हैं।",
+        "check": "क्या शर्त उपभोक्ता के शिकायत दर्ज करने की जगह को सीमित करती है? उपभोक्ता अनुबंधों में मध्यस्थता की शर्तों पर ताज़ा अदालती फ़ैसले देखें।"
+      }
+    },
+    "arb-act": {
+      "simple": {
+        "title": "Arbitration clauses",
+        "gist": "This Act governs arbitration in India. Three things to read in any clause: the seat, who appoints the arbitrator, and whether one side controls the appointment.",
+        "elsewhere": "Rules and seats outside India raise different questions about how far courts supervise the arbitration.",
+        "check": "Where is the seat? How is the arbitrator appointed? Is one side choosing the arbitrator?"
+      },
+      "hi": {
+        "title": "मध्यस्थता की शर्तें",
+        "gist": "यह अधिनियम भारत में मध्यस्थता को नियंत्रित करता है। किसी भी शर्त में तीन बातें ज़रूर पढ़ें: मध्यस्थता का स्थान (seat), मध्यस्थ की नियुक्ति कौन करता है, और क्या नियुक्ति पर किसी एक पक्ष का नियंत्रण है।",
+        "elsewhere": "भारत से बाहर के संस्थागत नियम और स्थान यह अलग सवाल उठाते हैं कि अदालतें मध्यस्थता की कितनी निगरानी करेंगी।",
+        "check": "मध्यस्थता का स्थान कहाँ है? मध्यस्थ की नियुक्ति कैसे होती है? क्या एक पक्ष ही मध्यस्थ चुन रहा है?"
+      }
+    },
+    "ica-28": {
+      "simple": {
+        "title": "Agreements that limit going to court",
+        "gist": "An agreement that completely stops a person from enforcing their rights through ordinary legal proceedings is void to that extent. Courts have treated a clause that picks one of several courts that already have jurisdiction differently from a clause that shuts out every court.",
+        "elsewhere": "In many other systems, choosing a court in advance is honoured more freely.",
+        "check": "Did the named court already have jurisdiction over the dispute? Does the clause shut out every court?"
+      },
+      "hi": {
+        "title": "अदालत जाने पर रोक लगाने वाले समझौते",
+        "gist": "ऐसा समझौता जो किसी को अपने अधिकारों के लिए सामान्य क़ानूनी कार्यवाही करने से पूरी तरह रोकता है, उस हद तक शून्य (void) है। अदालतों ने उस शर्त को, जो पहले से अधिकार-क्षेत्र रखने वाली कई अदालतों में से एक चुनती है, उस शर्त से अलग माना है जो हर अदालत का दरवाज़ा बंद कर देती है।",
+        "elsewhere": "कई दूसरी व्यवस्थाओं में अदालत पहले से चुन लेने की शर्त को ज़्यादा आसानी से माना जाता है।",
+        "check": "क्या चुनी गई अदालत के पास पहले से इस विवाद का अधिकार-क्षेत्र था? क्या शर्त हर अदालत को बाहर कर देती है?"
+      }
+    },
+    "copyright-19": {
+      "simple": {
+        "title": "Giving away copyright",
+        "gist": "A copyright assignment must be in writing and should say which work, which rights, for how long and for which territory. If the period or territory is not stated, default rules apply.",
+        "elsewhere": "\"Forever, worldwide\" assignments are common elsewhere. Indian law has default limits when the contract is silent.",
+        "check": "Does the clause state the period and the territory? Check the defaults in s.19."
+      },
+      "hi": {
+        "title": "कॉपीराइट सौंपना",
+        "gist": "कॉपीराइट का हस्तांतरण लिखित में होना चाहिए और उसमें कृति, अधिकार, अवधि और क्षेत्र बताए जाने चाहिए; अवधि या क्षेत्र न लिखा हो तो डिफ़ॉल्ट नियम लागू होते हैं।",
+        "elsewhere": "'हमेशा के लिए, पूरी दुनिया में' जैसे हस्तांतरण दूसरी जगहों पर आम हैं; भारतीय क़ानून में अनुबंध चुप हो तो डिफ़ॉल्ट सीमाएँ हैं।",
+        "check": "क्या शर्त में अवधि और क्षेत्र लिखा है? धारा 19 के डिफ़ॉल्ट नियम देखें।"
+      }
+    },
+    "dpdp-2023": {
+      "simple": {
+        "title": "Consent to use of personal data",
+        "gist": "Consent to use your personal data is expected to be free, specific and informed, given by a clear action, with a notice that explains why the data is used. Accepting terms just by using a service, or changing them quietly, should be read against this.",
+        "elsewhere": "Some other countries have similar consent rules with different wording and reach.",
+        "check": "Is there a clear step where you say yes? Does a notice say what data is used and why?"
+      },
+      "hi": {
+        "title": "व्यक्तिगत डेटा के इस्तेमाल की सहमति",
+        "gist": "व्यक्तिगत डेटा के इस्तेमाल की सहमति स्वतंत्र, विशिष्ट और जानकारी पर आधारित होनी चाहिए, किसी साफ़ कदम से दी गई हो, और उसके साथ एक सूचना हो जो बताए कि डेटा किसलिए लिया जा रहा है। सिर्फ़ सेवा इस्तेमाल करने से शर्तें मान लेना, या शर्तें चुपचाप बदल देना, इसके संदर्भ में पढ़ा जाना चाहिए।",
+        "elsewhere": "कुछ दूसरे देशों में भी मिलते-जुलते सहमति नियम हैं, पर शब्दों और दायरे में फ़र्क़ है।",
+        "check": "क्या सहमति देने का कोई साफ़ कदम है? क्या कोई सूचना बताती है कि कौन-सा डेटा और क्यों लिया जा रहा है?"
+      }
+    },
+    "stamp": {
+      "simple": {
+        "title": "Stamp duty",
+        "gist": "Agreements in India are usually subject to stamp duty under central or State law. Until the duty and any penalty are paid, it can affect whether the document can be relied on in proceedings.",
+        "elsewhere": "Stamp duty on private agreements does not exist in every legal system.",
+        "check": "Is the agreement stamped as required in the relevant State?"
+      },
+      "hi": {
+        "title": "स्टाम्प शुल्क",
+        "gist": "भारत में समझौतों पर आम तौर पर केंद्रीय या राज्य क़ानून के तहत स्टाम्प शुल्क लगता है। जब तक शुल्क और कोई जुर्माना चुकाया न जाए, इससे यह प्रभावित हो सकता है कि कार्यवाही में दस्तावेज़ पर भरोसा किया जा सकता है या नहीं।",
+        "elsewhere": "निजी समझौतों पर स्टाम्प शुल्क हर क़ानूनी व्यवस्था में नहीं होता।",
+        "check": "क्या समझौते पर संबंधित राज्य के नियमों के अनुसार स्टाम्प लगा है?"
+      }
+    },
+    "art-299": {
+      "simple": {
+        "title": "Government contracts",
+        "gist": "A contract made for the Union or a State must be expressed in the name of the President or the Governor and signed by authorised people. This matters for agreements with the government or public bodies.",
+        "elsewhere": "Private contracts have no similar formality.",
+        "check": "Is the agreement with a public body? Check who signs it and in whose name."
+      },
+      "hi": {
+        "title": "सरकारी अनुबंध",
+        "gist": "संघ या किसी राज्य की ओर से किया गया अनुबंध राष्ट्रपति या राज्यपाल के नाम से लिखा जाना चाहिए और अधिकृत व्यक्तियों द्वारा निष्पादित होना चाहिए; यह सरकार और सार्वजनिक संस्थाओं के समझौतों पर असर डालता है।",
+        "elsewhere": "निजी अनुबंधों में ऐसी कोई औपचारिकता नहीं होती।",
+        "check": "क्या समझौता किसी सार्वजनिक संस्था के साथ है? देखें कि उस पर कौन हस्ताक्षर करता है और किसके नाम से।"
+      }
+    }
+  },
+  "cues": {
+    "gov_law_india": {
+      "simple": {"title": "Indian law applies", "note": "The contract says Indian law applies."},
+      "hi": {"title": "लागू क़ानून: भारत", "note": "अनुबंध कहता है कि उस पर भारतीय क़ानून लागू होगा।"}
+    },
+    "gov_law_foreign": {
+      "simple": {"title": "Foreign law applies", "note": "The contract says the law of another country or state applies. Check how this fits with Indian courts and where the parties are."},
+      "hi": {"title": "विदेशी क़ानून लागू", "note": "अनुबंध कहता है कि किसी दूसरे देश या राज्य का क़ानून लागू होगा। देखें कि यह भारतीय अदालतों और पक्षों के स्थान के साथ कैसे बैठता है।"}
+    },
+    "courts_india": {
+      "simple": {"title": "One court is named", "note": "Disputes go to the courts of a named Indian place. Check whether that court would normally hear the case anyway and, if you are a consumer, where you could file."},
+      "hi": {"title": "एक अदालत तय की गई", "note": "विवाद एक तय भारतीय जगह की अदालतों में जाएँगे। देखें कि क्या वह अदालत वैसे भी यह मामला सुनती, और उपभोक्ता हों तो आप कहाँ शिकायत दर्ज कर सकते हैं।"}
+    },
+    "arb_act": {
+      "simple": {"title": "Arbitration under the 1996 Act", "note": "The clause names the Arbitration and Conciliation Act, 1996."},
+      "hi": {"title": "1996 के अधिनियम के तहत मध्यस्थता", "note": "शर्त में मध्यस्थता और सुलह अधिनियम, 1996 का नाम है।"}
+    },
+    "arb_seat": {
+      "simple": {"title": "Where arbitration happens", "note": "The clause says where arbitration takes place. The seat decides which courts watch over it."},
+      "hi": {"title": "मध्यस्थता कहाँ होगी", "note": "शर्त बताती है कि मध्यस्थता कहाँ होगी। यह स्थान तय करता है कि कौन-सी अदालतें उसकी निगरानी करेंगी।"}
+    },
+    "arb_one_sided": {
+      "simple": {"title": "One side picks the arbitrator", "note": "One of the sides appoints or names the arbitrator. Check how the appointment works."},
+      "hi": {"title": "एक पक्ष मध्यस्थ चुनता है", "note": "मध्यस्थ की नियुक्ति या नाम एक ही पक्ष तय करता है। देखें कि नियुक्ति की प्रक्रिया कैसे काम करती है।"}
+    },
+    "stamp_duty": {
+      "simple": {"title": "Stamp duty", "note": "The agreement mentions stamp duty or stamping."},
+      "hi": {"title": "स्टाम्प शुल्क", "note": "समझौते में स्टाम्प शुल्क या स्टाम्प लगाने का ज़िक्र है।"}
+    },
+    "gst": {
+      "simple": {"title": "GST and other taxes", "note": "Tax such as GST is mentioned. Who pays it, and is it already in the price?"},
+      "hi": {"title": "जीएसटी और अन्य कर", "note": "जीएसटी जैसे कर का ज़िक्र है। इसे कौन चुकाएगा, और क्या यह कीमत में पहले से शामिल है?"}
+    },
+    "indemnity": {
+      "simple": {"title": "Promise to cover losses", "note": "One side promises to pay back the other side's losses. Check how far it goes, any limit, and any exceptions."},
+      "hi": {"title": "नुकसान की भरपाई का वादा (indemnity)", "note": "एक पक्ष दूसरे पक्ष के नुकसान की भरपाई का वादा करता है। देखें कि यह कहाँ तक जाता है, कोई सीमा है या नहीं, और अपवाद क्या हैं।"}
+    },
+    "force_majeure": {
+      "simple": {"title": "Events outside anyone's control", "note": "Events beyond anyone's control can excuse a side from its duties. Check what is listed and what notice is needed."},
+      "hi": {"title": "नियंत्रण से बाहर की घटनाएँ (force majeure)", "note": "किसी के नियंत्रण से बाहर की घटनाएँ किसी पक्ष को उसकी ज़िम्मेदारी से छूट दे सकती हैं। देखें कि क्या-क्या गिना गया है और कौन-सी सूचना देनी होगी।"}
+    },
+    "liq_delay": {
+      "simple": {"title": "Payment for delay", "note": "A set sum must be paid for delay or breach. Check whether it is a top limit and whether it looks fair."},
+      "hi": {"title": "देरी पर भुगतान", "note": "देरी या समझौता तोड़ने पर एक तय रकम देनी होगी। देखें कि क्या वह ऊपरी सीमा है और क्या वह उचित लगती है।"}
+    },
+    "indian_statute": {
+      "simple": {"title": "An Indian law is named", "note": "The text refers to an Indian law. Read the section it points to."},
+      "hi": {"title": "भारतीय क़ानून का उल्लेख", "note": "पाठ में किसी भारतीय क़ानून का हवाला है। जिस धारा का हवाला है उसे पढ़ें।"}
+    }
+  }
+}

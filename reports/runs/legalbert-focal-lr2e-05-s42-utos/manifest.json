@@ -1,0 +1,50 @@
+{
+ "run_id": "legalbert-focal-lr2e-05-s42-utos",
+ "git_sha": "n/a (not a git repository)",
+ "config": {
+  "train_cfg": {
+   "arch": "legalbert",
+   "lr": 2e-05,
+   "loss": "focal",
+   "max_len": 128,
+   "batch": 16,
+   "accum": 2,
+   "epochs": 20,
+   "patience": 3,
+   "warmup": 0.06,
+   "weight_decay": 0.01,
+   "pos_weight_clip": 50.0,
+   "focal_gamma": 2.0,
+   "seed": 42
+  },
+  "dataset": "unfair_tos"
+ },
+ "libs": {
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.3",
+  "scikit-learn": "1.5.2",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "rapidfuzz": "3.14.5",
+  "spacy": "3.8.18",
+  "textstat": "0.7.13",
+  "tokenizers": "0.20.3",
+  "python": "3.10.0rc2"
+ },
+ "model_version": "15b570cbf88259610b082a167dacc190124f60f6",
+ "seeds": {
+  "python": 42,
+  "numpy": 42,
+  "PYTHONHASHSEED": 42,
+  "torch": 42
+ },
+ "started": "2026-11-06T00:25:47",
+ "metrics": {
+  "macro_f1": 0.7773395900499687,
+  "micro_f1_8": 0.7522388059701492,
+  "micro_f1_empty": 0.9545875810936052,
+  "best_epoch": 5
+ },
+ "wall_clock_s": 607.4
+}

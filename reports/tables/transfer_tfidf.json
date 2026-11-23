@@ -1,0 +1,47 @@
+{
+ "system": "tfidf",
+ "pairs": [
+  {
+   "unfair_label": "Limitation of liability",
+   "cuad_categories": [
+    "Cap On Liability",
+    "Uncapped Liability"
+   ],
+   "cuad_to_utos": {
+    "transfer_auprc": 0.5999422191629805,
+    "in_domain_auprc": 0.7753947544771725,
+    "prevalence": 0.023646546359676415,
+    "lift_transfer": 25.37124068933973,
+    "lift_in_domain": 32.79103606433727
+   },
+   "utos_to_cuad": {
+    "transfer_auprc": 0.4851663448562995,
+    "in_domain_auprc": 0.7089122012568367,
+    "prevalence": 0.005689526893955972,
+    "lift_transfer": 85.27358318170451,
+    "lift_in_domain": 124.5994991270574
+   }
+  },
+  {
+   "unfair_label": "Unilateral termination",
+   "cuad_categories": [
+    "Termination For Convenience"
+   ],
+   "cuad_to_utos": {
+    "transfer_auprc": 0.4851246284462972,
+    "in_domain_auprc": 0.787570767998403,
+    "prevalence": 0.023646546359676415,
+    "lift_transfer": 20.515665208242098,
+    "lift_in_domain": 33.30595326772194
+   },
+   "utos_to_cuad": {
+    "transfer_auprc": 0.25520697752443233,
+    "in_domain_auprc": 0.5364708074217837,
+    "prevalence": 0.0017943892511707296,
+    "lift_transfer": 142.2249812062379,
+    "lift_in_domain": 298.9712555800082
+   }
+  }
+ ],
+ "note": "zero-shot, TF-IDF + logistic regression; unit-level AUPRC; lift = AUPRC / prevalence (random scorer = 1)."
+}

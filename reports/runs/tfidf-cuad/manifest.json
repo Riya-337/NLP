@@ -1,0 +1,30 @@
+{
+ "run_id": "tfidf-cuad",
+ "git_sha": "n/a (not a git repository)",
+ "config": {
+  "system": "tfidf",
+  "dataset": "cuad",
+  "neg_ratio": 10.0
+ },
+ "libs": {
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.3",
+  "scikit-learn": "1.5.2",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "rapidfuzz": "3.14.5",
+  "spacy": "3.8.18",
+  "textstat": "0.7.13",
+  "tokenizers": "0.20.3",
+  "python": "3.10.0rc2"
+ },
+ "model_version": null,
+ "seeds": {},
+ "started": "2026-11-05T23:41:27",
+ "metrics": {
+  "unit_macro_auprc": 0.43881592123970464,
+  "span_mean_aupr": 0.4130004634525809
+ },
+ "wall_clock_s": 209.6
+}

@@ -1,0 +1,360 @@
+{
+ "rule_50": {
+  "all_33_categories": {
+   "n_gold": 8562,
+   "recovery": 1.0,
+   "oracle_iou": 0.9233171088189773
+  },
+  "risk_12_categories": {
+   "n_gold": 4205,
+   "recovery": 1.0,
+   "oracle_iou": 0.9283818608434938
+  },
+  "per_category": {
+   "Most Favored Nation": {
+    "n_gold": 38,
+    "recovery": 1.0,
+    "oracle_iou": 0.9485640799049989
+   },
+   "Non-Compete": {
+    "n_gold": 259,
+    "recovery": 1.0,
+    "oracle_iou": 0.8855944668284402
+   },
+   "Exclusivity": {
+    "n_gold": 410,
+    "recovery": 1.0,
+    "oracle_iou": 0.9302242225527384
+   },
+   "No-Solicit Of Customers": {
+    "n_gold": 58,
+    "recovery": 1.0,
+    "oracle_iou": 0.8297001211840409
+   },
+   "Competitive Restriction Exception": {
+    "n_gold": 125,
+    "recovery": 1.0,
+    "oracle_iou": 0.9170661344466864
+   },
+   "No-Solicit Of Employees": {
+    "n_gold": 91,
+    "recovery": 1.0,
+    "oracle_iou": 0.8957966590967679
+   },
+   "Non-Disparagement": {
+    "n_gold": 65,
+    "recovery": 1.0,
+    "oracle_iou": 0.6990663654370608
+   },
+   "Termination For Convenience": {
+    "n_gold": 246,
+    "recovery": 1.0,
+    "oracle_iou": 0.8747003871655125
+   },
+   "Rofr/Rofo/Rofn": {
+    "n_gold": 367,
+    "recovery": 1.0,
+    "oracle_iou": 0.9297781621522385
+   },
+   "Change Of Control": {
+    "n_gold": 253,
+    "recovery": 1.0,
+    "oracle_iou": 0.891239995690646
+   },
+   "Anti-Assignment": {
+    "n_gold": 654,
+    "recovery": 1.0,
+    "oracle_iou": 0.9303909505619069
+   },
+   "Revenue/Profit Sharing": {
+    "n_gold": 418,
+    "recovery": 1.0,
+    "oracle_iou": 0.9119206545026429
+   },
+   "Price Restrictions": {
+    "n_gold": 27,
+    "recovery": 1.0,
+    "oracle_iou": 0.9265571895746554
+   },
+   "Minimum Commitment": {
+    "n_gold": 424,
+    "recovery": 1.0,
+    "oracle_iou": 0.9102631447765175
+   },
+   "Volume Restriction": {
+    "n_gold": 171,
+    "recovery": 1.0,
+    "oracle_iou": 0.9049916481694749
+   },
+   "Ip Ownership Assignment": {
+    "n_gold": 318,
+    "recovery": 1.0,
+    "oracle_iou": 0.9399723024387513
+   },
+   "Joint Ip Ownership": {
+    "n_gold": 115,
+    "recovery": 1.0,
+    "oracle_iou": 0.8965034198378302
+   },
+   "License Grant": {
+    "n_gold": 777,
+    "recovery": 1.0,
+    "oracle_iou": 0.9391692672423547
+   },
+   "Non-Transferable License": {
+    "n_gold": 298,
+    "recovery": 1.0,
+    "oracle_iou": 0.9147614695584035
+   },
+   "Affiliate License-Licensor": {
+    "n_gold": 69,
+    "recovery": 1.0,
+    "oracle_iou": 0.9473723392105732
+   },
+   "Affiliate License-Licensee": {
+    "n_gold": 115,
+    "recovery": 1.0,
+    "oracle_iou": 0.9558012546267972
+   },
+   "Unlimited/All-You-Can-Eat-License": {
+    "n_gold": 32,
+    "recovery": 1.0,
+    "oracle_iou": 0.7763523869607454
+   },
+   "Irrevocable Or Perpetual License": {
+    "n_gold": 165,
+    "recovery": 1.0,
+    "oracle_iou": 0.9242155317983116
+   },
+   "Source Code Escrow": {
+    "n_gold": 66,
+    "recovery": 1.0,
+    "oracle_iou": 0.9346130997220029
+   },
+   "Post-Termination Services": {
+    "n_gold": 450,
+    "recovery": 1.0,
+    "oracle_iou": 0.9394780115020744
+   },
+   "Audit Rights": {
+    "n_gold": 643,
+    "recovery": 1.0,
+    "oracle_iou": 0.9545712419973056
+   },
+   "Uncapped Liability": {
+    "n_gold": 167,
+    "recovery": 1.0,
+    "oracle_iou": 0.9443652793444475
+   },
+   "Cap On Liability": {
+    "n_gold": 672,
+    "recovery": 1.0,
+    "oracle_iou": 0.9489426289025563
+   },
+   "Liquidated Damages": {
+    "n_gold": 121,
+    "recovery": 1.0,
+    "oracle_iou": 0.9409353173330731
+   },
+   "Warranty Duration": {
+    "n_gold": 176,
+    "recovery": 1.0,
+    "oracle_iou": 0.9428968425601835
+   },
+   "Insurance": {
+    "n_gold": 560,
+    "recovery": 1.0,
+    "oracle_iou": 0.9055435251811551
+   },
+   "Covenant Not To Sue": {
+    "n_gold": 173,
+    "recovery": 1.0,
+    "oracle_iou": 0.9169885163106439
+   },
+   "Third Party Beneficiary": {
+    "n_gold": 39,
+    "recovery": 1.0,
+    "oracle_iou": 0.9103034385253318
+   }
+  }
+ },
+ "rule_30": {
+  "all_33_categories": {
+   "n_gold": 8562,
+   "recovery": 1.0,
+   "oracle_iou": 0.9227814795859016
+  },
+  "risk_12_categories": {
+   "n_gold": 4205,
+   "recovery": 1.0,
+   "oracle_iou": 0.9278015682264972
+  },
+  "per_category": {
+   "Most Favored Nation": {
+    "n_gold": 38,
+    "recovery": 1.0,
+    "oracle_iou": 0.9485640799049989
+   },
+   "Non-Compete": {
+    "n_gold": 259,
+    "recovery": 1.0,
+    "oracle_iou": 0.8844920037760895
+   },
+   "Exclusivity": {
+    "n_gold": 410,
+    "recovery": 1.0,
+    "oracle_iou": 0.9304009420676436
+   },
+   "No-Solicit Of Customers": {
+    "n_gold": 58,
+    "recovery": 1.0,
+    "oracle_iou": 0.8288050991339522
+   },
+   "Competitive Restriction Exception": {
+    "n_gold": 125,
+    "recovery": 1.0,
+    "oracle_iou": 0.9170661344466864
+   },
+   "No-Solicit Of Employees": {
+    "n_gold": 91,
+    "recovery": 1.0,
+    "oracle_iou": 0.8939389154279271
+   },
+   "Non-Disparagement": {
+    "n_gold": 65,
+    "recovery": 1.0,
+    "oracle_iou": 0.6899576147263607
+   },
+   "Termination For Convenience": {
+    "n_gold": 246,
+    "recovery": 1.0,
+    "oracle_iou": 0.8736599808804781
+   },
+   "Rofr/Rofo/Rofn": {
+    "n_gold": 367,
+    "recovery": 1.0,
+    "oracle_iou": 0.929201455809317
+   },
+   "Change Of Control": {
+    "n_gold": 253,
+    "recovery": 1.0,
+    "oracle_iou": 0.8906152012576655
+   },
+   "Anti-Assignment": {
+    "n_gold": 654,
+    "recovery": 1.0,
+    "oracle_iou": 0.9303909505619069
+   },
+   "Revenue/Profit Sharing": {
+    "n_gold": 418,
+    "recovery": 1.0,
+    "oracle_iou": 0.9119934738006419
+   },
+   "Price Restrictions": {
+    "n_gold": 27,
+    "recovery": 1.0,
+    "oracle_iou": 0.9310216334262559
+   },
+   "Minimum Commitment": {
+    "n_gold": 424,
+    "recovery": 1.0,
+    "oracle_iou": 0.9097608516948456
+   },
+   "Volume Restriction": {
+    "n_gold": 171,
+    "recovery": 1.0,
+    "oracle_iou": 0.9049916481694749
+   },
+   "Ip Ownership Assignment": {
+    "n_gold": 318,
+    "recovery": 1.0,
+    "oracle_iou": 0.9385092572517358
+   },
+   "Joint Ip Ownership": {
+    "n_gold": 115,
+    "recovery": 1.0,
+    "oracle_iou": 0.8965034198378302
+   },
+   "License Grant": {
+    "n_gold": 777,
+    "recovery": 1.0,
+    "oracle_iou": 0.9384559129386216
+   },
+   "Non-Transferable License": {
+    "n_gold": 298,
+    "recovery": 1.0,
+    "oracle_iou": 0.9140056484576271
+   },
+   "Affiliate License-Licensor": {
+    "n_gold": 69,
+    "recovery": 1.0,
+    "oracle_iou": 0.9473723392105732
+   },
+   "Affiliate License-Licensee": {
+    "n_gold": 115,
+    "recovery": 1.0,
+    "oracle_iou": 0.9558012546267972
+   },
+   "Unlimited/All-You-Can-Eat-License": {
+    "n_gold": 32,
+    "recovery": 1.0,
+    "oracle_iou": 0.7763523869607454
+   },
+   "Irrevocable Or Perpetual License": {
+    "n_gold": 165,
+    "recovery": 1.0,
+    "oracle_iou": 0.9238865274693074
+   },
+   "Source Code Escrow": {
+    "n_gold": 66,
+    "recovery": 1.0,
+    "oracle_iou": 0.9334311243106174
+   },
+   "Post-Termination Services": {
+    "n_gold": 450,
+    "recovery": 1.0,
+    "oracle_iou": 0.9393409953542986
+   },
+   "Audit Rights": {
+    "n_gold": 643,
+    "recovery": 1.0,
+    "oracle_iou": 0.9543986308616045
+   },
+   "Uncapped Liability": {
+    "n_gold": 167,
+    "recovery": 1.0,
+    "oracle_iou": 0.9434550837346273
+   },
+   "Cap On Liability": {
+    "n_gold": 672,
+    "recovery": 1.0,
+    "oracle_iou": 0.9476373542877587
+   },
+   "Liquidated Damages": {
+    "n_gold": 121,
+    "recovery": 1.0,
+    "oracle_iou": 0.9409793025973595
+   },
+   "Warranty Duration": {
+    "n_gold": 176,
+    "recovery": 1.0,
+    "oracle_iou": 0.9428968425601835
+   },
+   "Insurance": {
+    "n_gold": 560,
+    "recovery": 1.0,
+    "oracle_iou": 0.9056711119468416
+   },
+   "Covenant Not To Sue": {
+    "n_gold": 173,
+    "recovery": 1.0,
+    "oracle_iou": 0.914848610173775
+   },
+   "Third Party Beneficiary": {
+    "n_gold": 39,
+    "recovery": 1.0,
+    "oracle_iou": 0.9103034385253318
+   }
+  }
+ }
+}
