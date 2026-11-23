@@ -260,6 +260,8 @@ sandbox seeded by `scripts/seed_demo_study.py` (which refuses to run against the
 
 ## Licences & data
 
+**This project's own code and text are MIT-licensed (see `LICENSE`).** The MIT licence covers only what is written in this repository: the datasets and the models below keep their own licences, and some are more restrictive (NLLB-200 and, depending on use, the Unfair-ToS annotations). Check each one before reusing or redistributing.
+
 CUAD v1: CC BY 4.0 (The Atticus Project). Unfair-ToS via LexGLUE: check Lippi et al. terms before redistributing
 annotations. Legal-BERT checkpoints: `nlpaueb/*` (CC BY-SA 4.0). Qwen2.5-3B-Instruct: Qwen Research License (research use). Machine translation: Helsinki-NLP `opus-mt-en-hi` is CC-BY-4.0; **NLLB-200 (Meta) weights are CC-BY-NC-4.0, i.e. non-commercial: fine for this college project, not for a product or a paid service**. Neither model is stored in the repository.
 The two sample documents in the app are original texts written for this project.
