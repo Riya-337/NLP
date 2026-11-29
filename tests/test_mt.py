@@ -37,6 +37,12 @@ class FakeEngine:
         return out
 
 
+@pytest.fixture(autouse=True)
+def _no_memory_guard(monkeypatch):
+    """The memory guard looks at the REAL machine; tests that are not about it must not depend on how busy the machine is right now."""
+    monkeypatch.setenv("CRISK_MT_MIN_FREE_MB", "0")
+
+
 @pytest.fixture()
 def cache_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(E, "CACHE_DIR", tmp_path / "mt_cache")
@@ -313,3 +319,99 @@ def test_real_nllb_worker_translates_hindi_and_tamil_with_figures_intact(cache_d
     finally:
         p.close()
     assert not p.alive()
+
+
+# ------------------------------------------------------------------------------------------------- memory guard
+def _spy_registry(monkeypatch):
+    from src.serve.registry import Registry
+
+    made = []
+
+    class Spy(FakeEngine):
+        def __init__(self, spec, **kw):
+            super().__init__()
+            self.spec = spec
+            made.append(spec.key)
+
+    monkeypatch.setattr(E, "MTProcess", Spy)
+    monkeypatch.setattr(E, "is_cached", lambda s: True)
+    return Registry(), made
+
+
+def test_memory_guard_falls_back_to_the_lighter_model_when_the_big_one_does_not_fit(monkeypatch):
+    monkeypatch.delenv("CRISK_MT_MIN_FREE_MB", raising=False)
+    reg, made = _spy_registry(monkeypatch)
+    nllb, marian = E.MODELS["nllb"], E.MODELS["marian-hi"]
+    assert E.memory_needed_mb(nllb) > E.memory_needed_mb(marian) > 0
+    monkeypatch.setattr(E, "available_mb", lambda: 5000)
+    reg.mt("hi")
+    assert made == ["nllb"]  # plenty of room: the better model
+    reg2, made2 = _spy_registry(monkeypatch)
+    monkeypatch.setattr(E, "available_mb", lambda: (E.memory_needed_mb(nllb) + E.memory_needed_mb(marian)) / 2)  # fits Marian, not NLLB
+    eng = reg2.mt("hi")
+    assert made2 == ["marian-hi"] and eng.spec.key == "marian-hi"
+
+
+def test_memory_guard_refuses_clearly_when_nothing_fits_and_when_a_model_was_forced(monkeypatch):
+    monkeypatch.delenv("CRISK_MT_MIN_FREE_MB", raising=False)
+    reg, made = _spy_registry(monkeypatch)
+    monkeypatch.setattr(E, "available_mb", lambda: 300)
+    with pytest.raises(E.MTUnavailable, match=r"Not enough free memory.*300 MB available") as e:
+        reg.mt("hi")
+    assert "Light model" not in str(e.value)  # even the Light model would not fit: do not point at it
+    with pytest.raises(E.MTUnavailable, match="Not enough free memory") as e:
+        reg.mt("ta")
+    assert "Light model" not in str(e.value)  # Tamil has no lighter model at all
+    monkeypatch.setattr(E, "available_mb", lambda: E.memory_needed_mb(E.MODELS["marian-hi"]) - 10)  # even the Light model does not fit
+    with pytest.raises(E.MTUnavailable, match="Not enough free memory") as e:
+        reg.mt("hi", "marian-hi")  # a forced model is never swapped for another one
+    assert "Light model" not in str(e.value)  # ...and the message does not suggest the choice that was already made
+    # forced to the heavy model while the light one would fit: say so
+    monkeypatch.setattr(E, "available_mb", lambda: (E.memory_needed_mb(E.MODELS["nllb"]) + E.memory_needed_mb(E.MODELS["marian-hi"])) / 2)
+    with pytest.raises(E.MTUnavailable, match="Light model needs less memory") as e:
+        reg.mt("hi", "nllb")
+    assert made == []  # a refused request starts nothing
+
+
+def test_memory_guard_does_not_apply_to_a_worker_that_is_already_running_and_can_be_switched_off(monkeypatch):
+    reg, made = _spy_registry(monkeypatch)
+    monkeypatch.setenv("CRISK_MT_MIN_FREE_MB", "0")  # 0 = no guard
+    monkeypatch.setattr(E, "available_mb", lambda: 1)
+    reg.mt("hi")
+    assert made == ["nllb"]
+    monkeypatch.delenv("CRISK_MT_MIN_FREE_MB")
+    reg.mt("hi")  # already resident: no new process, so no memory check
+    assert made == ["nllb"]
+    monkeypatch.setattr(E, "available_mb", lambda: None)  # unknown memory never blocks translation
+    reg3, made3 = _spy_registry(monkeypatch)
+    reg3.mt("hi")
+    assert made3 == ["nllb"]
+
+
+def test_api_reports_when_a_lighter_model_answered(monkeypatch, cache_dir):
+    from fastapi.testclient import TestClient
+
+    from src.serve import app as appmod
+
+    light = FakeEngine()
+    light.spec = E.MODELS["marian-hi"]
+    monkeypatch.setattr(appmod.REGISTRY, "mt", lambda lang, engine=None: light)
+    monkeypatch.setattr(E, "is_cached", lambda s: True)
+    r = TestClient(appmod.app).post("/api/translate", json={"text": "Pay Rs. 500 in 10 days.", "target": "hi"}).json()
+    assert r["note"] == "lighter-model-used-because-memory-is-low"  # the best model for Hindi is NLLB, the answer came from Marian
+    forced = TestClient(appmod.app).post("/api/translate", json={"text": "Pay Rs. 500 in 10 days.", "target": "hi", "engine": "marian-hi"}).json()
+    assert "note" not in forced  # the user asked for Light: nothing to apologise for
+
+
+def test_memory_guard_counts_the_worker_that_is_about_to_be_ended_as_free(monkeypatch):
+    """Switching Light -> Better ends the Light worker first, so its memory must count as available for the check."""
+    monkeypatch.delenv("CRISK_MT_MIN_FREE_MB", raising=False)
+    reg, made = _spy_registry(monkeypatch)
+    nllb, marian = E.MODELS["nllb"], E.MODELS["marian-hi"]
+    monkeypatch.setattr(E, "available_mb", lambda: E.memory_needed_mb(marian) + 1)
+    reg.mt("hi", "marian-hi")
+    assert made == ["marian-hi"]
+    # after Marian is running, the machine has only a little free; NLLB needs more than that, but not more than free + Marian's memory
+    monkeypatch.setattr(E, "available_mb", lambda: E.memory_needed_mb(nllb) - marian.memory_mb + 50)
+    reg.mt("hi", "nllb")
+    assert made == ["marian-hi", "nllb"]

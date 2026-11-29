@@ -86,6 +86,26 @@ export interface Translation {
   cached: boolean;
   missing_numbers: string[];
   appended_facts: string[];
+  /** set by the server when the answer did not come from the model the reader asked for */
+  note?: string;
+}
+export interface GlossaryTerm {
+  id: string;
+  term: string;
+  pattern: string; // a regular expression (no flags) that finds the term in a quote
+  simple: string;
+  hi: string;
+}
+/** What happens to the score when the highlighted words are removed / kept alone (ERASER comprehensiveness / sufficiency). */
+export interface ProbeResult {
+  p_full: number;
+  p_without: number;
+  p_only: number;
+  comp: number;
+  suff: number;
+  threshold: number;
+  flag_survives_removal: boolean;
+  flag_survives_only: boolean;
 }
 export type StreamEvent =
   | {
@@ -127,6 +147,27 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     }).then((r) => json<Translation>(r)),
+  glossary: () => fetch("/api/glossary").then((r) => json<{ terms: GlossaryTerm[] }>(r)),
+  probe: (body: {
+    system: string;
+    profile: string;
+    label: string;
+    unit_text: string;
+    evidence: [number, number][];
+  }) =>
+    fetch("/api/probe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then((r) => json<ProbeResult>(r)),
+  /** Plain JSON GET/POST for the annotation endpoints (their shapes are typed where they are used). */
+  get: <T>(path: string) => fetch(`/api${path}`).then((r) => json<T>(r)),
+  post: <T>(path: string, body: unknown) =>
+    fetch(`/api${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then((r) => json<T>(r)),
   extract: (file: File) => {
     const fd = new FormData();
     fd.append("file", file);

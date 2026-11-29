@@ -120,12 +120,36 @@ class Registry:
             raise mt.MTUnavailable(f"No offline translation model for '{lang}'. Available: {', '.join(mt.supported_languages())}.")
         key = f"mt:{spec.key or spec.code}"  # one worker per MODEL: NLLB serves all its languages from the same process
         with self._lock:
+            if key not in self._objs:
+                # a resident translation worker is about to be ended (one model at a time), so its memory counts as free
+                reclaim = sum(getattr(getattr(o, "spec", None), "memory_mb", 0) or 0 for k, o in self._objs.items() if k.startswith("mt:") and k != key)
+                spec = self._fits_in_memory(mt, lang, engine, spec, reclaim)  # never start a model the machine cannot hold
+                key = f"mt:{spec.key or spec.code}"
             for k in [k for k in self._objs if k.startswith("mt:") and k != key]:
                 self._close(self._objs.pop(k))
             cur = self._objs.get(key)
             if cur is not None and not cur.alive():  # the worker died (timeout, crash): start a fresh one
                 self._close(self._objs.pop(key))
             return self._get(key, lambda: mt.MTProcess(spec, threads=THREADS))
+
+    @staticmethod
+    def _fits_in_memory(mt, lang: str, engine: str | None, spec, reclaim_mb: float = 0.0):
+        """-> the model to start. The best one if it fits in free RAM; else (unless the caller forced a model) the lighter installed one that
+        does; else a clear error. Starting a 2 GB model on a machine with 500 MB free would page everything else out for minutes."""
+        free = mt.available_mb()
+        if free is not None:
+            free += reclaim_mb
+        if free is None or free >= mt.memory_needed_mb(spec):
+            return spec
+        fitting = [a for a in mt.candidates(lang) if a is not spec and mt.is_cached(a) and a.memory_mb < spec.memory_mb and free >= mt.memory_needed_mb(a)]
+        if engine is None and fitting:
+            return fitting[0]
+        # only point at the Light model when it exists for this language and would really fit
+        hint = " The Light model needs less memory: choose it instead." if fitting else ""
+        raise mt.MTUnavailable(
+            f"Not enough free memory to start the translation model ({free:.0f} MB available, about {mt.memory_needed_mb(spec):.0f} MB needed). "
+            f"Close some applications and try again.{hint}"
+        )
 
     @staticmethod
     def _close(obj) -> None:

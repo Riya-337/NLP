@@ -55,7 +55,7 @@ def test_codebook_freeze_and_tamper_detection(study):
 
 
 def test_validation_requires_claim_and_category_when_not_faithful(study):
-    plan = _make_sample(study)
+    _make_sample(study)
     with pytest.raises(ValueError):
         store.validate_label(_lab("x", f="unsupported"))
     store.validate_label(_lab("x", f="unsupported", err="invented_detail", claim="within 45 days"))
@@ -238,3 +238,21 @@ def test_indian_sample_kinds_regions_and_export(tmp_path, monkeypatch):
         r.pop("kind"); r.pop("region")
     (tmp_path / "fresh" / "docs.json").write_text(json.dumps(docs), encoding="utf-8")
     assert fresh.progress()["docs"][0]["kind"] == "consumer-tos"
+
+
+def test_study_api_sends_undefined_statistics_as_null_instead_of_failing(monkeypatch):
+    """A constant rating makes a correlation NaN; strict JSON cannot carry NaN, which used to be an HTTP 500 and a blank Results screen."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from src.serve import study_api
+
+    monkeypatch.setattr(study_api.analysis, "results", lambda: {"rho": float("nan"), "ci": [float("inf"), 0.2], "n": 4, "ok": True})
+    monkeypatch.setattr(study_api.fresh, "agreement", lambda: {"per_label": {"Arbitration": {"kappa": float("nan"), "positives_a1": 0}}})
+    app = FastAPI()
+    app.include_router(study_api.router, prefix="/api")
+    c = TestClient(app)
+    r = c.get("/api/study/results")
+    assert r.status_code == 200 and r.json() == {"rho": None, "ci": [None, 0.2], "n": 4, "ok": True}
+    r = c.get("/api/fresh/agreement")
+    assert r.status_code == 200 and r.json()["per_label"]["Arbitration"]["kappa"] is None

@@ -121,7 +121,12 @@ def translate(req: TranslateReq):
 
     try:
         eng = REGISTRY.mt(req.target, req.engine)
-        return mt.translate_text(eng, req.text, lang=req.target)
+        out = mt.translate_text(eng, req.text, lang=req.target)
+        wanted = mt.best(req.target, req.engine)
+        used = getattr(eng.spec, "key", None) or eng.spec.code
+        if wanted is not None and (wanted.key or wanted.code) != used:
+            out["note"] = "lighter-model-used-because-memory-is-low"  # the UI says so: the result comes from the smaller, weaker model
+        return out
     except mt.MTUnavailable as e:
         raise HTTPException(503, str(e))
     except ValueError as e:
@@ -230,6 +235,8 @@ if FRONTEND_DIST.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
+        if path == "api" or path.startswith("api/"):  # a mistyped API call must fail as an API call, not come back as a web page with 200
+            raise HTTPException(404, "unknown API route")
         f = FRONTEND_DIST / path
         if path and f.is_file() and f.resolve().is_relative_to(FRONTEND_DIST.resolve()):
             return FileResponse(f)

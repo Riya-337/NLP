@@ -1,14 +1,18 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowDownToLine,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCheck,
   ChevronDown,
   ClipboardCheck,
   CloudUpload,
+  Eye,
+  EyeOff,
   FileCheck2,
   FileText,
+  Gavel,
   Highlighter,
   Info,
   Languages,
@@ -22,6 +26,9 @@ import {
   X,
 } from "lucide-react";
 
+import { GlossaryText } from "@/components/Glossary";
+import { ProbePanel } from "@/components/Probe";
+import { useGlossary } from "@/hooks/use-glossary";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -30,6 +37,7 @@ import {
   analyze,
   api,
   type Finding,
+  type GlossaryTerm,
   type Lens,
   type MtLanguage,
   type MtStatus,
@@ -42,15 +50,22 @@ import {
   LANG_CODE,
   PROFILE_GROUPS,
   TIER_LABEL,
+  applyState,
   lensFor,
   locate,
   mergeFindings,
   norm,
   quoteVerified,
+  reviewCounts,
+  shortcutAction,
   spansOf,
+  stepSelection,
   t,
+  visibleItems,
   type Item,
   type Language,
+  type ReviewState,
+  type ReviewStates,
 } from "@/lib/review";
 
 const SAMPLES: { key: string; label: string; kind: string }[] = [
@@ -76,10 +91,13 @@ interface Analysis {
 
 export function ReviewWorkspace({
   language,
+  active,
   onNotice,
   goto,
 }: {
   language: Language;
+  /** false while another section is on screen: the keyboard shortcuts must then leave the keys alone */
+  active: boolean;
   onNotice: (m: string) => void;
   goto: (s: "Method") => void;
 }) {
@@ -96,7 +114,14 @@ export function ReviewWorkspace({
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [reviewed, setReviewed] = useState<Set<string>>(new Set());
+  const [states, setStates] = useState<ReviewStates>({});
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const selectedRef = useRef<string | null>(null);
+  const keysRef = useRef<string[]>([]);
+  const [showDismissed, setShowDismissed] = useState(false);
+  const [helper, setHelper] = useState(true);
+  const [selection, setSelection] = useState<{ start: number; end: number } | null>(null);
+  const glossary = useGlossary();
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -124,12 +149,63 @@ export function ReviewWorkspace({
         .catch(() => setLens(null));
   }, [indiaLens, lens]);
 
-  const items = useMemo(() => {
+  const allItems = useMemo(() => {
     if (!analysis) return [];
     let it = mergeFindings(analysis.findings.filter((f) => indiaLens || f.system !== "india"));
     if (onlyAgreement) it = it.filter((i) => i.rule || new Set(i.systems).size >= 2);
     return it;
   }, [analysis, indiaLens, onlyAgreement]);
+  // dismissed flags are tucked away unless the reader asks for them back
+  const items = useMemo(
+    () => visibleItems(allItems, states, showDismissed),
+    [allItems, states, showDismissed],
+  );
+  const counts = useMemo(() => reviewCounts(allItems, states), [allItems, states]);
+  const itemKeys = useMemo(() => items.map((i) => i.key), [items]);
+
+  // The keyboard handler reads the selection and the card order through refs, so two quick key presses in a row
+  // (j then r) never act on a selection from before the first press was rendered.
+  const select = useCallback((key: string | null) => {
+    selectedRef.current = key;
+    setSelectedKey(key);
+  }, []);
+  useEffect(() => {
+    keysRef.current = itemKeys;
+  });
+
+  function resetReview() {
+    setStates({});
+    select(null);
+    setShowDismissed(false);
+  }
+
+  function markState(want: ReviewState, key: string) {
+    setStates((s) => applyState(s, key, want));
+  }
+
+  // j / k move through the flags; r, l, d mark the selected one; Esc clears. Off while typing and while another section is shown.
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      const act = shortcutAction(e);
+      if (!act) return;
+      const cur = selectedRef.current;
+      if (act === "next" || act === "previous") {
+        e.preventDefault();
+        select(stepSelection(keysRef.current, cur, act === "next" ? 1 : -1));
+      } else if (act === "clear") select(null);
+      else if (cur) {
+        e.preventDefault();
+        setStates((s) => applyState(s, cur, act));
+        if (act === "dismissed") {
+          const next = stepSelection(keysRef.current, cur, 1);
+          select(next === cur ? null : next); // it was the last card: nothing left to move to
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, select]);
 
   function selectSample(key: string) {
     setSampleKey(key);
@@ -137,7 +213,7 @@ export function ReviewWorkspace({
     setDocumentText(samples[key] ?? "");
     setAnalysis(null);
     setError("");
-    setReviewed(new Set());
+    resetReview();
   }
 
   async function runAnalysis() {
@@ -150,7 +226,7 @@ export function ReviewWorkspace({
     abortRef.current = ac;
     setBusy(true);
     setError("");
-    setReviewed(new Set());
+    resetReview();
     setAnalysis({ text: documentText, profile: "", findings: [], runs: {} });
     const systems = ["tfidf", ...(useBert ? ["legalbert"] : []), ...(indiaLens ? ["india"] : [])];
     const onEvent = (e: StreamEvent) => {
@@ -199,7 +275,7 @@ export function ReviewWorkspace({
       setDocumentText(text);
       setSourceLabel(file.name);
       setAnalysis(null);
-      setReviewed(new Set());
+      resetReview();
       setError("");
       onNotice(note);
     } catch (e) {
@@ -241,12 +317,19 @@ export function ReviewWorkspace({
         `> Explanations are in ${lc === "hi" ? "Hindi" : "Simple English"}: hand-written wording, not reviewed by a native speaker or a lawyer. Quotes are the original text.`,
         "",
       );
-    for (const it of items) {
+    const dismissed = allItems.filter((i) => states[i.key] === "dismissed").length;
+    if (dismissed)
+      L.push(
+        `> ${dismissed} flag${dismissed === 1 ? " was" : "s were"} dismissed by the reader and ${dismissed === 1 ? "is" : "are"} left out of this export.`,
+        "",
+      );
+    for (const it of allItems.filter((i) => states[i.key] !== "dismissed")) {
       const f = it.lead,
         ex = f.explanation,
-        alt = lc !== "en" && ex ? ex.i18n?.[lc] : undefined;
+        alt = lc !== "en" && ex ? ex.i18n?.[lc] : undefined,
+        mark = states[it.key];
       L.push(
-        `## ${(lc !== "en" && f.i18n?.[lc]?.display) || f.display} — ${it.rule ? "rule check" : TIER_LABEL[f.tier]}${reviewed.has(it.key) ? " · reviewed" : ""}`,
+        `## ${(lc !== "en" && f.i18n?.[lc]?.display) || f.display} — ${it.rule ? "rule check" : TIER_LABEL[f.tier]}${mark === "reviewed" ? " · reviewed" : mark === "lawyer" ? " · needs a lawyer" : ""}`,
         "",
       );
       L.push(...spansOf(f, analysis.text).map((s) => `> ${s}`), "");
@@ -322,7 +405,7 @@ export function ReviewWorkspace({
               ? modelRuns
                   .map(
                     ([s, r]) =>
-                      `${s === "india" ? "India checks" : s === "tfidf" ? "TF-IDF" : s === "legalbert" ? "Legal-BERT" : s}: ${r.status === "done" ? `${r.n} in ${r.seconds}s` : "unavailable"}`,
+                      `${s === "india" ? "India checks" : s === "tfidf" ? "TF-IDF" : s === "legalbert" ? "Legal-BERT" : s}: ${r.status === "done" ? `${r.n} in ${r.seconds}s` : `unavailable${r.error ? ` (${r.error.replace(/\.$/, "")})` : ""}`}`,
                   )
                   .join(" · ")
               : "Review aid, not legal advice. Your text is analysed here and never sent to a third party."}
@@ -364,6 +447,11 @@ export function ReviewWorkspace({
               }}
               aria-label="Also run Legal-BERT"
             />
+          </div>
+          <span className="control-divider" />
+          <div className="india-control">
+            <span>{t(language, "Word helper")}</span>
+            <Switch checked={helper} onCheckedChange={setHelper} aria-label="Word helper" />
           </div>
           <span className="control-divider" />
           <Button variant="outline" className="export-button" onClick={exportMarkdown}>
@@ -433,6 +521,14 @@ export function ReviewWorkspace({
             onChange={(e) => {
               setDocumentText(e.target.value);
               setSourceLabel("Your text");
+            }}
+            onSelect={(e) => {
+              const ta = e.currentTarget;
+              setSelection(
+                ta.selectionEnd > ta.selectionStart
+                  ? { start: ta.selectionStart, end: ta.selectionEnd }
+                  : null,
+              );
             }}
             spellCheck={false}
             aria-describedby="document-helper"
@@ -513,6 +609,27 @@ export function ReviewWorkspace({
               </span>
             </div>
           )}
+          {analysis && allItems.length > 0 && (
+            <div className="review-tools">
+              <span className="review-counts" aria-live="polite">
+                {counts.open} {t(language, "open")} · {counts.reviewed} {t(language, "reviewed")} ·{" "}
+                {counts.lawyer} {t(language, "for a lawyer")} · {counts.dismissed}{" "}
+                {t(language, "dismissed")}
+              </span>
+              {counts.dismissed > 0 && (
+                <Button variant="ghost" size="sm" onClick={() => setShowDismissed((v) => !v)}>
+                  {showDismissed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}{" "}
+                  {showDismissed ? t(language, "Hide dismissed") : t(language, "Show dismissed")}
+                </Button>
+              )}
+              <span className="shortcut-hint" title="Keyboard shortcuts">
+                <kbd>j</kbd>
+                <kbd>k</kbd> {t(language, "move")} · <kbd>r</kbd> {t(language, "reviewed")} ·{" "}
+                <kbd>l</kbd> {t(language, "for a lawyer")} · <kbd>d</kbd> {t(language, "dismiss")} ·{" "}
+                <kbd>Esc</kbd>
+              </span>
+            </div>
+          )}
           <div className="finding-list">
             {busy &&
               !items.length &&
@@ -527,16 +644,13 @@ export function ReviewWorkspace({
                   profile={analysis.profile}
                   analysedText={analysis.text}
                   documentText={documentText}
-                  reviewed={reviewed.has(it.key)}
+                  state={states[it.key]}
+                  selected={selectedKey === it.key}
+                  terms={helper ? glossary : NO_TERMS}
+                  selection={analysis.text === documentText ? selection : null}
                   mt={mt}
-                  onReview={() =>
-                    setReviewed((s) => {
-                      const n = new Set(s);
-                      if (n.has(it.key)) n.delete(it.key);
-                      else n.add(it.key);
-                      return n;
-                    })
-                  }
+                  onSelect={() => select(it.key)}
+                  onState={(want) => markState(want, it.key)}
                   onShow={() => showInText(it)}
                 />
               ))}
@@ -591,6 +705,13 @@ export function ReviewWorkspace({
   );
 }
 
+const NO_TERMS: GlossaryTerm[] = [];
+const STATE_LABEL: Record<ReviewState, string> = {
+  reviewed: "Reviewed",
+  lawyer: "Needs a lawyer",
+  dismissed: "Dismissed",
+};
+
 function FindingCardView({
   item,
   language,
@@ -598,9 +719,13 @@ function FindingCardView({
   profile,
   analysedText,
   documentText,
-  reviewed,
+  state,
+  selected,
+  terms,
+  selection,
   mt,
-  onReview,
+  onSelect,
+  onState,
   onShow,
 }: {
   item: Item;
@@ -609,12 +734,20 @@ function FindingCardView({
   profile: string;
   analysedText: string;
   documentText: string;
-  reviewed: boolean;
+  state: ReviewState | undefined;
+  selected: boolean;
+  terms: GlossaryTerm[];
+  selection: { start: number; end: number } | null;
   mt: MtStatus | null;
-  onReview: () => void;
+  onSelect: () => void;
+  onState: (want: ReviewState) => void;
   onShow: () => void;
 }) {
   const lc = LANG_CODE[language];
+  const cardRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (selected) cardRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [selected]);
   const f = item.lead;
   const spans = spansOf(f, analysedText);
   const verified = quoteVerified(spans, documentText);
@@ -633,7 +766,14 @@ function FindingCardView({
   const spoken = slots ? `${slots.says} ${slots.why} ${slots.look}` : ruleText;
 
   return (
-    <article className="finding-card" style={style}>
+    <article
+      ref={cardRef}
+      className={`finding-card${selected ? " finding-selected" : ""}${state ? ` finding-${state}` : ""}`}
+      style={style}
+      data-key={item.key}
+      aria-current={selected ? "true" : undefined}
+      onClick={onSelect}
+    >
       <div className="finding-card-head">
         <Badge variant="outline" className="risk-badge">
           <span className="risk-dot" />{" "}
@@ -645,6 +785,11 @@ function FindingCardView({
         {item.systems.length > 1 && (
           <Badge variant="outline" className="family-badge">
             {item.systems.length} systems agree
+          </Badge>
+        )}
+        {state && (
+          <Badge variant="outline" className="state-badge">
+            {t(language, STATE_LABEL[state])}
           </Badge>
         )}
       </div>
@@ -662,7 +807,7 @@ function FindingCardView({
         )}
       </div>
       <blockquote className="finding-quote" lang="en">
-        “{spans.join(" … ")}”
+        “<GlossaryText text={spans.join(" … ")} terms={terms} language={language} />”
       </blockquote>
 
       {slots ? (
@@ -780,12 +925,52 @@ function FindingCardView({
           language={language}
           mt={mt}
         />
+        <ProbePanel
+          item={item}
+          profile={profile}
+          analysedText={analysedText}
+          selection={selection}
+          language={language}
+        />
       </div>
       <div className="finding-card-footer">
-        <Button variant="ghost" className="review-state-button" onClick={onReview}>
-          {reviewed ? <CheckCheck aria-hidden="true" /> : <ClipboardCheck aria-hidden="true" />}
-          {reviewed ? t(language, "Marked reviewed") : t(language, "Mark as reviewed")}
-        </Button>
+        <div className="review-state-group">
+          <Button
+            variant="ghost"
+            className="review-state-button"
+            aria-pressed={state === "reviewed"}
+            title="r"
+            onClick={() => onState("reviewed")}
+          >
+            {state === "reviewed" ? (
+              <CheckCheck aria-hidden="true" />
+            ) : (
+              <ClipboardCheck aria-hidden="true" />
+            )}
+            {state === "reviewed"
+              ? t(language, "Marked reviewed")
+              : t(language, "Mark as reviewed")}
+          </Button>
+          <Button
+            variant="ghost"
+            className="review-state-button"
+            aria-pressed={state === "lawyer"}
+            title="l"
+            onClick={() => onState("lawyer")}
+          >
+            <Gavel aria-hidden="true" /> {t(language, "Needs a lawyer")}
+          </Button>
+          <Button
+            variant="ghost"
+            className="review-state-button"
+            aria-pressed={state === "dismissed"}
+            title="d"
+            onClick={() => onState("dismissed")}
+          >
+            <EyeOff aria-hidden="true" />{" "}
+            {state === "dismissed" ? t(language, "Dismissed") : t(language, "Dismiss")}
+          </Button>
+        </div>
         <span>
           {item.rule
             ? "Exact text match"
@@ -970,6 +1155,12 @@ function TranslateBox({
           {res.appended_facts.length > 0 && (
             <small lang="en" dir="ltr">
               The model dropped {res.appended_facts.join("; ")}; it was put back from the original.
+            </small>
+          )}
+          {res.note === "lighter-model-used-because-memory-is-low" && (
+            <small lang="en" dir="ltr">
+              Memory is low on this computer, so the smaller model answered. Close some applications
+              and translate again for the better translation.
             </small>
           )}
           <small lang="en" dir="ltr">

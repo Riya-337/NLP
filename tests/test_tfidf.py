@@ -51,8 +51,7 @@ def test_offsets_point_inside_the_text():
 
 
 def test_attribution_is_exactly_the_model():
-    rnd = np.random.default_rng(0)
-    pos = ["we may terminate your account at any time without notice", "provider may terminate access at its sole discretion",
+    pos =["we may terminate your account at any time without notice", "provider may terminate access at its sole discretion",
            "we reserve the right to terminate or suspend your account", "your account may be terminated at any time"]
     neg = ["the weather is nice today", "this service is provided in english", "you can contact support by email",
            "payments are processed monthly", "our office is located downtown", "all prices include tax"]

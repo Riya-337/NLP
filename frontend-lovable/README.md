@@ -35,14 +35,23 @@ bun run dev                             # http://localhost:8080   (bound to this
 | Translate (quote or whole clause, ten Indian languages, Better/Light) | `GET /api/mt/status`, `POST /api/translate` (offline models; the first press starts a worker that ends when idle) |
 | Listen | the browser's own speech voice (hidden if the device has none for the language) |
 | Upload `.txt` / `.pdf` / `.docx` | `.txt` read in the browser; the others `POST /api/extract` |
-| Indian sample, Faithfulness study | links to the annotation workspaces served by the backend (`/#/fresh`, `/#/study`) |
+| **Word helper**: legal terms in a quote are underlined; hover, tap or Tab to one for its meaning (Simple English, or Hindi) | `GET /api/glossary` (the quote itself is never changed) |
+| **Test the highlight** (counterfactual probe): re-scores the clause with the highlighted words removed, and with only them kept; also for *your own selection* in the text box | `POST /api/probe` (TF-IDF, or Legal-BERT on consumer terms) |
+| **Review states and shortcuts**: Reviewed, Needs a lawyer, Dismiss (with "show dismissed"); `j` / `k` move, `r` `l` `d` mark, `Esc` clears; Markdown export carries the marks | browser only (off while you type in a box) |
+| **Indian sample**: add a document, label each unit with keys `1`–`8` / `0`, agreement and export | `/api/fresh/*` |
+| **Faithfulness study**: protocol, codebook, blinded annotation (keys `y n 0 1 2 f p u c 1-6`), agreement and pilot gate, adjudication, unblinded results | `/api/study/*` |
+| Results page figures, the "still missing" list, the Indian-sample count in the sidebar | read live from `/api/results/summary`, `/api/fresh/docs`, `/api/study/state`, `/api/india/lens` |
 
-Results, Method and the research pages are static text (figures copied from the project's own evaluation).
+The research prose (Method, limitations, the highlight-quality summary) is static text.
+
+**Careful with the two annotation screens:** they write to `data/annotations/`. *Freeze codebook* and *Build sample* ask for confirmation because they cannot be
+taken back. To try them without touching the real study, point the backend at a throw-away folder first
+(`set CRISK_ANNOTATIONS=D:\tmp\demo_annotations`, then `python scripts/seed_demo_study.py`, then start the backend).
 
 ## Not included (compared with `../frontend`)
 
-The annotation workspaces themselves, the glossary hover-cards ("word helper"), the counterfactual probe, review shortcuts, text-size control, and the
-interactive Results charts. Those stay in the main app.
+The text-size control and the interactive Results charts (this frontend shows the figures as numbers and short bars). Everything else in `../frontend` has an
+equivalent here.
 
 ## Privacy
 
@@ -53,7 +62,11 @@ outside Lovable's own editor preview.
 ## Tests
 
 ```sh
-bun run test      # routing + the review logic (merging, quote verification, law pointers, streaming)
+bun run test      # routing, review logic (merging, quote verification, law pointers, streaming), review states and shortcuts,
+                  # the word-helper matcher, probe helpers, and the annotation helpers (labels, study form, key maps, span highlighting)
+npx tsc --noEmit  # strict types
+npx eslint src    # lint (the only warnings are in the template's own components/ui files)
+bun run build     # production build
 ```
 
 Not legal advice. Research prototype.

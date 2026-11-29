@@ -5,13 +5,23 @@ import csv
 import io
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from src.data.labels import UTOS_DEFS, UTOS_LABELS
 from src.study import analysis, fresh, store
+from src.utils.jsonio import clean
 
-router = APIRouter()
+
+class CleanJSONResponse(JSONResponse):
+    """Agreement and correlation statistics are sometimes undefined (a constant rating, too few pairs) and come out as NaN.
+    Strict JSON has no NaN, so the plain response would fail with a 500 and the screen would show nothing; send null instead."""
+
+    def render(self, content) -> bytes:
+        return super().render(clean(content))
+
+
+router = APIRouter(default_response_class=CleanJSONResponse)
 
 
 def _ann(a: str) -> str:

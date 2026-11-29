@@ -10,6 +10,7 @@ import io
 import re
 
 MAX_CHARS = 600_000
+TEXT_EXTENSIONS = (".txt", ".md", ".markdown", ".text", "")  # "" = no extension (pasted-in names such as "terms")
 _ZW = dict.fromkeys(map(ord, "​‌‍⁠﻿"), None)
 
 
@@ -44,6 +45,11 @@ def extract(filename: str, data: bytes) -> tuple[str, dict]:
                 text += "\n" + " | ".join(c.text.strip() for c in row.cells)
         info.update(kind="docx")
     else:
+        ext = name[name.rfind("."):] if "." in name.rsplit("/", 1)[-1] else ""
+        if ext not in TEXT_EXTENSIONS:
+            raise ValueError(f"unsupported file type '{ext}': use .txt, .md, .pdf or .docx")
+        if b"\x00" in data[:4096] and not data.startswith((b"\xff\xfe", b"\xfe\xff")):  # NULs without a UTF-16 mark: a binary file, not text
+            raise ValueError("this looks like a binary file, not text")
         for enc in ("utf-8-sig", "utf-16", "cp1252", "latin-1"):
             try:
                 text = data.decode(enc)

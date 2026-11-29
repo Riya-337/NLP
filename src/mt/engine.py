@@ -84,6 +84,36 @@ class MTUnavailable(RuntimeError):
     """The model is not downloaded (or translation is switched off). The message says what to do."""
 
 
+def available_mb() -> float | None:
+    """Free physical memory right now, including the file cache the system can drop (Windows GlobalMemoryStatusEx / Linux MemAvailable)."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            from ctypes import wintypes
+
+            class _M(ctypes.Structure):
+                _fields_ = [("l", wintypes.DWORD), ("load", wintypes.DWORD), ("tp", ctypes.c_ulonglong), ("ap", ctypes.c_ulonglong), ("a", ctypes.c_ulonglong * 5)]
+
+            m = _M()
+            m.l = ctypes.sizeof(_M)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return m.ap / 1e6
+        for line in open("/proc/meminfo", encoding="utf-8"):
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) / 1024
+    except Exception:  # noqa: BLE001 - a guard must never be the thing that breaks translation
+        return None
+    return None
+
+
+def memory_needed_mb(spec: "Spec") -> float:
+    """What the user's machine must have free to start this model without paging everything else out. CRISK_MT_MIN_FREE_MB overrides (0 = no guard)."""
+    env = os.environ.get("CRISK_MT_MIN_FREE_MB")
+    if env is not None:
+        return float(env)
+    return 0.65 * spec.memory_mb + 200 if spec.memory_mb else 0.0
+
+
 def model_dir(spec: Spec) -> Path:
     return MODELS_DIR / (spec.key or spec.code)
 
@@ -432,7 +462,7 @@ class MTProcess:
             self.close()
             raise MTUnavailable("The translation worker did not answer in time and was stopped.")
         if m.get("eof"):
-            raise MTUnavailable("The translation worker stopped unexpectedly.")
+            raise MTUnavailable("The translation worker stopped unexpectedly (most often the machine ran out of memory). Close some applications, or choose the Light model.")
         return m
 
     def alive(self) -> bool:
