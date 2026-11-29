@@ -40,3 +40,10 @@ reports/runs/*/*.npz
 # local tool configuration (machine-specific paths)
 .claude/
 .pytest_cache/
+
+# the Lovable-built frontend (dependencies live on the data drive)
+frontend-lovable/node_modules
+frontend-lovable/dist
+frontend-lovable/.output
+frontend-lovable/.tanstack
+frontend-lovable/.nitro
