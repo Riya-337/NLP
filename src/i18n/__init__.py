@@ -53,8 +53,16 @@ def all_slots(label: str, handed_text: str, *, supported: bool, has_template: bo
     return out
 
 
+def label_gist(lang: str, label: str) -> str:
+    """One plain sentence about what this kind of clause means ('' when we have none for the label)."""
+    return names.GIST.get(lang, {}).get(label, "")
+
+
 def label_i18n(label: str) -> dict[str, dict[str, str]]:
-    return {lang: {"display": label_name(lang, label), "definition": label_definition(lang, label)} for lang in LANGS}
+    """Name, definition and one-line gist of a label in every language; English ('en') carries only the gist (its name and definition are the finding's own)."""
+    out = {lang: {"display": label_name(lang, label), "definition": label_definition(lang, label), "gist": label_gist(lang, label)} for lang in LANGS}
+    out["en"] = {"gist": label_gist("en", label)}
+    return out
 
 
 def family_i18n() -> dict[str, dict[str, dict[str, str]]]:

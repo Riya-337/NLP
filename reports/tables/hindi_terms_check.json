@@ -1,0 +1,268 @@
+{
+ "pairs": 1098,
+ "rows": [
+  {
+   "term": "class[- ]actions?",
+   "ours": "सामूहिक मुकदमा",
+   "n": 0
+  },
+  {
+   "term": "force majeure",
+   "ours": "अप्रत्याशित घटना (force majeure)",
+   "n": 0
+  },
+  {
+   "term": "intellectual propert(?:y|ies)",
+   "ours": "बौद्धिक संपदा",
+   "n": 7,
+   "share_using_ours": 0.86,
+   "expert_words": [
+    [
+     "बौद्धिक",
+     6
+    ],
+    [
+     "संपद",
+     5
+    ],
+    [
+     "आपके",
+     3
+    ],
+    [
+     "हैं।",
+     3
+    ]
+   ]
+  },
+  {
+   "term": "confidential information",
+   "ours": "गोपनीय जानकारी",
+   "n": 0
+  },
+  {
+   "term": "liquidated damages",
+   "ours": "तय हर्जाना",
+   "n": 0
+  },
+  {
+   "term": "governing laws?",
+   "ours": "लागू क़ानून",
+   "n": 0
+  },
+  {
+   "term": "stamp dut(?:y|ies)",
+   "ours": "स्टाम्प शुल्क",
+   "n": 0
+  },
+  {
+   "term": "arbitrators?",
+   "ours": "मध्यस्थ",
+   "n": 0
+  },
+  {
+   "term": "arbitration",
+   "ours": "मध्यस्थता",
+   "n": 0
+  },
+  {
+   "term": "jurisdiction",
+   "ours": "क्षेत्राधिकार",
+   "n": 21,
+   "share_using_ours": 0.0,
+   "expert_words": [
+    [
+     "अधिकारि",
+     20
+    ],
+    [
+     "सिविल",
+     6
+    ],
+    [
+     "सम्बन्ध",
+     4
+    ],
+    [
+     "स्थान",
+     6
+    ]
+   ]
+  },
+  {
+   "term": "indemnif(?:y|ies|ication)|indemnity",
+   "ours": "क्षतिपूर्ति",
+   "n": 0
+  },
+  {
+   "term": "liabilit(?:y|ies)",
+   "ours": "ज़िम्मेदारी",
+   "n": 5,
+   "share_using_ours": 0.0,
+   "expert_words": [
+    [
+     "दायित्व",
+     3
+    ]
+   ]
+  },
+  {
+   "term": "damages",
+   "ours": "हर्जाना",
+   "n": 1,
+   "share_using_ours": 0.0,
+   "expert_words": []
+  },
+  {
+   "term": "termination",
+   "ours": "समाप्ति",
+   "n": 0
+  },
+  {
+   "term": "breach(?:es)?",
+   "ours": "उल्लंघन",
+   "n": 4,
+   "share_using_ours": 0.5,
+   "expert_words": []
+  },
+  {
+   "term": "warrant(?:y|ies)",
+   "ours": "वारंटी",
+   "n": 0
+  },
+  {
+   "term": "penalt(?:y|ies)",
+   "ours": "जुर्माना",
+   "n": 54,
+   "share_using_ours": 0.02,
+   "expert_words": [
+    [
+     "न्यूनतर",
+     48
+    ],
+    [
+     "अर्थदण्ड",
+     46
+    ],
+    [
+     "अर्थदंड",
+     9
+    ],
+    [
+     "आवेदक",
+     18
+    ]
+   ]
+  },
+  {
+   "term": "consent",
+   "ours": "सहमति",
+   "n": 1,
+   "share_using_ours": 1.0,
+   "expert_words": []
+  },
+  {
+   "term": "notice",
+   "ours": "सूचना",
+   "n": 42,
+   "share_using_ours": 0.21,
+   "expert_words": [
+    [
+     "नोटिस",
+     36
+    ],
+    [
+     "विनियम",
+     10
+    ],
+    [
+     "दाखिल",
+     19
+    ],
+    [
+     "संयोजन",
+     21
+    ]
+   ]
+  },
+  {
+   "term": "disputes?",
+   "ours": "विवाद",
+   "n": 1,
+   "share_using_ours": 1.0,
+   "expert_words": []
+  },
+  {
+   "term": "courts?",
+   "ours": "अदालत",
+   "n": 74,
+   "share_using_ours": 0.04,
+   "expert_words": [
+    [
+     "न्यायालय",
+     71
+    ],
+    [
+     "उच्च",
+     14
+    ],
+    [
+     "विचारण",
+     19
+    ],
+    [
+     "विशेष",
+     46
+    ]
+   ]
+  },
+  {
+   "term": "agreements?|contracts?",
+   "ours": "अनुबंध",
+   "n": 10,
+   "share_using_ours": 0.0,
+   "expert_words": [
+    [
+     "रूढ़ि",
+     5
+    ],
+    [
+     "संविद",
+     3
+    ],
+    [
+     "करार",
+     6
+    ],
+    [
+     "ऋणी",
+     3
+    ]
+   ]
+  },
+  {
+   "term": "parties",
+   "ours": "पक्ष",
+   "n": 58,
+   "share_using_ours": 0.02,
+   "expert_words": [
+    [
+     "पक्षकार",
+     54
+    ],
+    [
+     "सूचित",
+     9
+    ],
+    [
+     "नोटिस",
+     18
+    ],
+    [
+     "विनियम",
+     12
+    ]
+   ]
+  }
+ ]
+}

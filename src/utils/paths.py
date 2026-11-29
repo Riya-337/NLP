@@ -23,7 +23,6 @@ TABLES = REPORTS / "tables"
 RUNS = REPORTS / "runs"
 ARTIFACTS = ROOT / "artifacts"  # model checkpoints, caches (large)
 LLM_CACHE = ARTIFACTS / "llm_cache"
-FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 
 def _default_home() -> Path | None:

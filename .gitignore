@@ -3,8 +3,6 @@ artifacts/
 data/raw/
 data/interim/
 data/processed/
-frontend/node_modules/
-frontend/dist/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -29,8 +27,6 @@ artifacts
 data/raw
 data/interim
 data/processed
-frontend/node_modules
-frontend/dist
 reports/runs/*/*_flagged.jsonl
 reports/runs/*/*.npz
 .claude/settings.local.json
@@ -41,9 +37,13 @@ reports/runs/*/*.npz
 .claude/
 .pytest_cache/
 
-# the Lovable-built frontend (dependencies live on the data drive)
-frontend-lovable/node_modules
-frontend-lovable/dist
-frontend-lovable/.output
-frontend-lovable/.tanstack
-frontend-lovable/.nitro
+# the frontend (dependencies live on the data drive)
+frontend/node_modules
+frontend/dist
+frontend/.output
+frontend/.wrangler
+frontend/.tanstack
+frontend/.nitro
+
+# a virtual environment that is a symlink (".venv/" with a slash does not match a symlink)
+.venv

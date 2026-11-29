@@ -11,7 +11,7 @@ from pathlib import Path
 
 from src.utils.paths import ROOT, RUNS
 
-_LIBS = ["torch", "transformers", "scikit-learn", "numpy", "scipy", "pandas", "rapidfuzz", "spacy", "textstat", "tokenizers"]
+_LIBS = ["torch", "transformers", "scikit-learn", "numpy", "scipy", "pandas", "rapidfuzz", "spacy", "tokenizers"]
 
 
 def git_sha() -> str:

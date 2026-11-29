@@ -12,7 +12,6 @@ pyarrow
 pyyaml
 tqdm
 rapidfuzz
-textstat
 spacy>=3.7,<3.9
 captum
 matplotlib
@@ -32,4 +31,6 @@ pluggy<1.5
 # spaCy English model (entity check in the explanation pre-screens):
 #   pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 
-# Optional (silences a tokenizer warning for the offline translation model): sacremoses
+# Optional: sacremoses (silences a tokenizer warning for the offline translation model);
+#           openpyxl (only to read the MILPaC spreadsheets in src/experiments/hindi_terms_check.py).
+# NOT needed any more: textstat and NLTK (reading level now uses src/nlp/readability.py; textstat downloaded NLTK's dictionary at run time).

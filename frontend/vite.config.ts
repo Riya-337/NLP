@@ -1,13 +1,25 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+// This config wrapper already includes the following — do NOT add them manually or the app
+// will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only), VITE_* env injection, the @ path alias, React/TanStack dedupe and
+//     error logging.
+// Extra settings go through defineConfig({ vite: { ... }, etc... }).
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// Dev: the UI runs on :5173 and proxies /api to the FastAPI server on :8000.
-// Prod: `npm run build` emits frontend/dist, which FastAPI serves itself.
+// The analysis API is the FastAPI backend (python -m src.serve.app, port 8000). The dev server forwards /api/* to it,
+// so the browser sees one origin and no CORS configuration is needed. Override with CRISK_API=http://host:port.
+const API = process.env["CRISK_API"] ?? "http://127.0.0.1:8000";
+
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 5173,
-    proxy: { "/api": { target: "http://127.0.0.1:8000", changeOrigin: true } },
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  build: { outDir: "dist", sourcemap: false, chunkSizeWarningLimit: 900 },
+  vite: {
+    server: {
+      host: "127.0.0.1", // this machine only: the proxied API has no login, so never expose it on the LAN
+      proxy: { "/api": { target: API, changeOrigin: false } },
+    },
+  },
 });

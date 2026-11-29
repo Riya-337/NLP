@@ -1,0 +1,23 @@
+{
+ "distinct_words": 3763,
+ "texts_compared": 481,
+ "same_count": 0.909,
+ "within_one_syllable": 0.99,
+ "same_hard_word_decision": 0.963,
+ "fk_difference_from_the_syllable_rule_alone": {
+  "mean": 0.06,
+  "mean_abs": 0.26,
+  "max_abs": 1.86
+ },
+ "fk_difference_ours_minus_textstat_whole_pipeline": {
+  "mean": -0.07,
+  "mean_abs": 0.39,
+  "max_abs": 8.97
+ },
+ "corpus": {
+  "sample documents": 4,
+  "real terms-of-service snippets": 446,
+  "app explanations": 40
+ },
+ "note": "The second difference also contains the sentence splitter (ours knows 'Rs. 500' and 'Pvt. Ltd.' are not sentence ends; textstat's does not), so it is larger than the effect of the syllable rule alone."
+}

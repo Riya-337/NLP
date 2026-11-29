@@ -82,9 +82,11 @@ class CachedClient:
                 self.hits += 1
             else:
                 todo.append(i)
-        if todo:
-            fresh = self.inner.complete_many([reqs[i] for i in todo])
-            for i, resp in zip(todo, fresh):
+        chunk = 10 if hasattr(self.inner, "lm") else max(len(todo), 1)  # local model: save as we go, so a stopped run loses little
+        for c in range(0, len(todo), chunk):
+            part = todo[c : c + chunk]
+            fresh = self.inner.complete_many([reqs[i] for i in part])
+            for i, resp in zip(part, fresh):
                 out[i] = resp
                 self._path(cache_key(reqs[i], self.model)).write_text(json.dumps(asdict(resp), ensure_ascii=False), encoding="utf-8")
                 self.misses += 1
@@ -117,6 +119,12 @@ class AnthropicClient:
             return list(ex.map(one, reqs))
 
 
+def _device() -> str:
+    import torch
+
+    return "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+
+
 class LocalHFClient:
     """Greedy-decoding local chat model. Batched with left padding for throughput."""
 
@@ -129,7 +137,7 @@ class LocalHFClient:
         self.tok = AutoTokenizer.from_pretrained(model, padding_side="left")
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
-        self.lm = AutoModelForCausalLM.from_pretrained(model, torch_dtype=getattr(torch, dtype)).to("cuda" if torch.cuda.is_available() else "cpu").eval()
+        self.lm = AutoModelForCausalLM.from_pretrained(model, torch_dtype=getattr(torch, dtype)).to(_device()).eval()
         self.version = getattr(self.lm.config, "_commit_hash", None)
 
     def _prompt(self, r: Req) -> str:
@@ -152,6 +160,8 @@ class LocalHFClient:
                     pad_token_id=self.tok.pad_token_id,
                 )
             dt = (time.time() - t0) / len(idx)
+            if self.lm.device.type == "mps":  # the MPS allocator otherwise keeps every batch's KV cache (9+ GB on an 8 GB Mac)
+                torch.mps.empty_cache()
             for k, i in enumerate(idx):
                 new = gen[k, enc["input_ids"].shape[1] :]
                 n_out = int((new != self.tok.pad_token_id).sum())

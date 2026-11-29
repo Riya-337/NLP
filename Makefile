@@ -4,7 +4,7 @@ PY ?= python
 
 .PHONY: all setup data test light faith heavy-quick heavy-full llm-small study-preds aggregate frontend serve mt mt-eval study-pool indian-eval
 
-all: data test light faith aggregate frontend
+all: data test light faith aggregate
 
 setup:
 	$(PY) -m pip install -r requirements.txt
@@ -43,10 +43,10 @@ study-preds:                ## flagged CUAD predictions for the blinded human-st
 aggregate:                  ## -> reports/tables/summary.json (what the Results page reads)
 	$(PY) -m src.experiments.aggregate
 
-frontend:
-	cd frontend && npm install && npm run build
+frontend:                   ## install the app's dependencies (needs bun)
+	cd frontend && bun install
 
-serve:                      ## http://127.0.0.1:8000
+serve:                      ## the API on http://127.0.0.1:8000; then, in a second terminal: cd frontend && bun run dev  ->  http://127.0.0.1:8080
 	$(PY) -m src.serve.app
 
 mt:                         ## optional: the ~306 MB offline Hindi translation model (stored outside the repo)

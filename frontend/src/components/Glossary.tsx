@@ -1,51 +1,71 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { api } from "../api";
-import { useLang } from "../lib/i18n";
-import type { GlossaryTerm } from "../types";
+import { Fragment, useMemo, useState } from "react";
 
-let cache: GlossaryTerm[] | null = null;
-let pending: Promise<GlossaryTerm[]> | null = null;
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import type { GlossaryTerm } from "@/lib/api";
+import { glossaryMeaning, splitGlossary, t, type Language } from "@/lib/review";
 
-function useTerms(): GlossaryTerm[] {
-  const [terms, setTerms] = useState<GlossaryTerm[]>(cache ?? []);
-  useEffect(() => {
-    if (cache) return;
-    pending ??= api.glossary().then((g) => (cache = g.terms)).catch(() => (cache = []));
-    pending.then(setTerms);
-  }, []);
-  return terms;
+/** The verbatim quote with legal terms underlined; hover, tap or tab to one to see what it means in plain words.
+ *  The quote itself is never changed: its words are only wrapped. */
+export function GlossaryText({
+  text,
+  terms,
+  language,
+}: {
+  text: string;
+  terms: GlossaryTerm[];
+  language: Language;
+}) {
+  const parts = useMemo(() => splitGlossary(text, terms), [text, terms]);
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.term ? (
+          <Word key={i} shown={p.text} term={p.term} language={language} />
+        ) : (
+          <Fragment key={i}>{p.text}</Fragment>
+        ),
+      )}
+    </>
+  );
 }
 
-/** The verbatim quote with legal terms underlined; hover or tap one to see its meaning in the chosen language.
- *  The text itself is never changed - only wrapped. */
-export function GlossaryText({ text }: { text: string }) {
-  const { lang, helper } = useLang();
-  const terms = useTerms();
-  const re = useMemo(() => {
-    if (!terms.length) return null;
-    try {
-      return new RegExp(`\\b(?:${terms.map((t) => `(${t.pattern})`).join("|")})\\b`, "gi");
-    } catch {
-      return null;
-    }
-  }, [terms]);
-  if (!helper || !re) return <>{text}</>;
-
-  const parts: React.ReactNode[] = [];
-  let last = 0;
-  for (const m of text.matchAll(re)) {
-    const idx = m.slice(1).findIndex((g) => g !== undefined);
-    const t = terms[idx];
-    if (!t || m.index === undefined) continue;
-    if (m.index > last) parts.push(<Fragment key={`t${last}`}>{text.slice(last, m.index)}</Fragment>);
-    const meaning = lang === "hi" ? t.hi : t.simple;
-    parts.push(
-      <span key={`g${m.index}`} className="gl" tabIndex={0} role="note" data-tip={meaning} aria-label={`${m[0]}: ${meaning}`}>
-        {m[0]}
-      </span>,
-    );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push(<Fragment key={`t${last}`}>{text.slice(last)}</Fragment>);
-  return <>{parts}</>;
+function Word({
+  shown,
+  term,
+  language,
+}: {
+  shown: string;
+  term: GlossaryTerm;
+  language: Language;
+}) {
+  const [open, setOpen] = useState(false);
+  const meaning = glossaryMeaning(term, language);
+  return (
+    <HoverCard open={open} onOpenChange={setOpen} openDelay={80} closeDelay={60}>
+      <HoverCardTrigger asChild>
+        <span
+          className="gl"
+          tabIndex={0}
+          role="note"
+          aria-label={`${shown}: ${meaning}`}
+          // a finger has no hover: a tap toggles the card
+          onPointerUp={(e) => {
+            if (e.pointerType === "touch") setOpen((o) => !o);
+          }}
+        >
+          {shown}
+        </span>
+      </HoverCardTrigger>
+      <HoverCardContent className="gl-card" side="top" align="start">
+        <strong>{term.term}</strong>
+        <p lang={language === "हिन्दी" ? "hi" : "en"}>{meaning}</p>
+        {language === "हिन्दी" && term.simple && (
+          <p className="gl-card-en" lang="en">
+            {term.simple}
+          </p>
+        )}
+        <small>{t(language, "Plain-word helper — not a legal definition.")}</small>
+      </HoverCardContent>
+    </HoverCard>
+  );
 }

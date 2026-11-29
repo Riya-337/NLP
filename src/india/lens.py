@@ -73,7 +73,7 @@ def validate_i18n(tr: dict | None = None) -> list[str]:
     for e in load()["entries"]:
         for lang in i18n.LANGS:
             row = (tr["lens"].get(e["id"]) or {}).get(lang) or {}
-            for k in ("title", "gist", "elsewhere", "check"):
+            for k in ("title", "gist", "elsewhere", "check", "statute", "section"):
                 if not row.get(k):
                     problems.append(f"{e['id']}[{lang}]: missing {k}")
             text = " ".join(row.values())

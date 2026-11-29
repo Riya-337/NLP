@@ -1,7 +1,7 @@
 """FastAPI app: analysis stream, counterfactual probe, quote checker, results, study and fresh-sample
-annotation, plus the built frontend.
+annotation. The screens are the app in frontend/ (bun run dev -> http://127.0.0.1:8080), which forwards /api here.
 
-  python -m src.serve.app            # http://127.0.0.1:8000
+  python -m src.serve.app            # http://127.0.0.1:8000  (the API; open the app on :8080)
 """
 from __future__ import annotations
 
@@ -13,17 +13,17 @@ from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from src.data.labels import CUAD_FAMILY, CUAD_RISK_SUBSET, FAMILIES, UTOS_DEFS, UTOS_FAMILY, UTOS_LABELS, definition_of, display_name
 from src.evidence import ground as G
 from src import i18n
+from src.nlp import spacy_nlp
 from src.serve import ingest, pipeline, samples
 from src.serve.registry import REGISTRY
 from src.utils.jsonio import clean
-from src.utils.paths import FRONTEND_DIST, TABLES
+from src.utils.paths import TABLES
 from src.utils.proc import lower_priority
 
 def _warm_up() -> None:
@@ -46,6 +46,7 @@ def _warm_up() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     lower_priority()  # reviewing a contract must never starve whatever else you are doing
+    spacy_nlp.preload()  # while nothing else is importing: spaCy without PyTorch (about 360 MB less RAM; see src/nlp/spacy_nlp.py)
     REGISTRY.start_reaper()
     threading.Thread(target=_warm_up, daemon=True, name="warmup").start()
     yield
@@ -131,6 +132,33 @@ def translate(req: TranslateReq):
         raise HTTPException(503, str(e))
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+class SimplifyReq(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=200)
+    context: str = Field(default="", max_length=ingest.MAX_CHARS * 2)  # the whole document: lets the converter restore capital letters in shouted text
+
+
+MAX_SIMPLIFY_CHARS = 8000
+
+
+@app.post("/api/simplify")
+def simplify(req: SimplifyReq):
+    """Plain-English version of the contract's own wording, its reading level before and after, and its unclear phrases
+    (see src/nlp). Nothing is invented: every change is listed, and a rewrite that fails a safety check is not used."""
+    from src.nlp import service
+
+    if any(len(t) > MAX_SIMPLIFY_CHARS for t in req.texts):
+        raise HTTPException(400, f"Each text may be at most {MAX_SIMPLIFY_CHARS} characters; send long documents paragraph by paragraph.")
+    return {"results": service.process(req.texts, req.context)}
+
+
+@app.get("/api/vague")
+def vague():
+    """The unclear-wording lexicon (what each phrase means and what to ask), in all three languages. The matching itself is done by /api/simplify."""
+    from src.nlp import ambiguity
+
+    return ambiguity.lexicon()
 
 
 @app.get("/api/glossary")
@@ -229,18 +257,22 @@ except ImportError:
     pass
 
 
-# ------------------------------------------------------------------------------------- frontend
-if FRONTEND_DIST.exists():
-    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+# ------------------------------------------------------------------------------------- the app lives elsewhere
+APP_URL = os.environ.get("CRISK_APP_URL", "http://127.0.0.1:8080")
 
-    @app.get("/{path:path}")
-    def spa(path: str):
-        if path == "api" or path.startswith("api/"):  # a mistyped API call must fail as an API call, not come back as a web page with 200
-            raise HTTPException(404, "unknown API route")
-        f = FRONTEND_DIST / path
-        if path and f.is_file() and f.resolve().is_relative_to(FRONTEND_DIST.resolve()):
-            return FileResponse(f)
-        return FileResponse(FRONTEND_DIST / "index.html")
+
+@app.get("/", include_in_schema=False)
+def root():
+    """This server is the API only. The screens are the app in frontend/, which has its own dev server."""
+    return HTMLResponse(
+        "<!doctype html><meta charset=utf-8><title>Clause Risk Lab API</title>"
+        "<body style='font:16px/1.6 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem'>"
+        "<h1>Clause Risk Lab: the analysis service is running</h1>"
+        f"<p>The app is here: <a href='{APP_URL}'>{APP_URL}</a></p>"
+        "<p>If that page does not open, start it in a second terminal:<br>"
+        "<code>cd frontend</code> then <code>bun run dev</code></p>"
+        "<p>For developers: <a href='/docs'>/docs</a> lists every API route.</p></body>"
+    )
 
 
 def main():

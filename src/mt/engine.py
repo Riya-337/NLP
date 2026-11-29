@@ -61,17 +61,18 @@ class Spec:
     protect: bool = True  # mask amounts/dates/Acts/places and force legal terms BEFORE translating (measured: helps the small model, not NLLB)
 
 
-# Display names of the languages the app can offer.
-LANG_INFO = {
-    "hi": ("Hindi", "हिन्दी"), "mr": ("Marathi", "मराठी"), "bn": ("Bengali", "বাংলা"), "ta": ("Tamil", "தமிழ்"), "te": ("Telugu", "తెలుగు"),
-    "gu": ("Gujarati", "ગુજરાતી"), "kn": ("Kannada", "ಕನ್ನಡ"), "ml": ("Malayalam", "മലയാളം"), "pa": ("Punjabi", "ਪੰਜਾਬੀ"), "ur": ("Urdu", "اردو"),
-}
-_NLLB_TARGETS = {"hi": "hin_Deva", "mr": "mar_Deva", "bn": "ben_Beng", "ta": "tam_Taml", "te": "tel_Telu", "gu": "guj_Gujr", "kn": "kan_Knda", "ml": "mal_Mlym", "pa": "pan_Guru", "ur": "urd_Arab"}
+# Display names of the languages the app offers. Hindi ONLY, on purpose: it is the one language the project can check
+# (hand-written Hindi, expert Hindi legal text from MILPaC, a measured chrF). NLLB-200 can also write Marathi, Bengali, Tamil,
+# Telugu, Gujarati, Kannada, Malayalam, Punjabi and Urdu, but nothing here could verify those, so they are not offered:
+# a legal translation that cannot be checked is worse than none. To add one, add it here and to `_NLLB_TARGETS`
+# (the NLLB codes are mar_Deva, ben_Beng, tam_Taml, tel_Telu, guj_Gujr, kan_Knda, mal_Mlym, pan_Guru, urd_Arab) AND test it.
+LANG_INFO = {"hi": ("Hindi", "हिन्दी")}
+_NLLB_TARGETS = {"hi": "hin_Deva"}
 
 MODELS: dict[str, Spec] = {
     "marian-hi": Spec("hi", "Hindi (small model)", "हिन्दी", "Helsinki-NLP/opus-mt-en-hi", 306, "CC-BY-4.0", key="marian-hi", backend="marian", memory_mb=950, targets={"hi": ""}),
-    # NLLB-200 distilled 600M: one model, ten Indian languages. Weights are CC-BY-NC-4.0 (non-commercial: fine for a college project,
-    # NOT for a product). ~2.5 GB download; see scripts/download_mt.py for the memory-saving conversion.
+    # NLLB-200 distilled 600M (the "Better" Hindi model). Weights are CC-BY-NC-4.0 (non-commercial: fine for a college project,
+    # NOT for a product). ~2.5 GB download, run from a packed int8 copy of 1.7 GB; see scripts/download_mt.py.
     "nllb": Spec("nllb", "NLLB-200 (600M)", "", "facebook/nllb-200-distilled-600M", 2460, "CC-BY-NC-4.0", key="nllb", backend="nllb", mode="int8", memory_mb=1900, protect=False, targets=_NLLB_TARGETS),
 }
 # first INSTALLED model that supports a language wins (better model first)

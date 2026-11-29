@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "note": "Plain-word helper. Terms are looked up in the verbatim quote and explained beside it; the quote itself is never changed. Longer phrases come first so 'limitation of liability' wins over 'liability'. Hand-written, not reviewed by a native speaker or a lawyer.",
+  "note": "Plain-word helper. Terms are looked up in the verbatim quote and explained beside it; the quote itself is never changed. Longer phrases come first so 'limitation of liability' wins over 'liability'. Hand-written, not reviewed by a lawyer.",
   "terms": [
     {"id": "limitation-of-liability", "term": "limitation of liability", "pattern": "limitations? of liability|limit(?:s|ed|ing)? (?:its |our |their )?liability", "simple": "A clause that caps or removes what a side has to pay for harm.", "hi": "ऐसी शर्त जो किसी पक्ष के भुगतान को सीमित करती है या हटा देती है।"},
     {"id": "governing-law", "term": "governing law", "pattern": "governing laws?|governed by the laws? of|laws? of india", "simple": "The law used to read the contract and settle disputes about it.", "hi": "वह क़ानून जिससे अनुबंध पढ़ा जाता है और उससे जुड़े विवाद तय होते हैं।"},

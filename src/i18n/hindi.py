@@ -5,7 +5,7 @@ places, periods - come from the evidence span through `Facts` and are inserted v
 sees are exactly the numbers in the contract). Common legal terms carry the English word in brackets because the
 contract itself will be in English. The wording never states legality or enforceability.
 
-NOT reviewed by a native speaker or a lawyer yet - the app says so on the Method page.
+Not reviewed by a lawyer yet - the app says so on the Method page.
 """
 from __future__ import annotations
 
@@ -77,23 +77,23 @@ def unilateral_termination(f: Facts) -> Slots:
            else "अगर कंपनी सेवा बंद करने का फ़ैसला कर ले, तो आप सेवा तक पहुँच खो सकते हैं।")
     period = _period(f.period()) if f.has("notice") else None
     look = (f"पाठ में {period} का ज़िक्र है; देखें कि यह अवधि किस चीज़ की है। साथ ही साफ़ कारण और रिफ़ंड या अपील का तरीका भी देखें।" if period
-            else "देखें कि पहले से सूचना की अवधि है या नहीं, कारण साफ़ लिखे हैं या नहीं, और अपील या रिफ़ंड का तरीका है या नहीं।")
+            else "देखें कि पहले से नोटिस की अवधि है या नहीं, कारण साफ़ लिखे हैं या नहीं, और अपील या रिफ़ंड का तरीका है या नहीं।")
     return says, why, look
 
 
 def unilateral_change(f: Facts) -> Slots:
     says = f"कंपनी कहती है कि वह{_when(f)} {_obj(f.quote('terms_obj'))} को बदल सकती है"
-    says += ", और इसके लिए आपको पहले बताना ज़रूरी नहीं है।" if f.has("no_notice") else (", और इसके लिए कोई न कोई सूचना देगी।" if f.has("notice") else "।")
+    says += ", और इसके लिए आपको पहले बताना ज़रूरी नहीं है।" if f.has("no_notice") else (", और इसके लिए कोई न कोई नोटिस देगी।" if f.has("notice") else "।")
     why = ("आपके जुड़ने के बाद भी नियम बदल सकते हैं, और सेवा का इस्तेमाल जारी रखना उन्हें मान लेना माना जा सकता है।" if f.has("continued_use")
            else "आपके जुड़ने के बाद भी नियम बदल सकते हैं, और हो सकता है आपको आपत्ति करने का मौका न मिले।")
     period = _period(f.period()) if f.has("notice") else None
     look = (f"पाठ में {period} का ज़िक्र है; देखें कि यह किस पर लागू होता है। " if period else "") + \
-        "देखें कि बदलाव से पहले सूचना मिलती है या नहीं, बदलाव के बाद सेवा छोड़ने का अधिकार है या नहीं, और क्या-क्या बदला जा सकता है इसकी कोई सीमा है या नहीं।"
+        "देखें कि बदलाव से पहले नोटिस मिलता है या नहीं, बदलाव के बाद सेवा छोड़ने का अधिकार है या नहीं, और क्या-क्या बदला जा सकता है इसकी कोई सीमा है या नहीं।"
     return says, why, look
 
 
 def content_removal(f: Facts) -> Slots:
-    says = f"कंपनी कहती है कि वह{_when(f)} आपकी सामग्री हटा सकती है" + (", और इसकी पूर्व सूचना नहीं देगी।" if f.has("no_notice") else "।")
+    says = f"कंपनी कहती है कि वह{_when(f)} आपकी सामग्री हटा सकती है" + (", और इसका पूर्व नोटिस नहीं देगी।" if f.has("no_notice") else "।")
     why = "आपकी डाली हुई या सहेजी हुई चीज़ें गायब हो सकती हैं, और यह फ़ैसला कंपनी अकेले करती है।" + ("" if f.has("appeal") else " उद्धृत शब्दों में अपील का कोई ज़िक्र नहीं है।")
     look = "देखें कि हटाने से पहले चेतावनी, कारण, अपील का तरीका और अपनी सामग्री डाउनलोड करने का मौका मिलता है या नहीं।"
     return says, why, look
@@ -153,7 +153,7 @@ def liquidated_damages(f: Facts) -> Slots:
 
 def termination_for_convenience(f: Facts) -> Slots:
     p = _period(f.period()) if f.has("notice") or f.has("period") else None
-    return ("कोई भी पक्ष बिना कारण बताए अनुबंध ख़त्म कर सकता है" + (f", इसके लिए {p} की सूचना देनी होगी।" if p else "।"),
+    return ("कोई भी पक्ष बिना कारण बताए अनुबंध ख़त्म कर सकता है" + (f", इसके लिए {p} का नोटिस देना होगा।" if p else "।"),
             "सौदा जल्दी ख़त्म हो सकता है, जिससे आप पर खर्च का बोझ रह सकता है या आपके पास आपूर्तिकर्ता या ग्राहक नहीं बचेगा।",
             "देखें कि नोटिस की अवधि क्या है, यह अधिकार दोनों पक्षों को है या नहीं, और बाहर निकलने पर कौन-सा भुगतान देना होगा।")
 
@@ -161,7 +161,7 @@ def termination_for_convenience(f: Facts) -> Slots:
 def change_of_control(f: Facts) -> Slots:
     return ("किसी पक्ष के विलय, बिक्री या मालिकाना बदलने पर अनुबंध के तहत कुछ अधिकार लागू हो जाते हैं" + (", जैसे सहमति लेना ज़रूरी होना।" if f.has("consent") else "।"),
             "एक तरफ़ बदलाव होने से दूसरा पक्ष सौदा ख़त्म कर सकता है या उसे रोक सकता है।",
-            "देखें कि अधिकार किसके पास है, कितनी सूचना चाहिए, और यह कब तक चलता है।")
+            "देखें कि अधिकार किसके पास है, कितना नोटिस चाहिए, और यह कब तक चलता है।")
 
 
 def anti_assignment(f: Facts) -> Slots:
@@ -204,9 +204,9 @@ def minimum_commitment(f: Facts) -> Slots:
 
 def audit_rights(f: Facts) -> Slots:
     p = _period(f.period()) if f.has("notice") else None
-    return ("कोई पक्ष दूसरे पक्ष के रिकॉर्ड या जगहों की जाँच कर सकता है" + (f", इसके लिए {p} की सूचना देनी होगी।" if p else "।"),
+    return ("कोई पक्ष दूसरे पक्ष के रिकॉर्ड या जगहों की जाँच कर सकता है" + (f", इसके लिए {p} का नोटिस देना होगा।" if p else "।"),
             "दूसरा पक्ष आपके खाते देख सकता है, और जाँच में जो मिले उससे अतिरिक्त भुगतान करना पड़ सकता है।",
-            "देखें कि जाँच कितनी बार हो सकती है, कितनी सूचना दी जाएगी, रिकॉर्ड की गोपनीयता कैसे रहेगी और खर्च कौन उठाएगा।")
+            "देखें कि जाँच कितनी बार हो सकती है, कितना नोटिस दिया जाएगा, रिकॉर्ड की गोपनीयता कैसे रहेगी और खर्च कौन उठाएगा।")
 
 
 TEMPLATES: dict[str, Callable[[Facts], Slots]] = {
@@ -222,9 +222,9 @@ TEMPLATES: dict[str, Callable[[Facts], Slots]] = {
 def hedged(display: str) -> Slots:
     return (f"इसे “{display}” के रूप में चिह्नित किया गया है, लेकिन सिर्फ़ उद्धृत शब्दों से यह साफ़ नहीं दिखता।",
             "अगर यह लागू होता है, तो यह जोखिम या नियंत्रण दूसरे पक्ष की ओर झुका सकता है।",
-            "इस चिह्न पर भरोसा करने से पहले इस उद्धरण के आसपास की पूरी धारा पढ़ें।")
+            "इस चिह्न पर भरोसा करने से पहले इस उद्धरण के आसपास का पूरा खंड पढ़ें।")
 
 
 def generic(label: str, definition: str) -> Slots:
     return (f"ये शब्द इस पैटर्न से मेल खाते हैं: {definition}", "यह जोखिम या नियंत्रण दूसरे पक्ष की ओर झुका सकता है।",
-            "पूरी धारा पढ़ें और सीमाएँ, अपवाद और सूचना की शर्तें देखें।")
+            "पूरा खंड पढ़ें और सीमाएँ, अपवाद और नोटिस की शर्तें देखें।")

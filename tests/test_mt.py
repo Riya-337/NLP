@@ -62,7 +62,7 @@ def test_protect_masks_amounts_acts_places_numbers_and_forces_terms():
     masked, mp = E.protect(t)
     reps = {v[0]: v[1] for v in mp.values()}
     assert reps["Rs. 1,000"] == reps["Arbitration and Conciliation Act, 1996"] == reps["Bengaluru"] == reps["30"] == "span"
-    assert reps["मध्यस्थता"] == reps["ज़िम्मेदारी"] == "term"  # legal terms forced to their Hindi equivalents
+    assert reps["मध्यस्थता"] == reps["दायित्व"] == "term"  # legal terms forced to their Hindi equivalents (दायित्व: the word expert legal Hindi uses, see hindi_terms_check)
     assert "Rs." not in masked and "Bengaluru" not in masked and "1996" not in masked
     # nothing is protected twice: the amount's digits are not also masked as a bare number
     assert len(set(mp)) == len(mp)
@@ -180,6 +180,8 @@ def test_api_status_translate_errors_and_validation(monkeypatch, cache_dir):
     st = c.get("/api/mt/status").json()
     assert st["enabled"] and st["max_chars"] == E.MAX_CHARS and st["languages"][0]["code"] == "hi" and "available" in st["languages"][0]
     assert c.post("/api/translate", json={"text": "hello world", "target": "zz"}).status_code == 503
+    refused = c.post("/api/translate", json={"text": "hello world", "target": "ta"})  # Tamil was removed: Hindi is the only language offered
+    assert refused.status_code == 503 and "Available: hi" in refused.text
     assert c.post("/api/translate", json={"text": "", "target": "hi"}).status_code == 422
     monkeypatch.setattr(appmod.REGISTRY, "mt", lambda lang, engine=None: FakeEngine())
     assert c.post("/api/translate", json={"text": "word " * 700, "target": "hi"}).status_code == 400  # over the limit, model never asked
@@ -212,36 +214,48 @@ def test_worker_process_translates_and_gives_its_memory_back(cache_dir):
         p.translate_sentences(["hello"])
 
 
-# ------------------------------------------------------------------------------------ several models, many languages
+# ------------------------------------------------------------------------------------ several models; Hindi is the one language offered
+@pytest.fixture
+def second_language(monkeypatch):
+    """The app offers Hindi only (see LANG_INFO), but the engine itself is language-generic: add Tamil, which NLLB can write, to test that machinery."""
+    monkeypatch.setitem(E.LANG_INFO, "ta", ("Tamil", "தமிழ்"))
+    monkeypatch.setitem(E.MODELS["nllb"].targets, "ta", "tam_Taml")
+
+
 def test_best_model_is_the_better_installed_one_else_the_one_to_download(monkeypatch):
     nllb, marian = E.MODELS["nllb"], E.MODELS["marian-hi"]
     monkeypatch.setattr(E, "is_cached", lambda s: s.key in installed)
     installed = {"nllb", "marian-hi"}
-    assert E.best("hi") is nllb and E.best("ta") is nllb  # NLLB preferred where installed
+    assert E.best("hi") is nllb  # NLLB preferred where installed
     installed = {"marian-hi"}
-    assert E.best("hi") is marian  # fall back to the small model for Hindi
-    assert E.best("ta") is nllb  # Tamil has no small model: NLLB is what to download
+    assert E.best("hi") is marian  # fall back to the small model
     installed = set()
     assert E.best("hi") is nllb and E.best("zz") is None
 
 
-def test_nllb_serves_ten_indian_languages_and_marian_only_hindi():
-    assert set(E.MODELS["nllb"].targets) == set(E.LANG_INFO) and len(E.LANG_INFO) == 10
-    assert set(E.MODELS["marian-hi"].targets) == {"hi"}
+def test_only_hindi_is_offered_and_both_models_serve_it():
+    """Tamil and the other eight NLLB languages were removed: nothing in this project can check them, so they are not offered."""
+    assert set(E.LANG_INFO) == set(E.MODELS["nllb"].targets) == set(E.MODELS["marian-hi"].targets) == {"hi"}
+    assert E.supported_languages() == ["hi"]
+    assert E.best("ta") is None and E.best("mr") is None
     assert E.MODELS["nllb"].licence == "CC-BY-NC-4.0"  # non-commercial: stated, never hidden
-    assert E.supported_languages()[0] == "hi"
 
 
-def test_status_lists_every_language_with_its_engine_and_availability(monkeypatch):
+def test_status_lists_the_language_with_its_engine_and_availability(monkeypatch):
     monkeypatch.setattr(E, "is_cached", lambda s: s.key == "marian-hi")
     st = {r["code"]: r for r in E.status()}
-    assert set(st) >= set(E.LANG_INFO)
+    assert set(st) == {"hi"}
     assert st["hi"]["available"] and st["hi"]["engine"] == "marian-hi"
-    assert not st["ta"]["available"] and st["ta"]["engine"] == "nllb" and st["ta"]["size_mb"] > 2000
     assert {m["key"]: m["installed"] for m in E.models_status()} == {"nllb": False, "marian-hi": True}
 
 
-def test_language_is_passed_through_and_forced_terms_are_hindi_only(cache_dir):
+def test_status_of_a_language_only_the_big_model_covers(monkeypatch, second_language):
+    monkeypatch.setattr(E, "is_cached", lambda s: s.key == "marian-hi")
+    ta = {r["code"]: r for r in E.status()}["ta"]
+    assert not ta["available"] and ta["engine"] == "nllb" and ta["size_mb"] > 2000
+
+
+def test_language_is_passed_through_and_forced_terms_are_hindi_only(cache_dir, second_language):
     seen = {}
 
     class Spy(FakeEngine):
@@ -260,7 +274,7 @@ def test_language_is_passed_through_and_forced_terms_are_hindi_only(cache_dir):
     assert a["cached"] is False and b["cached"] is False and b["language"] == "ta"
 
 
-def test_engine_can_be_forced_to_the_light_model(monkeypatch):
+def test_engine_can_be_forced_to_the_light_model(monkeypatch, second_language):
     from src.serve.registry import Registry
 
     monkeypatch.setattr(E, "is_cached", lambda s: True)
@@ -306,15 +320,13 @@ def test_a_model_without_masking_is_retried_with_masking_when_a_figure_changes(c
 
 @pytest.mark.skipif(os.environ.get("CRISK_TEST_NLLB") != "1" or not E.is_cached(E.MODELS["nllb"]),
                     reason="heavy (~2 GB while it runs): set CRISK_TEST_NLLB=1 with NLLB installed (python scripts/download_mt.py nllb)")
-def test_real_nllb_worker_translates_hindi_and_tamil_with_figures_intact(cache_dir):
+def test_real_nllb_worker_translates_hindi_with_figures_intact(cache_dir):
     p = E.MTProcess(E.MODELS["nllb"], threads=2)
     try:
         text = "The seat of arbitration shall be Bengaluru and liability shall not exceed Rs. 1,000 within 30 days."
         hi = E.translate_text(p, text, lang="hi", use_cache=False)
-        ta = E.translate_text(p, text, lang="ta", use_cache=False)
-        assert any("ऀ" <= c <= "ॿ" for c in hi["translation"]) and any("஀" <= c <= "௿" for c in ta["translation"])
-        for r in (hi, ta):
-            assert r["missing_numbers"] == [] and r["model"].endswith("nllb-200-distilled-600M")
+        assert any("ऀ" <= c <= "ॿ" for c in hi["translation"])
+        assert hi["missing_numbers"] == [] and hi["model"].endswith("nllb-200-distilled-600M")
         assert "Rs. 1,000" in hi["translation"] or "1,000" in hi["translation"]
     finally:
         p.close()
@@ -352,7 +364,7 @@ def test_memory_guard_falls_back_to_the_lighter_model_when_the_big_one_does_not_
     assert made2 == ["marian-hi"] and eng.spec.key == "marian-hi"
 
 
-def test_memory_guard_refuses_clearly_when_nothing_fits_and_when_a_model_was_forced(monkeypatch):
+def test_memory_guard_refuses_clearly_when_nothing_fits_and_when_a_model_was_forced(monkeypatch, second_language):
     monkeypatch.delenv("CRISK_MT_MIN_FREE_MB", raising=False)
     reg, made = _spy_registry(monkeypatch)
     monkeypatch.setattr(E, "available_mb", lambda: 300)

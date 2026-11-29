@@ -275,3 +275,8 @@ def segment(doc_id: str, raw: str, *, max_chars: int = MAX_UNIT_CHARS, min_chars
 
 def spans_of(units: list[Unit]) -> list[Span]:
     return [u.span for u in units]
+
+
+def sentence_spans(text: str) -> list[tuple[int, int]]:
+    """Sentence boundaries of one paragraph, with the same legal-aware rules as the unit segmenter (Rs. / Pvt. / No. / e.g. do not end a sentence)."""
+    return _sentences(text, 0, len(text))

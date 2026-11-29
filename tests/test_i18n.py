@@ -62,6 +62,35 @@ def test_simple_english_is_actually_simpler():
     assert sum(grades_si) < sum(grades_en)
 
 
+def test_simple_english_is_clearly_more_casual_not_just_a_little_easier():
+    """The reader must SEE the difference: a gap of at least 2 school grades, shorter sentences, and a last slot that asks questions."""
+    from src.nlp import readability
+
+    en, si = [], []
+    for label, span in SPANS.items():
+        ex = explain_text(label, span)
+        s = ex.i18n["simple"]
+        en.append(readability.metrics(ex.text))
+        si.append(readability.metrics(" ".join(s.values())))
+        assert "Ask" in s["look"], (label, s["look"])  # "Ask: ..." / "... Ask how to use it.": the last slot tells the reader what to ask
+    mean = lambda rows, k: sum(r[k] for r in rows) / len(rows)  # noqa: E731
+    assert mean(si, "fk_grade") <= mean(en, "fk_grade") - 2.0, (mean(en, "fk_grade"), mean(si, "fk_grade"))
+    assert mean(si, "fk_grade") <= 4.5
+    assert mean(si, "avg_sentence") < mean(en, "avg_sentence") - 1.5
+    assert mean(si, "flesch") > mean(en, "flesch") + 8
+
+
+def test_every_label_has_a_one_line_gist_in_all_three_languages():
+    for label in TEMPLATES:
+        g = {lang: i18n.label_gist(lang, label) for lang in ("en", "simple", "hi")}
+        assert all(g.values()), (label, g)
+        assert DEVANAGARI.search(g["hi"]) and not DEVANAGARI.search(g["en"] + g["simple"])
+        assert len(g["simple"].split()) <= 16 and g["simple"] != g["en"]
+        assert not re.search(r"\d", " ".join(g.values()))  # facts come from the contract, never from a canned line
+    assert i18n.label_i18n("Arbitration")["en"]["gist"] and i18n.label_i18n("Arbitration")["hi"]["gist"]
+    assert i18n.label_gist("hi", "Warranty Duration") == ""  # no gist for a label we have none for: the screen then shows nothing, not a guess
+
+
 def test_no_legal_verdict_words_in_any_language():
     banned = re.compile(r"\b(illegal|unlawful|invalid|unenforceable|not enforceable|you should sue|void)\b", re.I)
     for label, span in SPANS.items():

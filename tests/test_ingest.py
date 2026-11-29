@@ -71,4 +71,6 @@ def test_api_extract_reports_refusals_as_400_and_unknown_api_routes_as_404(tmp_p
     # a mistyped API call must not come back as the web page with status 200
     for p in ("/api/nope", "/api/results/..%2Fapp", "/api"):
         assert c.get(p).status_code == 404, p
-    assert c.get("/some/page").status_code in (200, 404)  # client-side routes still reach the single-page app when it is built
+    assert c.get("/some/page").status_code == 404  # the API server has no pages of its own...
+    home = c.get("/")  # ...except a signpost to the app (the app on :8080)
+    assert home.status_code == 200 and "8080" in home.text and "cd frontend" in home.text and "/docs" in home.text

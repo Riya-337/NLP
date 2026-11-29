@@ -50,15 +50,13 @@ _NLP_STATE = "unloaded"  # 'spacy' | 'heuristic'
 
 
 def _get_nlp():
+    """The shared pipeline (src/nlp/spacy_nlp.py): loaded once for the whole app, also used by the plain-English converter."""
     global _NLP, _NLP_STATE
     if _NLP_STATE == "unloaded":
-        try:
-            import spacy
+        from src.nlp import spacy_nlp
 
-            _NLP = spacy.load("en_core_web_sm", disable=["lemmatizer"])
-            _NLP_STATE = "spacy"
-        except Exception:
-            _NLP, _NLP_STATE = None, "heuristic"
+        _NLP = spacy_nlp.get_nlp()
+        _NLP_STATE = spacy_nlp.backend()
     return _NLP
 
 
@@ -129,9 +127,9 @@ def check_banned(expl: str) -> tuple[bool, list[str]]:
 
 @lru_cache(maxsize=8192)
 def reading_grade(text: str) -> float:
-    import textstat
+    from src.nlp.readability import fk_grade  # our own syllable rule: no dictionary download (see the module's note)
 
-    return float(textstat.flesch_kincaid_grade(text))
+    return float(fk_grade(text))
 
 
 def word_count(text: str) -> int:

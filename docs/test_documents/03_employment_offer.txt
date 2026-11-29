@@ -1,0 +1,27 @@
+FICTIONAL TEST DOCUMENT. Written for Clause Risk Lab to test the app. It is not a real agreement and not legal advice.
+
+NIMBUS ANALYTICS PRIVATE LIMITED: TERMS OF EMPLOYMENT (Bengaluru)
+
+1. Role and changes
+The Employee is appointed as Associate Software Engineer. The Company may change the Employee's role, work location, working hours, salary structure and any policy at any time at its sole discretion, and the Employee shall accept every change.
+
+2. Pay
+The fixed salary is Rs. 6,00,000 per year. A variable pay of up to Rs. 1,50,000 per year may be paid at the absolute discretion of the Company, and the Company is not bound to pay it even if the targets are met.
+
+3. Training bond
+The Company will give training to the Employee. If the Employee leaves the Company, or is terminated for any reason, within twenty-four (24) months of joining, the Employee shall pay the Company Rs. 3,00,000 as a training cost, which the Company may recover from the final salary.
+
+4. Notice period
+The Employee shall give ninety (90) days' notice or pay three months' salary in lieu. The Company may terminate the employment at any time without notice and without giving any reason.
+
+5. Non-compete
+For a period of two (2) years after the employment ends, the Employee shall not work for, advise or start any business anywhere in India that competes with the Company or with any client of the Company.
+
+6. Inventions
+All ideas, software and inventions that the Employee creates during the employment, whether or not during working hours and whether or not related to the Company's business, shall belong to the Company only, and the Employee gives up all rights over them.
+
+7. Confidentiality
+The Employee shall keep all information about the Company confidential for ever. The Employee shall be liable for all losses suffered by the Company, without any limit, if this clause is broken.
+
+8. Disputes
+Any dispute shall be decided by a sole arbitrator appointed by the Company, and the seat of arbitration shall be Bengaluru. The laws of India shall apply.

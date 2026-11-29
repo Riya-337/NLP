@@ -36,7 +36,7 @@ CHECKPOINTS = {
     "bert": "bert-base-uncased",
     "legalbert_small": "nlpaueb/legal-bert-small-uncased",
 }
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")  # mps = the Apple GPU (teammate's Mac)
 
 
 @dataclass

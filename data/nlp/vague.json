@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "about": "Wording that is easy to read two ways, or that leaves the real limit open. Each item has a pattern (regular expression, case-insensitive) and an explanation in English, Simple English and Hindi. These are reading aids: they say what is unclear and what to ask, never whether a clause is lawful. The wording is not reviewed by a lawyer.",
+  "kinds": {
+    "vague": {"en": "Unclear standard", "simple": "Not clearly explained", "hi": "अस्पष्ट मानक"},
+    "open": {"en": "Open-ended list", "simple": "A list that never ends", "hi": "अधूरी सूची"},
+    "discretion": {"en": "One side decides alone", "simple": "One side decides alone", "hi": "एक पक्ष अकेले तय करता है"},
+    "timing": {"en": "No fixed time", "simple": "No fixed time", "hi": "कोई तय समय नहीं"},
+    "scope": {"en": "Who or what is covered?", "simple": "Who or what? Not clear", "hi": "कौन या क्या शामिल है?"},
+    "modal": {"en": "Word with two meanings", "simple": "A word that can mean two things", "hi": "दो मतलब वाला शब्द"},
+    "negation": {"en": "Double negative", "simple": "Hard to follow", "hi": "दोहरा निषेध"},
+    "legal": {"en": "Treated as true", "simple": "Treated as true", "hi": "सच मान लिया जाता है"}
+  },
+  "items": [
+    {
+      "id": "reasonable", "kind": "vague", "pattern": "\\breasonabl[ey]\\b",
+      "why": {"en": "The contract does not define what is reasonable, so the two sides can read it differently.", "simple": "The contract does not say what “reasonable” means. You and the other side may not agree.", "hi": "अनुबंध में “उचित” का मतलब नहीं बताया गया, इसलिए दोनों पक्ष इसे अलग-अलग तरह से समझ सकते हैं।"},
+      "ask": {"en": "What exactly counts as reasonable here, and who decides?", "simple": "Ask: what does “reasonable” mean here? Who decides?", "hi": "पूछें: यहाँ “उचित” का क्या मतलब है? यह कौन तय करेगा?"}
+    },
+    {
+      "id": "standard-words", "kind": "vague", "pattern": "\\b(?:appropriate|adequate|sufficient|satisfactory|suitable)(?:ly)?\\b",
+      "why": {"en": "Words like “appropriate” or “sufficient” are not measured, so it is unclear when the standard is met.", "simple": "Words like “appropriate” or “enough” do not say how much. It is hard to know when it is met.", "hi": "“उपयुक्त” या “पर्याप्त” जैसे शब्द नापे नहीं गए हैं, इसलिए साफ़ नहीं है कि शर्त कब पूरी मानी जाएगी।"},
+      "ask": {"en": "What would meet this standard, in numbers or examples?", "simple": "Ask for a number or an example.", "hi": "पूछें: कोई संख्या या उदाहरण दें, ताकि बात साफ़ हो जाए।"}
+    },
+    {
+      "id": "material", "kind": "vague", "pattern": "\\bmaterial(?:ly)?\\s+(?:breach|change|adverse|respect|effect|impact|default|violation)\\b|\\bmaterially\\b|\\bsignificant(?:ly)?\\b|\\bsubstantial(?:ly)?\\b",
+      "why": {"en": "“Material” or “significant” is not defined, so it is unclear how big a problem or change has to be.", "simple": "“Material” or “significant” is not defined. It is not clear how big a problem must be.", "hi": "“महत्वपूर्ण” या “गंभीर” की परिभाषा नहीं है, इसलिए साफ़ नहीं कि समस्या या बदलाव कितना बड़ा होना चाहिए।"},
+      "ask": {"en": "How big must the breach or change be to count, and who decides?", "simple": "Ask: how big must it be to count? Who decides?", "hi": "पूछें: कितना बड़ा होने पर यह गिना जाएगा? यह कौन तय करेगा?"}
+    },
+    {
+      "id": "efforts", "kind": "vague", "pattern": "\\b(?:best|reasonable|commercially reasonable|all reasonable|good faith) (?:efforts?|endeavou?rs?)\\b",
+      "why": {"en": "“Efforts” clauses are hard to enforce: the contract does not say how much effort is enough.", "simple": "The contract says “try hard”, but not how hard. It is hard to say when someone has not tried enough.", "hi": "“प्रयास” वाली शर्तें लागू करना कठिन है: अनुबंध नहीं बताता कि कितना प्रयास काफ़ी है।"},
+      "ask": {"en": "What must actually be done, and how is it measured?", "simple": "Ask: what exactly must they do?", "hi": "पूछें: असल में क्या करना होगा और उसे कैसे नापा जाएगा?"}
+    },
+    {
+      "id": "subject-to", "kind": "vague", "pattern": "\\bsubject to\\b",
+      "why": {"en": "“Subject to” can mean “depends on” or “must follow”, and it does not say which.", "simple": "“Subject to” can mean “depends on” or “must obey”.", "hi": "“subject to” का मतलब “पर निर्भर” या “का पालन करना होगा” हो सकता है; यह साफ़ नहीं कि कौन-सा।"},
+      "ask": {"en": "Subject to what, exactly?", "simple": "Ask: depends on what?", "hi": "पूछें: किस पर निर्भर?"}
+    },
+    {
+      "id": "prompt", "kind": "timing", "pattern": "\\bpromptly\\b|\\bin a timely manner\\b|\\btimely\\b|\\bas soon as (?:practicable|possible|reasonably practicable)\\b|\\bwithout (?:undue )?delay\\b|\\bwithin a reasonable (?:time|period)\\b|\\bat the earliest\\b",
+      "why": {"en": "No deadline is given, so “promptly” or “as soon as possible” can mean different things to each side.", "simple": "There is no date or number of days. “Soon” can mean different things.", "hi": "कोई समय-सीमा नहीं दी गई, इसलिए “जल्द से जल्द” का मतलब हर पक्ष के लिए अलग हो सकता है।"},
+      "ask": {"en": "How many days exactly?", "simple": "Ask: how many days?", "hi": "पूछें: ठीक कितने दिन?"}
+    },
+    {
+      "id": "reasonable-notice", "kind": "timing", "pattern": "\\b(?:reasonable|sufficient|adequate|due|appropriate|advance) notice\\b",
+      "why": {"en": "The length of notice is not given.", "simple": "It does not say how many days of notice.", "hi": "सूचना कितने दिन पहले दी जाएगी, यह नहीं बताया गया।"},
+      "ask": {"en": "How many days of notice?", "simple": "Ask: how many days?", "hi": "पूछें: कितने दिन?"}
+    },
+    {
+      "id": "from-time-to-time", "kind": "timing", "pattern": "\\bfrom time to time\\b|\\bperiodically\\b|\\bon a regular basis\\b",
+      "why": {"en": "It does not say how often, so it can happen whenever one side chooses.", "simple": "It does not say how often. It can happen whenever one side wants.", "hi": "यह नहीं बताया गया कि कितनी बार, इसलिए यह एक पक्ष की मर्ज़ी से कभी भी हो सकता है।"},
+      "ask": {"en": "How often, and with what warning?", "simple": "Ask: how often? Will there be a warning?", "hi": "पूछें: कितनी बार, और क्या पहले से सूचना मिलेगी?"}
+    },
+    {
+      "id": "any-time", "kind": "timing", "pattern": "\\bat any time\\b|\\bany time\\b",
+      "why": {"en": "There is no limit on when this can happen, so it can happen at a moment that suits one side.", "simple": "There is no limit on when. It can happen whenever one side chooses.", "hi": "कब होगा, इस पर कोई सीमा नहीं है; यह किसी भी समय हो सकता है।"},
+      "ask": {"en": "Is there a minimum notice, or a reason that must be given?", "simple": "Ask: must they warn you first? Must they give a reason?", "hi": "पूछें: क्या पहले सूचना देना या कारण बताना ज़रूरी है?"}
+    },
+    {
+      "id": "without-notice", "kind": "timing", "pattern": "\\b(?:with or )?without (?:any )?(?:prior )?(?:notice|intimation|warning)\\b|\\bwithout (?:informing|telling|notifying) (?:you|the user|the customer)\\b",
+      "why": {"en": "It can happen without any warning, leaving no time to react.", "simple": "It can happen with no warning. You may have no time to react.", "hi": "यह बिना किसी चेतावनी के हो सकता है, इसलिए प्रतिक्रिया देने का समय नहीं मिलता।"},
+      "ask": {"en": "Is there any minimum notice, or a way to fix the problem first?", "simple": "Ask: is there a warning period? Can you fix it first?", "hi": "पूछें: क्या कोई न्यूनतम सूचना-अवधि है? क्या पहले सुधार का मौका मिलेगा?"}
+    },
+    {
+      "id": "discretion", "kind": "discretion", "pattern": "\\b(?:sole|absolute|unfettered|complete)(?: and (?:absolute|sole))? discretion\\b|\\bas (?:it|we|they) (?:deems?|sees?) fit\\b|\\bas (?:it|we|they) deems? (?:necessary|appropriate|proper|desirable)\\b|\\bat (?:its|our|their) option\\b|\\bin (?:its|our|their) (?:sole )?judg?ement\\b",
+      "why": {"en": "One side decides alone, and the contract gives no test the other side can use to challenge the decision.", "simple": "One side decides alone. You cannot easily argue with the decision.", "hi": "फ़ैसला एक ही पक्ष अकेले करता है, और दूसरे पक्ष के लिए उसे चुनौती देने का कोई आधार नहीं दिया गया।"},
+      "ask": {"en": "Are there limits, reasons or a way to appeal?", "simple": "Ask: are there limits? Can you appeal?", "hi": "पूछें: क्या कोई सीमा, कारण या अपील का रास्ता है?"}
+    },
+    {
+      "id": "any-reason", "kind": "discretion", "pattern": "\\bfor any reason(?: or no reason| whatsoever)?\\b|\\bwith or without (?:cause|reason)\\b|\\bfor no reason\\b",
+      "why": {"en": "It lets one side act without having to give a reason.", "simple": "They can do it without giving you a reason.", "hi": "इससे एक पक्ष बिना कोई कारण बताए कार्रवाई कर सकता है।"},
+      "ask": {"en": "Is there a list of valid reasons, and a way to challenge?", "simple": "Ask: must they give a reason? Can you complain?", "hi": "पूछें: क्या कारण बताना ज़रूरी है? क्या आप शिकायत कर सकते हैं?"}
+    },
+    {
+      "id": "not-limited", "kind": "open", "pattern": "\\bincluding,? (?:but )?(?:not limited to|without limitation)\\b|\\bwithout limitation\\b",
+      "why": {"en": "The list is not complete: other things that are not named may also be covered.", "simple": "The list does not end. Things that are not named can also count.", "hi": "यह सूची पूरी नहीं है; जिन चीज़ों का नाम नहीं लिया गया, वे भी शामिल हो सकती हैं।"},
+      "ask": {"en": "What else could be included?", "simple": "Ask: what else can be added?", "hi": "पूछें: और क्या-क्या शामिल हो सकता है?"}
+    },
+    {
+      "id": "and-or", "kind": "open", "pattern": "\\band/or\\b",
+      "why": {"en": "“And/or” can mean one, the other, or both, so the meaning may be unclear.", "simple": "“And/or” can mean one, the other, or both.", "hi": "“और/या” का मतलब एक, दूसरा या दोनों हो सकता है, इसलिए अर्थ साफ़ नहीं रहता।"},
+      "ask": {"en": "Which of the two (or both) is meant?", "simple": "Ask: is it one, the other, or both?", "hi": "पूछें: कौन-सा (या दोनों) मतलब है?"}
+    },
+    {
+      "id": "etc", "kind": "open", "pattern": "\\betc\\b\\.?|\\band so on\\b|\\band the like\\b|\\band similar\\b",
+      "why": {"en": "The list is left open, so other things that are not named may also be covered.", "simple": "The list does not end. Things that are not named can also count.", "hi": "सूची खुली छोड़ दी गई है, इसलिए जिन चीज़ों का नाम नहीं लिया गया, वे भी शामिल हो सकती हैं।"},
+      "ask": {"en": "What else could be included?", "simple": "Ask: what else can be added?", "hi": "पूछें: और क्या-क्या शामिल हो सकता है?"}
+    },
+    {
+      "id": "any-other", "kind": "open", "pattern": "\\bsuch other\\b|\\bany other (?:reason|purpose|matter|cause|manner|means|person|party)\\b",
+      "why": {"en": "It adds unnamed reasons, purposes or cases, which widens what the clause covers.", "simple": "It adds other reasons that are not named. The clause covers more than it says.", "hi": "यह ऐसे कारण या मामले जोड़ता है जिनका नाम नहीं लिया गया, इसलिए खंड का दायरा बढ़ जाता है।"},
+      "ask": {"en": "Which other cases are meant?", "simple": "Ask: which other cases?", "hi": "पूछें: और कौन-से मामले?"}
+    },
+    {
+      "id": "applicable-law", "kind": "scope", "pattern": "\\bapplicable laws?\\b",
+      "why": {"en": "It does not name the law, so it is unclear which country’s or state’s rules apply.", "simple": "It does not say which law. It is not clear which country’s or state’s rules apply.", "hi": "क़ानून का नाम नहीं दिया गया, इसलिए साफ़ नहीं कि किस देश या राज्य के नियम लागू होंगे।"},
+      "ask": {"en": "Which law, exactly?", "simple": "Ask: which law?", "hi": "पूछें: कौन-सा क़ानून?"}
+    },
+    {
+      "id": "third-parties", "kind": "scope", "pattern": "\\bthird[- ]part(?:y|ies)\\b|\\baffiliates?\\b|\\bbusiness partners?\\b|\\bservice providers?\\b",
+      "why": {"en": "It does not say who these other parties are, so you cannot tell who may get your data or rights.", "simple": "It does not say who these other companies are.", "hi": "यह नहीं बताया गया कि ये दूसरे पक्ष कौन हैं, इसलिए पता नहीं चलता कि आपकी जानकारी या अधिकार किसे मिल सकते हैं।"},
+      "ask": {"en": "Who are they, and what can they do?", "simple": "Ask: who are they? What can they do?", "hi": "पूछें: वे कौन हैं और क्या कर सकते हैं?"}
+    },
+    {
+      "id": "as-applicable", "kind": "scope", "pattern": "\\b(?:as|where|if) applicable\\b|\\bas the case may be\\b|\\bwhere (?:necessary|required)\\b|\\bif (?:necessary|required)\\b",
+      "why": {"en": "It leaves open when the rule applies, so the reader cannot tell if it applies to them.", "simple": "It does not say when it applies. You cannot tell if it is about you.", "hi": "यह खुला छोड़ देता है कि नियम कब लागू होगा, इसलिए पाठक नहीं जान पाता कि यह उस पर लागू है या नहीं।"},
+      "ask": {"en": "When does it apply, and to whom?", "simple": "Ask: when does it apply? To whom?", "hi": "पूछें: यह कब और किस पर लागू होता है?"}
+    },
+    {
+      "id": "may-not", "kind": "modal", "pattern": "\\bmay not\\b",
+      "why": {"en": "“May not” can mean “is not allowed to” or “might not”. The meaning changes who is responsible.", "simple": "“May not” can mean “is not allowed to” or “might not”. These are very different.", "hi": "“may not” का मतलब “अनुमति नहीं है” या “हो सकता है न हो” दोनों हो सकता है; दोनों में बहुत अंतर है।"},
+      "ask": {"en": "Is this a ban, or only a possibility?", "simple": "Ask: is it forbidden, or only possible?", "hi": "पूछें: क्या यह मनाही है या सिर्फ़ संभावना?"}
+    },
+    {
+      "id": "should", "kind": "modal", "pattern": "\\bshould\\b",
+      "why": {"en": "“Should” can mean a duty or only advice, so it is unclear whether it is binding.", "simple": "“Should” can mean a rule or only advice.", "hi": "“should” का मतलब नियम या सिर्फ़ सलाह हो सकता है, इसलिए साफ़ नहीं कि यह बाध्यकारी है या नहीं।"},
+      "ask": {"en": "Must this be done, or is it only advice?", "simple": "Ask: is it a must, or only advice?", "hi": "पूछें: क्या यह ज़रूरी है या सिर्फ़ सलाह?"}
+    },
+    {
+      "id": "not-unreasonably", "kind": "negation", "pattern": "\\bnot unreasonably (?:withheld|delayed|refused|conditioned|denied)\\b",
+      "why": {"en": "A double negative: it is hard to tell exactly when consent may be refused.", "simple": "This is a double “no”. It is hard to follow.", "hi": "यह दोहरा निषेध है; समझना कठिन है कि सहमति कब रोकी जा सकती है।"},
+      "ask": {"en": "In plain words, when can consent be refused?", "simple": "Ask: when can they say no?", "hi": "पूछें: आसान शब्दों में, सहमति कब रोकी जा सकती है?"}
+    },
+    {
+      "id": "deemed", "kind": "legal", "pattern": "\\bdeemed\\b",
+      "why": {"en": "“Deemed” means something is treated as true even if it did not happen, for example that you accepted.", "simple": "“Deemed” means it is treated as true, even if you did nothing.", "hi": "“deemed” का मतलब है कि कोई बात सच मान ली जाती है, भले ही आपने कुछ न किया हो।"},
+      "ask": {"en": "What is being treated as true, and can you object?", "simple": "Ask: what is treated as true? Can you object?", "hi": "पूछें: क्या सच मान लिया जा रहा है और क्या आप आपत्ति कर सकते हैं?"}
+    }
+  ]
+}

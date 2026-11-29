@@ -187,7 +187,10 @@ def analyze_events(
     t0 = time.time()
     text = ingest.normalise(text)
     units = segment(doc_id, text)
-    detect = registry.domain().detect(units)
+    try:
+        detect = registry.domain().detect(units)
+    except (FileNotFoundError, OSError) as e:  # no trained detector and no raw data to train one: the rule cues still work
+        detect = {"profile": "consumer", "p_commercial": 0.5, "confidence": 0.0, "n_units": 0, "unavailable": f"{type(e).__name__}: {e}"}
     used = detect["profile"] if profile == "auto" else profile
     status = registry.status()[used]
     yield {

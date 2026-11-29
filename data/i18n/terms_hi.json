@@ -1,5 +1,5 @@
 {
-  "note": "Legal terms forced into the Hindi machine translation: each match is replaced by a placeholder before translation and restored as the Hindi term afterwards (terminology-constrained translation). Hand-written, not reviewed by a native speaker or a lawyer. Longer phrases first.",
+  "note": "Legal terms forced into the Hindi machine translation: each match is replaced by a placeholder before translation and restored as the Hindi term afterwards (terminology-constrained translation). Hand-written, not reviewed by a lawyer. Longer phrases first.",
   "terms": [
     {"pattern": "class[- ]actions?", "hi": "सामूहिक मुकदमा"},
     {"pattern": "force majeure", "hi": "अप्रत्याशित घटना (force majeure)"},
@@ -10,19 +10,19 @@
     {"pattern": "stamp dut(?:y|ies)", "hi": "स्टाम्प शुल्क"},
     {"pattern": "arbitrators?", "hi": "मध्यस्थ"},
     {"pattern": "arbitration", "hi": "मध्यस्थता"},
-    {"pattern": "jurisdiction", "hi": "क्षेत्राधिकार"},
+    {"pattern": "jurisdiction", "hi": "क्षेत्राधिकार (अधिकारिता)"},
     {"pattern": "indemnif(?:y|ies|ication)|indemnity", "hi": "क्षतिपूर्ति"},
-    {"pattern": "liabilit(?:y|ies)", "hi": "ज़िम्मेदारी"},
+    {"pattern": "liabilit(?:y|ies)", "hi": "दायित्व"},
     {"pattern": "damages", "hi": "हर्जाना"},
     {"pattern": "termination", "hi": "समाप्ति"},
     {"pattern": "breach(?:es)?", "hi": "उल्लंघन"},
     {"pattern": "warrant(?:y|ies)", "hi": "वारंटी"},
     {"pattern": "penalt(?:y|ies)", "hi": "जुर्माना"},
     {"pattern": "consent", "hi": "सहमति"},
-    {"pattern": "notice", "hi": "सूचना"},
+    {"pattern": "notice", "hi": "नोटिस"},
     {"pattern": "disputes?", "hi": "विवाद"},
     {"pattern": "courts?", "hi": "अदालत"},
     {"pattern": "agreements?|contracts?", "hi": "अनुबंध"},
-    {"pattern": "parties", "hi": "पक्ष"}
+    {"pattern": "parties", "hi": "पक्षकार"}
   ]
 }

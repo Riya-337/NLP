@@ -1,13 +1,14 @@
 """Download the offline translation model(s) used by the app's "Translate" button.
 
   python scripts/download_mt.py                 # the small Hindi model (marian-hi, ~306 MB, CC-BY-4.0)
-  python scripts/download_mt.py nllb            # NLLB-200 600M: better Hindi and nine more Indian languages (~2.5 GB, CC-BY-NC-4.0), then
-                                                # packs a one-time int8 copy (~1.6 GB on disk; peak ~3.5 GB of RAM for a minute while converting)
+  python scripts/download_mt.py nllb            # NLLB-200 600M: better Hindi (~2.5 GB download, CC-BY-NC-4.0), then packs a one-time
+                                                # int8 copy (~1.7 GB on disk; peak ~3.5 GB of RAM for a minute while converting) and
+                                                # then the 2.3 GB original can be deleted: the app only ever reads the packed copy
 
 Models are saved as plain files in <CRISK_HOME>/mt/<model> (by default D:/contract-risk/mt/...), outside the repository, so nothing
-here is ever committed. Language codes work too (`hi`, `ta`, ... pick the best model for that language). The app works without any
-of them; the Translate button then says what to run. A model is loaded only when you press Translate, in its own worker process
-that ends after the idle limit (see src/mt/engine.py).
+here is ever committed. The language code `hi` also works (picks the best model for Hindi; Hindi is the only language the app offers).
+The app works without any of them; the Translate button then says what to run. A model is loaded only when you press Translate, in its
+own worker process that ends after the idle limit (see src/mt/engine.py).
 
 LICENCES: the NLLB-200 weights are CC-BY-NC-4.0: research and education only, not for a commercial product. Marian opus-mt is CC-BY-4.0.
 """

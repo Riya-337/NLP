@@ -1,7 +1,7 @@
 # Frontend design notes: what similar applications do, and what this app took from them
 
-The in-house React frontend (`frontend/`) is the one in use. The Lovable-built frontend (prompt in `LOVABLE_FRONTEND_PROMPT.md`) will be
-added later against the same API, so every UI idea below is also reflected in that prompt.
+The app in `frontend/` (designed from the prompt in `FRONTEND_PROMPT.md`) is the **only** frontend. The earlier in-house React
+frontend was removed once everything it did had been ported (text size, summary, filters, plain words, translation, study screens). Every UI idea below is reflected there.
 
 ## What was reviewed
 
@@ -31,7 +31,7 @@ page.
 
 ## Honest limits of the interface
 
-* The Hindi and Simple English wording is hand-written and unreviewed; the machine translation is modest (chrF 33.5 against that same Hindi).
+* The Hindi and Simple English wording is hand-written and has not been reviewed by a lawyer; machine translation of the quote is a separate, labelled feature.
 * Listen needs a device voice for the language; with none, the button is hidden rather than reading Hindi in an English voice.
 * The on-device browser translator is optional, differs by browser, and can hang; the button gives up after six seconds.
 * The first Translate press starts the worker (about 5 s for the small model, 10 s for NLLB); later presses take 1 to 3 s until the idle limit ends it. A *Better / Light* switch shows each model's memory cost.

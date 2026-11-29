@@ -17,6 +17,7 @@ alone and drops unsupported ones.
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 from dataclasses import dataclass, field
@@ -212,6 +213,9 @@ class LLMSystem:
         self.run_idx = run_idx
         self.kind = kind
         self.max_new_tokens = max_new_tokens
+        # The JSON prefill helps a 3B+ local model stay on format, but a 1.5B model just closes the list ('{}]}') every
+        # time, so it can be switched off with CRISK_LLM_PREFILL=0 (the run's manifest records which was used).
+        prefill = prefill and os.environ.get("CRISK_LLM_PREFILL", "1") != "0"
         self.prefill = '{"findings": [' if prefill and hasattr(client.inner, "lm") else ""
         self.ledger = G.GroundingLedger()
         self.stats = {"n_findings": 0, "over_budget": 0, "parse_fail": 0, "verify_dropped": 0, "tokens_in": 0, "tokens_out": 0, "wall_s": 0.0, "calls": 0}

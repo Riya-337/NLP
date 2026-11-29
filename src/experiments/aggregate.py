@@ -163,6 +163,29 @@ def llm_section() -> dict | None:
                      "ledger": t["ledger"], "parse_failure_rate": t["parse_failure_rate"], "per_label": m["per_label"]})
     if not rows:
         return None
+    # the LLM runs score a subset; compare the other systems on the SAME clauses (their full-test numbers are not comparable)
+    Y = utos()["test"]["Y"].astype(int)
+    best = (read_table("utos_bert_sweep") or {}).get("selected")
+    refs = {"tfidf": "tfidf-utos"}
+    if best:
+        rs = _seed_runs(rf"legalbert-{best['loss']}-lr{best['lr']:g}-s\d+-utos")
+        if rs:
+            refs["legalbert"] = rs[0]
+    for r in rows:
+        if not (RUNS / r["run_id"] / "preds.npz").exists():  # the saved predictions are not in git: without them this run is shown as it is
+            continue
+        z = load_preds(r["run_id"])
+        if "idx" not in z:
+            continue
+        idx = z["idx"]
+        r["same_subset"] = {}
+        for sid, rid in refs.items():
+            if not (RUNS / rid / "preds.npz").exists():
+                continue
+            zz = load_preds(rid)
+            summ = D.detection_summary(Y[idx], zz["P_test"][idx], zz["thr"][0], UTOS_LABELS)
+            r["same_subset"][sid] = {"run": rid, "macro_f1": summ["macro_f1"], "micro_f1_empty": summ["micro_f1_empty"]}
+        r["n_positive_clauses"] = int((Y[idx].sum(1) > 0).sum())
     # run-to-run variation on the repeat subset (same conditions, shuffled label order)
     var = {}
     for c in ("C1", "C2", "C3"):
@@ -174,9 +197,20 @@ def llm_section() -> dict | None:
     return {"rows": rows, "run_variation": var, "fresh": fresh}
 
 
+def study_section() -> dict | None:
+    """Unblinded human-study results, computed from the stored labels once any exist (also kept as tables/study_summary.json)."""
+    from src.study import analysis, store
+
+    if not store.plan() or not store.final_labels():
+        return read_table("study_summary")
+    res = analysis.results()
+    write_table("study_summary", res)
+    return res
+
+
 def main() -> dict:
     out = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "utos": utos_section(), "cuad": cuad_section(), "faithfulness": faith_section(), "llm": llm_section(),
-           "transfer": read_table("transfer_tfidf"), "indian_sample": read_table("fresh_eval"), "human_study": read_table("study_summary")}
+           "transfer": read_table("transfer_tfidf"), "indian_sample": read_table("fresh_eval"), "human_study": study_section()}
     write_table("summary", out)
     have = [k for k, v in out.items() if v and k != "generated"]
     print("summary.json written; sections:", have)

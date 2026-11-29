@@ -15,7 +15,10 @@ LOCAL_LLM = os.environ.get("CRISK_LOCAL_LLM", "Qwen/Qwen2.5-3B-Instruct")
 ANTHROPIC_MODEL = os.environ.get("CRISK_ANTHROPIC_MODEL", "claude-haiku-5-5")
 
 # ---- keep the app light ------------------------------------------------------------------------------------
-# CRISK_DEVICE=cpu     run Legal-BERT inference on the CPU (no GPU memory at all; ~1-3 s for a typical contract)
+# CRISK_DEVICE=cpu     run Legal-BERT inference on the CPU: no GPU memory at all, but SLOW and CPU-heavy. Measured on this project's
+#                      laptop for a 330-word page with its evidence: ~17 s on 4 CPU threads vs ~1.2 s on the GPU, which peaks at
+#                      ~2.5 GB of video memory and gives it back after the idle limit below. The default ("auto") uses the GPU
+#                      only when Legal-BERT is asked for (the TF-IDF default never touches torch); pick "cpu" if the GPU is busy.
 # CRISK_THREADS=4      cap torch's CPU threads so analysis never saturates the machine
 # CRISK_IDLE_UNLOAD_S  GPU/transformer models are released after this many idle seconds (default 120)
 # CRISK_ENABLE_LLM=1   the prompted LLM (a ~6 GB local model) is OFF unless you opt in; the API backend needs no GPU

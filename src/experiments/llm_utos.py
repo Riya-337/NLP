@@ -68,7 +68,7 @@ def run(condition: str, run_idx: int, n: int | None, client: CachedClient, d=Non
     parsed_bad = sysm.stats["parse_fail"] / max(len(idx), 1)
     out = {
         "run_id": rid, "condition": condition, "run_idx": run_idx, "n": len(idx), "split": split, "model": client.model, "k_demos": k if condition in ("C2", "C3") else 0,
-        "backend": "anthropic" if isinstance(client.inner, AnthropicClient) else "local",
+        "backend": "anthropic" if isinstance(client.inner, AnthropicClient) else "local", "json_prefill": bool(sysm.prefill),
         "metrics": strip_boot(res), "ledger": led, "parse_failure_rate": parsed_bad,
         "cache": {"hits": client.hits, "misses": client.misses}, "wall_seconds_this_process": round(wall, 1),
         "note": "LLM confidence is verbalised, not a calibrated probability; ties at 0 make AUPRC a step function.",
