@@ -1,13 +1,27 @@
 import type { ReactNode } from "react";
 import { Info, LoaderCircle } from "lucide-react";
 
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/language-context";
+
 // Small building blocks shared by the two annotation workspaces. Styles live in styles.css under `.ann-*`.
 
 export function Spinner({ label }: { label?: string }) {
+  const language = useLang();
   return (
     <span className="ann-spinner" role="status">
-      <LoaderCircle aria-hidden="true" /> {label ?? "Loading…"}
+      <LoaderCircle aria-hidden="true" /> {label ?? t(language, "Loading…")}
     </span>
+  );
+}
+
+/** A short "what is this page for?" box at the top of a screen. It can be folded away. */
+export function AboutBox({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="ann-about" open>
+      <summary>{title}</summary>
+      <div className="ann-about-body">{children}</div>
+    </details>
   );
 }
 
@@ -98,6 +112,7 @@ export function Segmented<T extends string>({
   options: { value: T; label: string }[];
   label: string;
 }) {
+  const language = useLang();
   return (
     <div className="ann-seg" role="group" aria-label={label}>
       {options.map((o) => (
@@ -107,7 +122,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
         >
-          {o.label}
+          {t(language, o.label)}
         </button>
       ))}
     </div>

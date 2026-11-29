@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { useResearchStatus, type ResearchStatus } from "@/hooks/use-research-status";
 import { LANG_CODE, LANGUAGES, loadLanguage, saveLanguage, t, type Language } from "@/lib/i18n";
 import { LanguageProvider, useLang } from "@/lib/language-context";
+import type { LiveCheck } from "@/lib/review";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,11 +71,20 @@ function ClauseRiskLab() {
     saveLanguage(next);
   };
   const [notice, setNotice] = useState("");
+  // A message about a loaded file should not stay on screen for ever, or follow the reader to the other pages.
+  useEffect(() => {
+    if (!notice) return;
+    const id = setTimeout(() => setNotice(""), 12000);
+    return () => clearTimeout(id);
+  }, [notice]);
   const [menuOpen, setMenuOpen] = useState(false);
   const status = useResearchStatus(section);
+  // what the last contract check found, kept here so the Results page can show it live
+  const [liveCheck, setLiveCheck] = useState<LiveCheck | null>(null);
 
   function navigateToSection(next: Section) {
     setSection(next);
+    setNotice("");
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -205,10 +215,16 @@ function ClauseRiskLab() {
                 active={section === "Review"}
                 onNotice={setNotice}
                 goto={navigateToSection}
+                onSummary={setLiveCheck}
               />
             </div>
             {section !== "Review" && (
-              <SectionContent section={section} setSection={navigateToSection} status={status} />
+              <SectionContent
+                section={section}
+                setSection={navigateToSection}
+                status={status}
+                liveCheck={liveCheck}
+              />
             )}
           </main>
         </div>
@@ -221,7 +237,9 @@ function SectionContent({
   section,
   setSection,
   status,
+  liveCheck,
 }: {
+  liveCheck: LiveCheck | null;
   section: Exclude<Section, "Review">;
   setSection: (section: Section) => void;
   status: ResearchStatus;
@@ -233,23 +251,23 @@ function SectionContent({
   > = {
     Results: {
       eyebrow: "RESEARCH SNAPSHOT",
-      title: "What the evaluations show.",
+      title: "What the checker found, and how well it does.",
       subtitle:
-        "A transparent overview of reported model results, evidence quality, and work still to be done.",
+        "The top of this page follows what you do: the contract you last checked and your marks on the Indian documents. The saved research figures come after.",
       icon: FlaskConical,
     },
     "Indian sample": {
-      eyebrow: "INDIA-FOCUSED EVALUATION",
-      title: "Label Indian documents.",
+      eyebrow: "TEST ON INDIAN DOCUMENTS",
+      title: "Test the checker on Indian documents.",
       subtitle:
-        "Prepare Indian contract samples and measure how well systems trained on US and EU text handle them.",
+        "Mark real Indian documents by hand, so the app can measure how well its checker works on them.",
       icon: Globe2,
     },
     "Faithfulness study": {
-      eyebrow: "HUMAN REVIEW STUDY",
-      title: "Do explanations follow the words?",
+      eyebrow: "RATING STUDY",
+      title: "Do the reasons follow the words?",
       subtitle:
-        "A blinded study of whether plain-language reasons are supported by the exact quoted clause.",
+        "A small study: two people rate whether each plain-language reason really follows from the exact words of the clause, without knowing which tool wrote it.",
       icon: ClipboardCheck,
     },
     Method: {
@@ -276,19 +294,9 @@ function SectionContent({
           <Icon aria-hidden="true" />
         </span>
       </div>
-      {language !== "English" &&
-        (section === "Indian sample" || section === "Faithfulness study") && (
-          <div className="notice-banner" role="note">
-            <Info aria-hidden="true" />
-            <span>
-              {t(
-                language,
-                "These annotation screens are tools for the research team and are in English only.",
-              )}
-            </span>
-          </div>
-        )}
-      {section === "Results" && <ResultsPage status={status} />}
+      {section === "Results" && (
+        <ResultsPage status={status} liveCheck={liveCheck} goto={setSection} />
+      )}
       {section === "Indian sample" && (
         <>
           <FreshWorkspace onChange={status.reload} />

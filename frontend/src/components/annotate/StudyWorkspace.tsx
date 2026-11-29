@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { Check } from "lucide-react";
 
-import { Banner, Chip, Markdown, Panel, ProgressBar, Spinner } from "@/components/annotate/ui";
+import {
+  AboutBox,
+  Banner,
+  Chip,
+  Markdown,
+  Panel,
+  ProgressBar,
+  Spinner,
+} from "@/components/annotate/ui";
 import { StudyAnnotate } from "@/components/annotate/StudyAnnotate";
 import { Adjudicate, Agreement, StudyResults } from "@/components/annotate/StudyReview";
 import {
@@ -18,6 +26,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { num, type StudyState } from "@/lib/annotate";
+import { CODEBOOK } from "@/lib/codebook-i18n";
+import { LANG_CODE, t } from "@/lib/i18n";
+import { useLang } from "@/lib/language-context";
 
 type Tab = "overview" | "codebook" | "annotate" | "agreement" | "adjudicate" | "results";
 const TABS: [Tab, string][] = [
@@ -31,6 +42,7 @@ const TABS: [Tab, string][] = [
 
 /** The blinded manual faithfulness study: does each explanation follow from the span it points at? Protocol, codebook, annotation, agreement, adjudication, results. */
 export function StudyWorkspace() {
+  const language = useLang();
   const [tab, setTab] = useState<Tab>("overview");
   const [state, setState] = useState<StudyState | null>(null);
   const [err, setErr] = useState("");
@@ -49,19 +61,40 @@ export function StudyWorkspace() {
     void refresh();
   }, [refresh]);
 
-  if (err && !state) return <Banner tone="bad">Could not load the study: {err}</Banner>;
-  if (!state) return <Spinner label="Loading the study…" />;
+  if (err && !state)
+    return (
+      <Banner tone="bad">
+        {t(language, "Could not load the study:")} {t(language, err)}
+      </Banner>
+    );
+  if (!state) return <Spinner label={t(language, "Loading the study…")} />;
   return (
     <div className="ann-page">
-      <p className="ann-lede">
-        Does the explanation <i>follow from</i> the highlighted span? Automatic metrics cannot
-        answer that, so this is a small, blinded annotation study with a frozen codebook, a pilot
-        gate and adjudication.
-      </p>
-      <div className="ann-tabs" role="tablist" aria-label="Study steps">
+      <AboutBox title={t(language, "What is this page for?")}>
+        <p>
+          {t(
+            language,
+            "This is a small study for the project report. It asks one question: does each plain-language reason really follow from the exact words of the clause it points at? Automatic scores cannot answer that, so two people rate it by hand.",
+          )}
+        </p>
+        <p>
+          {t(
+            language,
+            "The two people do not know which tool wrote each reason. This is called “blinded”: it stops them from favouring a tool.",
+          )}
+        </p>
+
+        <p>
+          {t(
+            language,
+            "Step 1 below, “Freeze the codebook”, locks the rating rules before anyone rates, so the rules cannot be changed quietly later. It affects only this study, not the contract checker.",
+          )}
+        </p>
+      </AboutBox>
+      <div className="ann-tabs" role="tablist" aria-label={t(language, "Study steps")}>
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
-            {label}
+            {t(language, label)}
           </button>
         ))}
       </div>
@@ -84,6 +117,7 @@ function Overview({
   refresh: () => Promise<void>;
   go: (t: Tab) => void;
 }) {
+  const language = useLang();
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState<{ tone: "good" | "bad"; text: string } | null>(null);
   const act = async (path: string, label: string) => {
@@ -91,10 +125,10 @@ function Overview({
     setMsg(null);
     try {
       await api.post(path, {});
-      setMsg({ tone: "good", text: `${label}: done.` });
+      setMsg({ tone: "good", text: t(language, "{what}: done.", { what: t(language, label) }) });
       await refresh();
     } catch (e) {
-      setMsg({ tone: "bad", text: (e as Error).message });
+      setMsg({ tone: "bad", text: t(language, (e as Error).message) });
     } finally {
       setBusy("");
     }
@@ -104,14 +138,20 @@ function Overview({
   const steps: { done: boolean; title: string; body: string; action?: React.ReactNode }[] = [
     {
       done: cb.frozen && !cb.modified_since_freeze,
-      title: "Freeze the codebook",
-      body: "Written before any result is seen, hashed, and tamper-evident. This cannot be undone: freeze only when the codebook is final.",
+      title: t(language, "Freeze the codebook"),
+      body: t(
+        language,
+        "The codebook is the rulebook that the raters follow. Freezing saves a fingerprint of it, with the date, so nobody can quietly change the rules after seeing results. You cannot undo it from the app, so freeze only when the rules are final. It affects only this study, not the contract checker.",
+      ),
       action: !cb.frozen && (
         <Confirm
-          trigger="Freeze codebook v1.0"
-          title="Freeze the codebook?"
-          body="Freezing fixes the codebook’s wording and records its hash. Any later edit is then shown as “modified after freeze”. Do this only when the codebook is final and before anyone annotates."
-          confirm="Freeze it"
+          trigger={t(language, "Freeze codebook v1.0")}
+          title={t(language, "Freeze the codebook?")}
+          body={t(
+            language,
+            "Freezing saves a fingerprint (hash) of the codebook, with today’s date, in the file data/annotations/study/codebook.lock.json. After that, any edit to the codebook is shown as “modified after freeze”. You cannot undo this from the app. It affects only this study, not the contract checker or any other page. Do it once, when the codebook is final and before anyone rates.",
+          )}
+          confirm={t(language, "Freeze it")}
           disabled={!!busy}
           onConfirm={() => void act("/study/freeze", "Freeze")}
         />
@@ -119,14 +159,20 @@ function Overview({
     },
     {
       done: state.built,
-      title: "Draw the blinded sample",
-      body: "TF-IDF versus Legal-BERT, 25 each: 13 true positives, 8 false positives, 4 rare-label; fixed seed; plus 10 pilot items. About 40% come from your Indian sample once it is annotated.",
+      title: t(language, "Draw the blinded sample"),
+      body: t(
+        language,
+        "TF-IDF versus Legal-BERT, 25 each: 13 true positives, 8 false positives, 4 rare-label; fixed seed; plus 10 pilot items. About 40% come from your Indian sample once it is annotated.",
+      ),
       action: cb.frozen && !state.built && (
         <Confirm
-          trigger="Build sample"
-          title="Draw the blinded sample?"
-          body="This draws the study items with the fixed seed and writes the blinded item list and the answer key. Do it once, after the Indian sample is annotated if you want Indian items in the study."
-          confirm="Draw the sample"
+          trigger={t(language, "Build sample")}
+          title={t(language, "Draw the blinded sample?")}
+          body={t(
+            language,
+            "This draws the study items with the fixed seed and writes the blinded item list and the answer key. Do it once, after the Indian sample is annotated if you want Indian items in the study.",
+          )}
+          confirm={t(language, "Draw the sample")}
           disabled={!!busy}
           onConfirm={() => void act("/study/build", "Build sample")}
         />
@@ -134,43 +180,56 @@ function Overview({
     },
     {
       done: !!gate?.passed,
-      title: "Pilot: both annotators, 10 items",
-      body: `Krippendorff α on axis 3 must reach ${gate?.threshold ?? 0.6} (or be overridden with a recorded reason). With only 10 items α is noisy: treat a miss as a prompt to re-read the codebook together, not as a verdict.`,
+      title: t(language, "Pilot: both annotators, 10 items"),
+      body: t(
+        language,
+        "Krippendorff α on axis 3 must reach {threshold} (or be overridden with a recorded reason). With only 10 items α is noisy: treat a miss as a prompt to re-read the codebook together, not as a verdict.",
+        { threshold: gate?.threshold ?? 0.6 },
+      ),
       action: state.built && (
         <Button size="sm" variant="outline" onClick={() => go("annotate")}>
-          Annotate
+          {t(language, "Annotate")}
         </Button>
       ),
     },
     {
       done: false,
-      title: "Main round",
-      body: "Both annotate a 20-item overlap; the other 30 are split between the two annotators. About 45 items each. No skipping; forced completion.",
+      title: t(language, "Main round"),
+      body: t(
+        language,
+        "Both annotate a 20-item overlap; the other 30 are split between the two annotators. About 45 items each. No skipping; forced completion.",
+      ),
     },
     {
       done: false,
-      title: "Adjudicate",
-      body: "Resolve disagreements by discussion; the rule is recorded per item. Agreement is reported before and after.",
+      title: t(language, "Adjudicate"),
+      body: t(
+        language,
+        "Resolve disagreements by discussion; the rule is recorded per item. Agreement is reported before and after.",
+      ),
       action: state.built && (
         <Button size="sm" variant="outline" onClick={() => go("adjudicate")}>
-          Open queue
+          {t(language, "Open queue")}
         </Button>
       ),
     },
     {
       done: false,
-      title: "Unblind and analyse",
-      body: "Faithfulness rate per system with intervals, the true-positive / false-positive / rare breakdown, the error taxonomy, and the link to the automatic metrics.",
+      title: t(language, "Unblind and analyse"),
+      body: t(
+        language,
+        "Faithfulness rate per system with intervals, the true-positive / false-positive / rare breakdown, the error taxonomy, and the link to the automatic metrics.",
+      ),
       action: state.built && (
         <Button size="sm" variant="outline" onClick={() => go("results")}>
-          Results
+          {t(language, "Results")}
         </Button>
       ),
     },
   ];
   return (
     <div className="ann-grid2">
-      <Panel title="Protocol">
+      <Panel title={t(language, "Protocol")}>
         <ol className="ann-steps">
           {steps.map((s, i) => (
             <li key={s.title}>
@@ -188,41 +247,50 @@ function Overview({
         {msg && <Banner tone={msg.tone}>{msg.text}</Banner>}
       </Panel>
       <div className="ann-col">
-        <Panel title="Status">
+        <Panel title={t(language, "Status")}>
           <div className="ann-col">
             <div className="ann-row ann-wrap">
-              <b>Codebook</b>
+              <b>{t(language, "Codebook")}</b>
               {cb.frozen ? (
                 <Chip tone={cb.modified_since_freeze ? "bad" : "good"}>
-                  {cb.modified_since_freeze ? "MODIFIED after freeze" : `frozen · v${cb.version}`}
+                  {cb.modified_since_freeze
+                    ? t(language, "MODIFIED after freeze")
+                    : t(language, "frozen · v{version}", { version: cb.version ?? "" })}
                 </Chip>
               ) : (
-                <Chip tone="warn">not frozen</Chip>
+                <Chip tone="warn">{t(language, "not frozen")}</Chip>
               )}
               <span className="ann-mono ann-small ann-muted">{cb.hash.slice(0, 16)}…</span>
             </div>
             {cb.frozen && (
               <div className="ann-small ann-muted">
-                Frozen at {cb.frozen_at?.replace("T", " ")}. Any later edit changes the hash and is
-                shown here.
+                {t(
+                  language,
+                  "Frozen at {when}. Any later edit changes the hash and is shown here.",
+                  { when: cb.frozen_at?.replace("T", " ") ?? "" },
+                )}
               </div>
             )}
             {state.built && state.plan ? (
               <>
                 <div className="ann-row ann-wrap">
-                  <b>Sample</b>
+                  <b>{t(language, "Sample")}</b>
                   <Chip tone="good">
-                    {state.plan.n_main} main + {state.plan.n_pilot} pilot
+                    {t(language, "{main} main + {pilot} pilot", {
+                      main: state.plan.n_main,
+                      pilot: state.plan.n_pilot,
+                    })}
                   </Chip>
                   <span className="ann-small ann-muted">
-                    seed {state.plan.seed} · {state.plan.systems.join(", ")}
+                    {t(language, "seed {seed}", { seed: state.plan.seed })} ·{" "}
+                    {state.plan.systems.join(", ")}
                   </span>
                   {Object.entries(state.plan.n_by_data).map(([k, v]) => (
                     <Chip key={k}>
                       {k === "indian-sample"
-                        ? "Indian sample"
+                        ? t(language, "Indian sample")
                         : k === "unfair-tos"
-                          ? "Unfair-ToS test"
+                          ? t(language, "Unfair-ToS test")
                           : k}
                       : {v}
                     </Chip>
@@ -230,7 +298,7 @@ function Overview({
                 </div>
                 {Object.keys(state.plan.shortfalls).length > 0 && (
                   <Banner tone="warn">
-                    Shortfalls:{" "}
+                    {t(language, "Shortfalls:")}{" "}
                     {Object.entries(state.plan.shortfalls)
                       .map(([k, v]) => `${k}: ${v}`)
                       .join("; ")}
@@ -240,7 +308,7 @@ function Overview({
                   (["annotator1", "annotator2"] as const).map((a) => (
                     <div key={a}>
                       <div className="ann-row ann-small">
-                        <b>{a === "annotator1" ? "Annotator 1" : "Annotator 2"}</b>
+                        <b>{t(language, a === "annotator1" ? "Annotator 1" : "Annotator 2")}</b>
                         <span className="ann-muted">
                           {state.progress?.[a].done}/{state.progress?.[a].total}
                         </span>
@@ -248,21 +316,27 @@ function Overview({
                       <ProgressBar
                         value={state.progress?.[a].done ?? 0}
                         max={state.progress?.[a].total ?? 1}
-                        label={`${a} progress`}
+                        label={t(language, "{who} progress", {
+                          who: t(language, a === "annotator1" ? "Annotator 1" : "Annotator 2"),
+                        })}
                       />
                     </div>
                   ))}
                 {gate && (
                   <div className="ann-row">
-                    <b>Pilot gate</b>
+                    <b>{t(language, "Pilot gate")}</b>
                     {gate.passed ? (
-                      <Chip tone="good">passed · α = {num(gate.alpha)}</Chip>
+                      <Chip tone="good">
+                        {t(language, "passed · α = {alpha}", { alpha: num(gate.alpha) })}
+                      </Chip>
                     ) : gate.override ? (
-                      <Chip tone="warn">overridden</Chip>
+                      <Chip tone="warn">{t(language, "overridden")}</Chip>
                     ) : (
                       <Chip>
-                        {gate.n}/{gate.needed} paired
-                        {gate.alpha != null ? ` · α = ${num(gate.alpha)}` : ""}
+                        {t(language, "{n}/{needed} paired", { n: gate.n, needed: gate.needed })}
+                        {gate.alpha != null
+                          ? ` · ${t(language, "α = {alpha}", { alpha: num(gate.alpha) })}`
+                          : ""}
                       </Chip>
                     )}
                   </div>
@@ -270,33 +344,49 @@ function Overview({
               </>
             ) : (
               <div className="ann-small ann-muted">
-                No sample yet. The sampler reads candidate predictions from{" "}
-                <code>reports/runs/&lt;system&gt;/utos_flagged.jsonl</code>, produced on CPU by{" "}
-                <code>python -m src.experiments.collect_utos_preds</code>. Annotate the Indian
-                sample first if you want Indian items in the study.
+                <p>
+                  {t(
+                    language,
+                    "No items have been drawn yet. The sampler reads the flagged clauses of each system from this file:",
+                  )}
+                </p>
+                <code className="ann-code">reports/runs/&lt;system&gt;/utos_flagged.jsonl</code>
+                <p>{t(language, "The file is made, on the CPU only, by this command:")}</p>
+                <code className="ann-code">python -m src.experiments.collect_utos_preds</code>
+                <p>{t(language, "To include Indian items, mark the Indian documents first.")}</p>
               </div>
             )}
           </div>
         </Panel>
-        <Panel title="Why this design">
+        <Panel title={t(language, "Why this design")}>
           <ul className="ann-small ann-list">
             <li>
-              <b>Blinded:</b> annotators never see which system wrote an explanation, its
-              confidence, or the gold label; the key stays on the server until you open Results.
+              <b>{t(language, "Blinded:")}</b>{" "}
+              {t(
+                language,
+                "annotators never see which system wrote an explanation, its confidence, or the gold label; the key stays on the server until you open Results.",
+              )}
             </li>
             <li>
-              <b>n = 25 per system</b> gives roughly a ±20-point interval on a proportion: enough to
-              see a gap of 30 points or more, not a small one. This is a college-scale study and the
-              write-up should say so.
+              <b>{t(language, "n = 25 per system")}</b>{" "}
+              {t(
+                language,
+                "gives roughly a ±20-point interval on a proportion: enough to see a gap of 30 points or more, not a small one. This is a college-scale study and the write-up should say so.",
+              )}
             </li>
             <li>
-              <b>Pilot gate:</b> a codebook two people cannot apply consistently measures the
-              codebook, not the systems.
+              <b>{t(language, "Pilot gate:")}</b>{" "}
+              {t(
+                language,
+                "a codebook two people cannot apply consistently measures the codebook, not the systems.",
+              )}
             </li>
             <li>
-              <b>Expertise:</b> non-lawyers can judge{" "}
-              <i>does the explanation follow from the span</i> (logic); they cannot judge{" "}
-              <i>is this clause unfair</i>. Only the former is measured.
+              <b>{t(language, "Expertise:")}</b>{" "}
+              {t(
+                language,
+                "non-lawyers can judge “does the explanation follow from the span?” (logic); they cannot judge “is this clause unfair?”. Only the former is measured.",
+              )}
             </li>
           </ul>
         </Panel>
@@ -321,6 +411,7 @@ function Confirm({
   disabled: boolean;
   onConfirm: () => void;
 }) {
+  const language = useLang();
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -334,7 +425,7 @@ function Confirm({
           <AlertDialogDescription>{body}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Not yet</AlertDialogCancel>
+          <AlertDialogCancel>{t(language, "Not yet")}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm}>{confirm}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -343,6 +434,7 @@ function Confirm({
 }
 
 function Codebook() {
+  const language = useLang();
   const [cb, setCb] = useState<{
     markdown: string;
     hash: string;
@@ -356,23 +448,33 @@ function Codebook() {
       .then(setCb)
       .catch((e: Error) => setErr(e.message));
   }, []);
-  if (err) return <Banner tone="bad">{err}</Banner>;
+  if (err) return <Banner tone="bad">{t(language, err)}</Banner>;
   if (!cb) return <Spinner />;
+  const lc = LANG_CODE[language];
+  const translated = lc === "en" ? undefined : CODEBOOK[lc];
   return (
     <Panel
-      title="Codebook"
+      title={t(language, "Codebook")}
       aside={
         <span className="ann-mono ann-small">
-          sha256 {cb.hash.slice(0, 24)}…{" "}
+          {t(language, "sha256")} {cb.hash.slice(0, 24)}…{" "}
           {cb.frozen
             ? cb.modified_since_freeze
-              ? "· MODIFIED since freeze"
-              : "· frozen"
-            : "· not frozen"}
+              ? t(language, "· MODIFIED since freeze")
+              : t(language, "· frozen")
+            : t(language, "· not frozen")}
         </span>
       }
     >
-      <Markdown src={cb.markdown} />
+      {translated && (
+        <p className="ann-small ann-muted">
+          {t(
+            language,
+            "This is the codebook in your language, for reading. The official text, the one that is frozen and fingerprinted, is the English one.",
+          )}
+        </p>
+      )}
+      <Markdown src={translated ?? cb.markdown} />
     </Panel>
   );
 }

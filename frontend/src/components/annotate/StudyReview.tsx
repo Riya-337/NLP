@@ -15,6 +15,8 @@ import {
   type Gate,
   type StudyLabel,
 } from "@/lib/annotate";
+import { t, type Language } from "@/lib/i18n";
+import { useLang } from "@/lib/language-context";
 
 /* ── agreement ─────────────────────────────────────────────────────────────────────────────────────── */
 interface AxisStat {
@@ -39,11 +41,17 @@ interface AgreementResp {
 }
 
 function AgreeTable({ title, a }: { title: string; a?: AgreeBlock | null | undefined }) {
-  if (!a || !a.n) return <div className="ann-small ann-muted">{title}: no paired items yet.</div>;
+  const language = useLang();
+  if (!a || !a.n)
+    return (
+      <div className="ann-small ann-muted">
+        {t(language, "{title}: no paired items yet.", { title })}
+      </div>
+    );
   const row = (name: string, x: AxisStat | undefined, kind: "alpha" | "kappa" = "alpha") =>
     x && (
       <tr>
-        <td>{name}</td>
+        <td>{t(language, name)}</td>
         <td className="ann-n">
           <b>{num(kind === "alpha" ? x.alpha : x.kappa)}</b>
         </td>
@@ -54,22 +62,22 @@ function AgreeTable({ title, a }: { title: string; a?: AgreeBlock | null | undef
   return (
     <div>
       <h4 className="ann-h4">
-        {title} <span className="ann-muted">(n = {a.n})</span>
+        {title} <span className="ann-muted">{t(language, "(n = {n})", { n: a.n })}</span>
       </h4>
       <table className="ann-table">
         <thead>
           <tr>
-            <th>Axis</th>
-            <th className="ann-n">α / κ</th>
-            <th className="ann-n">95% CI</th>
-            <th className="ann-n">% agree</th>
+            <th>{t(language, "Axis")}</th>
+            <th className="ann-n">{t(language, "α / κ")}</th>
+            <th className="ann-n">{t(language, "95% CI")}</th>
+            <th className="ann-n">{t(language, "% agree")}</th>
           </tr>
         </thead>
         <tbody>
           {row("3 · Faithfulness (ordinal α)", a.faithfulness)}
           {a.faithful_binary && (
             <tr>
-              <td>faithful vs not (nominal α)</td>
+              <td>{t(language, "faithful vs not (nominal α)")}</td>
               <td className="ann-n">
                 <b>{num(a.faithful_binary.alpha)}</b>
               </td>
@@ -87,6 +95,7 @@ function AgreeTable({ title, a }: { title: string; a?: AgreeBlock | null | undef
 }
 
 export function Agreement({ refresh }: { refresh: () => Promise<void> }) {
+  const language = useLang();
   const [a, setA] = useState<AgreementResp | null>(null);
   const [reason, setReason] = useState("");
   const [err, setErr] = useState("");
@@ -101,13 +110,13 @@ export function Agreement({ refresh }: { refresh: () => Promise<void> }) {
   useEffect(() => {
     void load();
   }, [load]);
-  if (err) return <Banner>{err}</Banner>;
+  if (err) return <Banner>{t(language, err)}</Banner>;
   if (!a) return <Spinner />;
-  if (!a.pilot) return <Banner>No sample yet.</Banner>;
+  if (!a.pilot) return <Banner>{t(language, "No sample yet.")}</Banner>;
   const g = a.gate;
   return (
     <div className="ann-grid2">
-      <Panel title="Pilot gate">
+      <Panel title={t(language, "Pilot gate")}>
         <div className="ann-stat">
           <div
             className="ann-big"
@@ -116,27 +125,35 @@ export function Agreement({ refresh }: { refresh: () => Promise<void> }) {
             {g.alpha != null ? num(g.alpha) : "–"}
           </div>
           <div className="ann-small ann-muted">
-            Krippendorff α, axis 3 · gate ≥ {g.threshold} · {g.n}/{g.needed} pilot items paired
+            {t(
+              language,
+              "Krippendorff α, axis 3 · gate ≥ {threshold} · {n}/{needed} pilot items paired",
+              { threshold: g.threshold, n: g.n, needed: g.needed },
+            )}
           </div>
         </div>
         {g.passed ? (
-          <Banner tone="good">Gate passed: the main round is unlocked.</Banner>
+          <Banner tone="good">{t(language, "Gate passed: the main round is unlocked.")}</Banner>
         ) : g.override ? (
-          <Banner tone="warn">Overridden: “{g.override_reason}”</Banner>
+          <Banner tone="warn">
+            {t(language, "Overridden: “{reason}”", { reason: g.override_reason ?? "" })}
+          </Banner>
         ) : (
           <>
             <p className="ann-small ann-muted">
-              If α stays below {g.threshold}: revise the codebook (bump the version), draw a fresh
-              pilot, repeat. Last resort: collapse axis 3 to faithful / not, and report that you
-              did, with the original four-way distribution.
+              {t(
+                language,
+                "If α stays below {threshold}: revise the codebook (bump the version), draw a fresh pilot, repeat. Last resort: collapse axis 3 to faithful / not, and report that you did, with the original four-way distribution.",
+                { threshold: g.threshold },
+              )}
             </p>
             <label className="ann-field">
-              Override (recorded in the study log)
+              {t(language, "Override (recorded in the study log)")}
               <input
                 type="text"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="Why proceeding is justified (at least 10 characters)"
+                placeholder={t(language, "Why proceeding is justified (at least 10 characters)")}
               />
             </label>
             <Button
@@ -153,26 +170,28 @@ export function Agreement({ refresh }: { refresh: () => Promise<void> }) {
                 }
               }}
             >
-              Override the gate
+              {t(language, "Override the gate")}
             </Button>
           </>
         )}
       </Panel>
-      <Panel title="Agreement">
-        <AgreeTable title="Pilot" a={a.pilot} />
+      <Panel title={t(language, "Agreement")}>
+        <AgreeTable title={t(language, "Pilot")} a={a.pilot} />
         <AgreeTable
-          title="Main-round overlap, before adjudication"
+          title={t(language, "Main-round overlap, before adjudication")}
           a={a.overlap_pre_adjudication}
         />
         {a.overlap_post_adjudication_vs_final?.annotator1 && (
           <AgreeTable
-            title="After adjudication (annotator 1 vs final)"
+            title={t(language, "After adjudication (annotator 1 vs final)")}
             a={a.overlap_post_adjudication_vs_final.annotator1}
           />
         )}
         <p className="ann-small ann-muted">
-          Expect α of about 0.6 to 0.75 on axis 3. Above 0.9 the task is probably easier than
-          assumed: check for a leak.
+          {t(
+            language,
+            "Expect α of about 0.6 to 0.75 on axis 3. Above 0.9 the task is probably easier than assumed: check for a leak.",
+          )}
         </p>
       </Panel>
     </div>
@@ -191,12 +210,28 @@ interface Disagreement {
   adjudicated?: LabelRec | null;
 }
 
-const describe = (l: LabelRec | null | undefined) =>
-  l
-    ? `${l.span_validity ? "verbatim" : "NOT verbatim"} · relevance ${l.span_relevance} · ${l.faithfulness} · useful ${l.usefulness}${l.first_unsupported_claim ? ` · “${l.first_unsupported_claim}”` : ""}`
-    : "";
+const AXIS_NAME: Record<string, string> = {
+  span_validity: "Verbatim",
+  span_relevance: "Span relevance",
+  faithfulness: "Faithfulness",
+  usefulness: "Usefulness",
+};
+
+/** One annotator's answers on a single line, in the reader's language. */
+function describe(language: Language, l: LabelRec | null | undefined): string {
+  if (!l) return "";
+  const faith = FAITH.find((f) => f.v === l.faithfulness)?.label ?? l.faithfulness ?? "";
+  return [
+    t(language, l.span_validity ? "verbatim" : "NOT verbatim"),
+    t(language, "relevance {n}", { n: l.span_relevance ?? "" }),
+    t(language, faith),
+    t(language, "useful {n}", { n: l.usefulness ?? "" }),
+    ...(l.first_unsupported_claim ? [`“${l.first_unsupported_claim}”`] : []),
+  ].join(" · ");
+}
 
 export function Adjudicate() {
+  const language = useLang();
   const [d, setD] = useState<{ disagreements: Disagreement[]; n_adjudicated: number } | null>(null);
   const [i, setI] = useState(0);
   const [form, setForm] = useState<StudyLabel>({});
@@ -213,12 +248,15 @@ export function Adjudicate() {
   useEffect(() => {
     void load();
   }, [load]);
-  if (err) return <Banner tone="bad">{err}</Banner>;
+  if (err) return <Banner tone="bad">{t(language, err)}</Banner>;
   if (!d) return <Spinner />;
   if (!d.disagreements.length)
     return (
       <Banner>
-        No disagreements yet: they appear once both annotators have labelled overlap items.
+        {t(
+          language,
+          "No disagreements yet: they appear once both annotators have labelled overlap items.",
+        )}
       </Banner>
     );
   const open = d.disagreements.filter((x) => !x.adjudicated).length;
@@ -250,15 +288,18 @@ export function Adjudicate() {
   return (
     <div>
       <div className="ann-row ann-wrap">
-        <b>{open} open</b>
+        <b>{t(language, "{open} open", { open })}</b>
         <span className="ann-muted ann-small">
-          of {d.disagreements.length} disagreements · {d.n_adjudicated} adjudicated
+          {t(language, "of {total} disagreements · {done} adjudicated", {
+            total: d.disagreements.length,
+            done: d.n_adjudicated,
+          })}
         </span>
         <div className="ann-right ann-row">
           <Button
             size="sm"
             variant="outline"
-            aria-label="Previous disagreement"
+            aria-label={t(language, "Previous disagreement")}
             disabled={i === 0}
             onClick={() => {
               setI(i - 1);
@@ -273,7 +314,7 @@ export function Adjudicate() {
           <Button
             size="sm"
             variant="outline"
-            aria-label="Next disagreement"
+            aria-label={t(language, "Next disagreement")}
             disabled={i >= d.disagreements.length - 1}
             onClick={() => {
               setI(i + 1);
@@ -289,26 +330,29 @@ export function Adjudicate() {
           <BlindedItemView item={cur.item} />
           <div className="ann-panel ann-small">
             <div>
-              <b>Annotator 1:</b> {describe(cur.a)}
+              <b>{t(language, "Annotator 1:")}</b> {describe(language, cur.a)}
             </div>
             <div>
-              <b>Annotator 2:</b> {describe(cur.b)}
+              <b>{t(language, "Annotator 2:")}</b> {describe(language, cur.b)}
             </div>
-            <div className="ann-muted">Differ on: {cur.axes.join(", ")}</div>
+            <div className="ann-muted">
+              {t(language, "Differ on:")}{" "}
+              {cur.axes.map((x) => t(language, AXIS_NAME[x] ?? x)).join(", ")}
+            </div>
             {cur.adjudicated && (
               <div>
-                <Chip tone="good">adjudicated</Chip> {describe(cur.adjudicated)} —{" "}
-                <i>{cur.adjudicated.rule}</i>
+                <Chip tone="good">{t(language, "adjudicated")}</Chip>{" "}
+                {describe(language, cur.adjudicated)} — <i>{cur.adjudicated.rule}</i>
               </div>
             )}
           </div>
         </div>
-        <Panel title="Final decision">
+        <Panel title={t(language, "Final decision")}>
           <div className="ann-col">
             <label className="ann-field">
-              Verbatim?
+              {t(language, "Verbatim?")}
               <Segmented
-                label="Verbatim"
+                label={t(language, "Verbatim")}
                 value={form.span_validity === undefined ? "" : String(form.span_validity)}
                 onChange={(v) => setForm({ ...form, span_validity: v === "true" })}
                 options={[
@@ -318,21 +362,21 @@ export function Adjudicate() {
               />
             </label>
             <label className="ann-field">
-              Span relevance
+              {t(language, "Span relevance")}
               <Segmented
-                label="Span relevance"
+                label={t(language, "Span relevance")}
                 value={form.span_relevance === undefined ? "" : String(form.span_relevance)}
                 onChange={(v) => setForm({ ...form, span_relevance: Number(v) })}
                 options={["0", "1", "2"].map((v) => ({ value: v, label: v }))}
               />
             </label>
             <label className="ann-field">
-              Faithfulness
+              {t(language, "Faithfulness")}
               <Segmented<Faithfulness>
-                label="Faithfulness"
+                label={t(language, "Faithfulness")}
                 value={form.faithfulness ?? ""}
                 onChange={(v) => setForm({ ...form, faithfulness: v })}
-                options={FAITH.map((f) => ({ value: f.v, label: f.label.split(" ")[0] ?? f.v }))}
+                options={FAITH.map((f) => ({ value: f.v, label: f.label }))}
               />
             </label>
             {needsWhy && (
@@ -340,48 +384,51 @@ export function Adjudicate() {
                 <input
                   type="text"
                   className="ann-input"
-                  placeholder="First unsupported claim"
+                  placeholder={t(language, "First unsupported claim")}
                   value={form.first_unsupported_claim ?? ""}
                   onChange={(e) => setForm({ ...form, first_unsupported_claim: e.target.value })}
                 />
                 <select
                   className="ann-input"
-                  aria-label="Error category"
+                  aria-label={t(language, "Error category")}
                   value={form.error_category ?? ""}
                   onChange={(e) => setForm({ ...form, error_category: e.target.value })}
                 >
-                  <option value="">Error category…</option>
+                  <option value="">{t(language, "Error category…")}</option>
                   {ERR.map((x) => (
                     <option key={x.v} value={x.v}>
-                      {x.label}
+                      {t(language, x.label)}
                     </option>
                   ))}
                 </select>
               </>
             )}
             <label className="ann-field">
-              Usefulness
+              {t(language, "Usefulness")}
               <Segmented
-                label="Usefulness"
+                label={t(language, "Usefulness")}
                 value={form.usefulness === undefined ? "" : String(form.usefulness)}
                 onChange={(v) => setForm({ ...form, usefulness: Number(v) })}
                 options={["1", "2", "3", "4", "5"].map((v) => ({ value: v, label: v }))}
               />
             </label>
             <label className="ann-field">
-              Rule used
+              {t(language, "Rule used")}
               <input
                 type="text"
                 value={rule}
                 onChange={(e) => setRule(e.target.value)}
-                placeholder="e.g. “lower rating wins”, “defer to the codebook rule on numbers”"
+                placeholder={t(
+                  language,
+                  "e.g. “lower rating wins”, “defer to the codebook rule on numbers”",
+                )}
               />
             </label>
             <Button disabled={!rule.trim() || !labelComplete(form)} onClick={() => void save()}>
-              Save adjudication
+              {t(language, "Save adjudication")}
             </Button>
             <Button variant="ghost" size="sm" onClick={() => setForm({ ...cur.a })}>
-              Start from annotator 1’s labels
+              {t(language, "Start from annotator 1’s labels")}
             </Button>
           </div>
         </Panel>
@@ -418,6 +465,15 @@ interface ResultsData {
   validator_check: { agreement: number | null };
 }
 
+/** Where each final answer came from (the server sends these codes). */
+const SOURCE_NAME: Record<string, string> = {
+  adjudicated: "settled by discussion",
+  agreed: "both agreed",
+  annotator1_unadjudicated: "Annotator 1’s label, disagreement not settled",
+  annotator1: "Annotator 1 only",
+  annotator2: "Annotator 2 only",
+};
+
 const SYSTEM_NAME: Record<string, string> = {
   tfidf: "TF-IDF",
   legalbert: "Legal-BERT",
@@ -427,6 +483,7 @@ const SYSTEM_NAME: Record<string, string> = {
 const sysName = (s: string) => SYSTEM_NAME[s] ?? s;
 
 export function StudyResults() {
+  const language = useLang();
   const [go, setGo] = useState(false);
   const [r, setR] = useState<ResultsData | null>(null);
   const [err, setErr] = useState("");
@@ -443,25 +500,27 @@ export function StudyResults() {
         tone="warn"
         action={
           <Button size="sm" onClick={() => setGo(true)}>
-            Unblind and show results
+            {t(language, "Unblind and show results")}
           </Button>
         }
       >
-        Opening this tab reveals which system produced each explanation. Do it only when annotation
-        (and adjudication) is complete: the blinding is what makes the study valid.
+        {t(
+          language,
+          "Opening this tab reveals which system produced each explanation. Do it only when annotation (and adjudication) is complete: the blinding is what makes the study valid.",
+        )}
       </Banner>
     );
-  if (err) return <Banner tone="bad">{err}</Banner>;
+  if (err) return <Banner tone="bad">{t(language, err)}</Banner>;
   if (!r) return <Spinner />;
   const sys = Object.keys(r.per_system);
   return (
     <div className="ann-col ann-gap">
       <Panel
-        title="Faithfulness rate per system (95% bootstrap interval)"
+        title={t(language, "Faithfulness rate per system (95% bootstrap interval)")}
         aside={
           <Button variant="outline" size="sm" asChild>
             <a href="/api/study/export.csv" download>
-              Export CSV
+              {t(language, "Export CSV")}
             </a>
           </Button>
         }
@@ -478,7 +537,12 @@ export function StudyResults() {
                 <div
                   className="ann-forest-track"
                   role="img"
-                  aria-label={`${sysName(s)}: ${pct(x.faithful)} faithful, interval ${pct(x.faithful_ci[0])} to ${pct(x.faithful_ci[1])}`}
+                  aria-label={t(language, "{name}: {rate} faithful, interval {low} to {high}", {
+                    name: sysName(s),
+                    rate: pct(x.faithful),
+                    low: pct(x.faithful_ci[0]),
+                    high: pct(x.faithful_ci[1]),
+                  })}
                 >
                   <span
                     className="ann-forest-band"
@@ -490,29 +554,39 @@ export function StudyResults() {
                   <span className="ann-forest-dot" style={{ left: `${x.faithful * 100}%` }} />
                 </div>
                 <b>{pct(x.faithful)}</b>
-                <span className="ann-small ann-muted">≥ partial {pct(x.at_least_partial)}</span>
+                <span className="ann-small ann-muted">
+                  {t(language, "≥ partial")} {pct(x.at_least_partial)}
+                </span>
               </div>
             );
           })}
         </div>
         <p className="ann-small ann-muted">
-          Fully faithful explanations. Sources:{" "}
-          {Object.entries(r.sources)
-            .map(([k, v]) => `${k} ${v}`)
-            .join(", ")}
-          . The judgements come from non-experts on a <i>logical</i> question (does it follow from
-          the span?), not on whether a clause is actually unfair.
+          {t(
+            language,
+            "Fully faithful explanations. Sources: {sources}. The judgements come from non-experts on a logical question (does it follow from the span?), not on whether a clause is actually unfair.",
+            {
+              sources: Object.entries(r.sources)
+                .map(([k, v]) => `${t(language, SOURCE_NAME[k] ?? k)} ${v}`)
+                .join(", "),
+            },
+          )}
         </p>
       </Panel>
       <div className="ann-grid2">
-        <Panel title="Where unfaithfulness lives: true positives, false positives, rare labels">
+        <Panel
+          title={t(
+            language,
+            "Where unfaithfulness lives: true positives, false positives, rare labels",
+          )}
+        >
           <table className="ann-table">
             <thead>
               <tr>
-                <th>System</th>
-                <th className="ann-n">true positives</th>
-                <th className="ann-n">false positives</th>
-                <th className="ann-n">rare labels</th>
+                <th>{t(language, "System")}</th>
+                <th className="ann-n">{t(language, "true positives")}</th>
+                <th className="ann-n">{t(language, "false positives")}</th>
+                <th className="ann-n">{t(language, "rare labels")}</th>
               </tr>
             </thead>
             <tbody>
@@ -538,17 +612,21 @@ export function StudyResults() {
             </tbody>
           </table>
           <p className="ann-small ann-muted">
-            Unfaithfulness concentrating in false positives is the practically important result:
-            that is when a fluent wrong reason does the most harm.
+            {t(
+              language,
+              "Unfaithfulness concentrating in false positives is the practically important result: that is when a fluent wrong reason does the most harm.",
+            )}
           </p>
         </Panel>
-        <Panel title="Fluent but unfaithful (usefulness 4 or more, and not faithful)">
+        <Panel
+          title={t(language, "Fluent but unfaithful (usefulness 4 or more, and not faithful)")}
+        >
           <table className="ann-table">
             <thead>
               <tr>
-                <th>System</th>
-                <th className="ann-n">rate</th>
-                <th className="ann-n">mean usefulness</th>
+                <th>{t(language, "System")}</th>
+                <th className="ann-n">{t(language, "rate")}</th>
+                <th className="ann-n">{t(language, "mean usefulness")}</th>
               </tr>
             </thead>
             <tbody>
@@ -562,21 +640,23 @@ export function StudyResults() {
             </tbody>
           </table>
           <p className="ann-small ann-muted">
-            Usefulness is rated independently of correctness on purpose. A high value here alongside
-            low faithfulness is the dissociation the project is looking for.
+            {t(
+              language,
+              "Usefulness is rated independently of correctness on purpose. A high value here alongside low faithfulness is the dissociation the project is looking for.",
+            )}
           </p>
         </Panel>
       </div>
       {r.per_data && Object.keys(r.per_data).length > 1 && (
-        <Panel title="Public benchmark versus Indian text">
+        <Panel title={t(language, "Public benchmark versus Indian text")}>
           <table className="ann-table">
             <thead>
               <tr>
-                <th>Items from</th>
-                <th className="ann-n">n</th>
-                <th className="ann-n">faithful</th>
-                <th className="ann-n">≥ partial</th>
-                <th className="ann-n">mean usefulness</th>
+                <th>{t(language, "Items from")}</th>
+                <th className="ann-n">{t(language, "n")}</th>
+                <th className="ann-n">{t(language, "faithful")}</th>
+                <th className="ann-n">{t(language, "≥ partial")}</th>
+                <th className="ann-n">{t(language, "mean usefulness")}</th>
               </tr>
             </thead>
             <tbody>
@@ -584,9 +664,9 @@ export function StudyResults() {
                 <tr key={k}>
                   <td>
                     {k === "indian-sample"
-                      ? "Indian sample"
+                      ? t(language, "Indian sample")
                       : k === "unfair-tos"
-                        ? "Unfair-ToS test (US/EU)"
+                        ? t(language, "Unfair-ToS test")
                         : k}
                   </td>
                   <td className="ann-n">{x.n}</td>
@@ -609,26 +689,30 @@ export function StudyResults() {
             </tbody>
           </table>
           <p className="ann-small ann-muted">
-            With a few dozen items the intervals overlap heavily: read this as a description of what
-            the annotators saw, not as a test.
+            {t(
+              language,
+              "With a few dozen items the intervals overlap heavily: read this as a description of what the annotators saw, not as a test.",
+            )}
           </p>
         </Panel>
       )}
       <div className="ann-grid2">
-        <Panel title="Error taxonomy">
+        <Panel title={t(language, "Error taxonomy")}>
           {Object.keys(r.error_taxonomy).length ? (
             <table className="ann-table">
               <thead>
                 <tr>
-                  <th>Category</th>
-                  <th className="ann-n">count</th>
-                  <th>example</th>
+                  <th>{t(language, "Category")}</th>
+                  <th className="ann-n">{t(language, "count")}</th>
+                  <th>{t(language, "example")}</th>
                 </tr>
               </thead>
               <tbody>
                 {Object.entries(r.error_taxonomy).map(([c, v]) => (
                   <tr key={c}>
-                    <td>{c.replace(/_/g, " ")}</td>
+                    <td>
+                      {t(language, ERR.find((x) => x.v === c)?.label ?? c.replace(/_/g, " "))}
+                    </td>
                     <td className="ann-n">{Object.values(v.counts).reduce((a, b) => a + b, 0)}</td>
                     <td className="ann-small">“{Object.values(v.examples).flat()[0] ?? ""}”</td>
                   </tr>
@@ -636,10 +720,10 @@ export function StudyResults() {
               </tbody>
             </table>
           ) : (
-            <div className="ann-muted">No unfaithful items coded.</div>
+            <div className="ann-muted">{t(language, "No unfaithful items coded.")}</div>
           )}
         </Panel>
-        <Panel title="Human versus automatic faithfulness">
+        <Panel title={t(language, "Human versus automatic faithfulness")}>
           {(
             [
               ["Comprehensiveness", r.spearman_human_vs_comp],
@@ -647,25 +731,31 @@ export function StudyResults() {
             ] as const
           ).map(([name, x]) => (
             <div key={name} className="ann-row ann-wrap">
-              <b>{name}</b>
+              <b>{t(language, name)}</b>
               {x.rho != null ? (
                 <span>
-                  Spearman ρ = <b>{num(x.rho)}</b>
-                  {x.ci ? ` [${num(x.ci[0])}, ${num(x.ci[1])}]` : ""} · n = {x.n}
+                  {t(language, "Spearman ρ =")} <b>{num(x.rho)}</b>
+                  {x.ci ? ` [${num(x.ci[0])}, ${num(x.ci[1])}]` : ""} ·{" "}
+                  {t(language, "n = {n}", { n: x.n })}
                 </span>
               ) : (
-                <span className="ann-muted">n = {x.n} (too few)</span>
+                <span className="ann-muted">
+                  {t(language, "n = {n}", { n: x.n })} {t(language, "(too few)")}
+                </span>
               )}
             </div>
           ))}
           <p className="ann-small ann-muted">
-            A weak correlation on legal text is a publishable negative result: the cheap metrics do
-            not track what humans judge.
+            {t(
+              language,
+              "A weak correlation on legal text is a publishable negative result: the cheap metrics do not track what humans judge.",
+            )}
           </p>
           <div className="ann-small">
-            Validator check (axis 1 versus automatic):{" "}
-            {r.validator_check.agreement != null ? pct(r.validator_check.agreement, 1) : "–"}{" "}
-            agreement.
+            {t(language, "Validator check (axis 1 versus automatic): {value} agreement.", {
+              value:
+                r.validator_check.agreement != null ? pct(r.validator_check.agreement, 1) : "–",
+            })}
           </div>
         </Panel>
       </div>

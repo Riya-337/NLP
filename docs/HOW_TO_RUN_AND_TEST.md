@@ -78,6 +78,62 @@ To stop: press `Ctrl + C` in each terminal.
 **Languages.** At the top choose **English**, **Simple English** or **हिन्दी**. Nothing is checked again: only the words change.
 Your choice is remembered.
 
+### The two research pages (you can skip these)
+
+These two pages are for the people who run the research. You do **not** need them to check a contract.
+Both are available in **English, Simple English and हिन्दी**, like the rest of the app.
+
+**Indian documents** (menu: *Indian documents*)
+
+* **What it is for:** building a small answer key. You read real Indian documents (for example the terms of an online shop or app,
+  or a government contract such as CPWD, MoRTH or GeM) and mark which sentences contain one of **eight kinds of unfair term**.
+  The app compares its checker with your marks **as you go**: see *Does the checker agree with your marks?* at the bottom of this
+  page, and at the top of *Results*. For each of the eight kinds it shows how many of your marks the checker found, how many
+  extra flags it gave, and it lists the sentences where you and the checker differ. The numbers move when you mark more.
+  You can compare TF-IDF (fast) or Legal-BERT (slower), and choose how easily the checker flags. To keep the numbers for your
+  report, run `python -m src.experiments.fresh_eval` once (it also compares with the public test set).
+* **What it is not:** it does not check whether *your own* contract is "proper". For that, use *Check a contract*.
+* The eight kinds are fixed: *limitation of liability, unilateral termination, unilateral change, content removal, contract by using,
+  choice of law, jurisdiction, arbitration*. Each one is shown with a plain definition and an example sentence. A sentence can have
+  none (it is "fair") or several.
+* Use **real documents** (terms of an Indian online shop or app, a government works contract). A blank template taken from a website,
+  for example a fashion-design contract, is a poor fit: these eight kinds mostly appear in consumer terms of service, so most
+  sentences will simply be "fair". If a document is not from India, choose *Another country* when you add it.
+* To try it: *Add a document*, paste the text (at least 500 characters), press *Add and split into sentences*, then press `1` to `8`
+  for a kind or `0` for fair. Your marks are saved at once.
+* **Added the wrong document?** Press the small bin icon next to it. This removes the document and every mark made on it, and it cannot
+  be undone. It is not possible any more once the study items have been picked (see *Explanation study* below).
+
+**Results** (menu: *Results*)
+
+* The **top** of the page is live. *The last contract you checked* summarises what the checker found on the *Check a contract* page
+  (flags per kind of risk, how sure the checker was, how long each check took, your review progress). *Does the checker agree with
+  your marks?* is the same comparison as on *Indian documents*. Check a contract, or mark some sentences, and these change.
+* **Below** are the saved research figures. They were measured earlier on public test sets and do not change when you check a contract.
+
+**Explanation study** (menu: *Explanation study*)
+
+* **What it is for:** a small study for the project report. Two people rate whether each plain-language reason really follows from
+  the exact words of the clause, without being told which tool wrote it.
+* The *Steps* tab shows the order: *Lock the rules (freeze the codebook)*, *Pick the items*, practice round, main round,
+  *Settle disagreements*, *Results*.
+* **What does "freeze the codebook" do?** The codebook is the rule book the two people follow when they rate. Freezing saves a
+  fingerprint (hash) of it, and the date, in one small file: `data/annotations/study/codebook.lock.json`. If anyone changes the
+  rules afterwards, the page shows *changed after locking*, so nobody can quietly change the rules after seeing results.
+  * It affects **only this study**. It does not change the contract checker, the *Check a contract* page or any other page.
+  * The app has no "unfreeze" button, so press it once, when the rules are final and before anyone rates.
+  * It is not dangerous. If you press it by mistake **before** you pick the items, close the app and delete that one small file;
+    nothing else depends on it yet.
+* To look at all the study screens with toy data, without touching the real study (PowerShell, one window for all three lines):
+
+  ```powershell
+  $env:CRISK_ANNOTATIONS = "D:\tmp\demo_annotations"
+  D:\contract-risk\venv\Scripts\python.exe scripts\seed_demo_study.py
+  D:\contract-risk\venv\Scripts\python.exe -m src.serve.app
+  ```
+
+  The seed script refuses to run unless that variable points away from `data\annotations`.
+
 ---
 
 ## 4. Test with the documents in `docs\test_documents`
@@ -150,8 +206,9 @@ You should see **different words each time**, not the same sentence three times:
 Also check that **every** word on the screen changes: the top bar, the buttons, the banner, the list, the *Results* and *Method* pages,
 the translate box, the plain-words box and the error messages. The only English you should still see in Hindi mode is:
 the quote itself (it is the contract's own wording), product names (*TF-IDF, Legal-BERT, GST*), the optional
-*In English* line under a Hindi explanation, and the research-team screens *Indian sample* and *Faithfulness study*
-(a note at the top says they are English only).
+*In English* line under a Hindi explanation, and, on the two research pages (*Indian documents* and *Explanation study*), the
+example sentences, the clauses and the reasons being rated (they are contract wording). Open both research pages in all three
+languages: the explanation boxes, the buttons, the tables and the *Freeze* question should all change.
 
 **Simple English vs English.** Simple English uses everyday words and short sentences ("*The company can end your account*"
 instead of "*The provider may terminate the membership*"). The *In plain words* button does the same for the **contract's own
@@ -209,6 +266,9 @@ Hindi wording is missing for any sentence.
 | *Translate* shows *Not enough free memory* | Close the browser tabs and other programs, then try again, or choose *Quality → Light*. |
 | *Translate* button is missing | The translation model is not installed. Run `python scripts/download_mt.py` (small Hindi model, 306 MB) or `python scripts/download_mt.py nllb` (better, 2.5 GB download). |
 | Port 8000 or 8080 is already in use | Close the old terminal first. |
+| *Explanation study*: *Pick the items* says *no flagged predictions found* | Run `python -m src.experiments.collect_utos_preds` once (CPU only, about 5 minutes), then try again. |
+| You added a document that does not belong (for example a template that is not Indian) | *Indian documents*: press the bin icon next to it. If you want to keep it as an example, add it again and choose *Another country*. |
+| You pressed *Lock the rules* by mistake | Close the app and delete `data/annotations/study/codebook.lock.json`. Only do this before you have picked the items. |
 
 ---
 

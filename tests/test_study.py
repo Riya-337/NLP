@@ -1,5 +1,6 @@
 """The study protocol, end to end on SYNTHETIC labels in a temp dir (real study data is never touched)."""
 import json
+import re
 import shutil
 
 import numpy as np
@@ -256,3 +257,139 @@ def test_study_api_sends_undefined_statistics_as_null_instead_of_failing(monkeyp
     assert r.status_code == 200 and r.json() == {"rho": None, "ci": [None, 0.2], "n": 4, "ok": True}
     r = c.get("/api/fresh/agreement")
     assert r.status_code == 200 and r.json()["per_label"]["Arbitration"]["kappa"] is None
+
+
+def _tos(place: str) -> str:
+    return ("1. Terms\n\nWe may terminate your account at any time without notice. Any dispute will be resolved by binding arbitration. "
+            f"You agree to be bound by these terms by using the service. These terms are governed by the laws of {place}. ") * 6
+
+
+def test_a_wrongly_added_document_can_be_removed_with_its_marks_and_nothing_else(tmp_path, monkeypatch):
+    monkeypatch.setattr(fresh, "FRESH", tmp_path / "fresh")
+    wrong = fresh.add_doc("Template", _tos("California"), region="other")
+    right = fresh.add_doc("Real terms", _tos("Karnataka"))
+    for who in ("annotator1", "annotator2"):
+        for d in (wrong, right):
+            fresh.save_label(who, d["id"], fresh.units(d["id"])[0]["i"], [1])
+    out = fresh.remove_doc(wrong["id"])
+    assert out == {"removed": wrong["id"], "marks_removed": 2}
+    assert [d["id"] for d in fresh.docs()] == [right["id"]]
+    assert not fresh.doc_labels(wrong["id"], "annotator1") and not fresh.doc_labels(wrong["id"], "annotator2")
+    assert len(fresh.doc_labels(right["id"], "annotator1")) == 1 and len(fresh.doc_labels(right["id"], "annotator2")) == 1  # untouched
+    assert fresh.progress()["n_units_labelled_a1"] == 1
+    with pytest.raises(KeyError):
+        fresh.remove_doc(wrong["id"])
+    fresh.add_doc("Template", _tos("California"), region="other")  # it can be added again, marks start empty
+    assert len(fresh.docs()) == 2
+
+
+def test_removing_a_document_is_refused_once_the_study_items_are_picked(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from src.serve import study_api
+
+    monkeypatch.setattr(fresh, "FRESH", tmp_path / "fresh")
+    d = fresh.add_doc("Terms", _tos("Karnataka"))
+    app = FastAPI()
+    app.include_router(study_api.router, prefix="/api")
+    c = TestClient(app)
+    monkeypatch.setattr(study_api.store, "plan", lambda: {"seed": 1})
+    r = c.delete(f"/api/fresh/docs/{d['id']}")
+    assert r.status_code == 409 and "no longer be removed" in r.json()["detail"] and fresh.docs()
+    monkeypatch.setattr(study_api.store, "plan", lambda: None)
+    assert c.delete("/api/fresh/docs/nope").status_code == 404
+    assert c.delete(f"/api/fresh/docs/{d['id']}").status_code == 200 and not fresh.docs()
+
+
+def test_indian_sample_categories_come_with_plain_names_and_definitions_in_every_language():
+    """The Indian-documents page shows the eight categories in Simple English and Hindi: each one needs a name and a definition in both."""
+    from src.data.labels import UTOS_DEFS, UTOS_LABELS
+    from src.serve import study_api
+
+    labels = study_api.fresh_meta()["labels"]
+    assert [x["name"] for x in labels] == UTOS_LABELS
+    for x in labels:
+        assert x["definition"] == UTOS_DEFS[x["name"]]
+        for lang in ("simple", "hi"):
+            tr = x["i18n"][lang]
+            assert tr["display"].strip() and tr["definition"].strip() and tr["gist"].strip(), (x["name"], lang)
+        assert re.search(r"[ऀ-ॿ]", x["i18n"]["hi"]["definition"]), x["name"]
+        assert x["i18n"]["simple"]["definition"] != x["definition"], x["name"]  # plain words, not a copy of the legal definition
+
+
+# ------------------------------------------------------------------ live comparison of the checker with the marks
+class _StubSystem:
+    """Stands in for the real checker: very sure about arbitration, a little unsure about liability."""
+
+    def proba(self, texts):
+        P = np.zeros((len(texts), 8))
+        for i, t in enumerate(texts):
+            if "arbitration" in t.lower():
+                P[i, 7] = 0.9
+            if "liable" in t.lower():
+                P[i, 0] = 0.3
+        return P
+
+    def threshold_vector(self, preset):
+        return np.full(8, 0.5 if preset == "balanced" else 0.2)
+
+
+class _StubRegistry:
+    import threading as _t
+
+    gpu_lock = _t.Lock()
+
+    def status(self):
+        return {"consumer": {"tfidf": {"available": True}, "legalbert": {"available": False, "reason": "no checkpoint"}}}
+
+    def tfidf_utos(self):
+        return _StubSystem()
+
+
+_SENTENCES = [
+    "Any dispute under these terms shall be settled by arbitration in Mumbai.",
+    "The company shall not be liable for any loss that the user suffers.",
+    "The user may cancel the subscription at any time from the settings page.",
+    "Payment is due within thirty days of the invoice date for every order.",
+    "Customer support is available on weekdays between nine in the morning and six.",
+    "The app stores the name and the phone number of the user to deliver orders.",
+    "Delivery usually takes three to five working days after the order is placed.",
+    "Refunds are paid to the original payment method within seven working days.",
+]
+
+
+def test_the_checker_is_compared_with_the_marks_as_they_stand_right_now(tmp_path, monkeypatch):
+    from src.study import compare
+
+    monkeypatch.setattr(fresh, "FRESH", tmp_path / "fresh")
+    d = fresh.add_doc("Shop terms", " ".join(_SENTENCES))
+    marks = {0: [7], 1: [0]}  # arbitration, limitation of liability; every other sentence is marked fair
+    us = fresh.units(d["id"])
+    assert len(us) == len(_SENTENCES)
+    for k, u in enumerate(us):
+        fresh.save_label("annotator1", d["id"], u["i"], marks.get(k, []))
+    reg = _StubRegistry()
+
+    wide = compare.compare("tfidf", "annotator1", "thorough", registry=reg)  # flags at 0.2: both categories are found
+    assert wide["n_units"] == len(_SENTENCES) and wide["n_docs"] == 1
+    assert wide["per_label"]["Arbitration"] | {} == {"marked": 1, "flagged": 1, "both": 1, "missed": 0, "extra": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0}
+    assert wide["per_label"]["Limitation of liability"]["both"] == 1 and wide["any"]["agree"] == 1.0 and wide["n_missed"] == 0 and wide["n_extra"] == 0
+
+    tight = compare.compare("tfidf", "annotator1", "balanced", registry=reg)  # flags at 0.5: the unsure liability flag disappears
+    assert tight["per_label"]["Limitation of liability"]["missed"] == 1 and tight["per_label"]["Limitation of liability"]["recall"] == 0.0
+    assert tight["any"]["recall"] == 0.5 and tight["any"]["precision"] == 1.0 and tight["n_missed"] == 1
+    assert tight["missed"][0]["marked"] == ["Limitation of liability"] and tight["missed"][0]["flagged"] == []
+    assert tight["macro_f1"] == 0.5  # the two marked categories score 1.0 and 0.0
+
+    fresh.save_label("annotator1", d["id"], us[4]["i"], [7])  # now one more mark the checker does not share
+    again = compare.compare("tfidf", "annotator1", "thorough", registry=reg)
+    assert again["per_label"]["Arbitration"]["missed"] == 1 and again["n_missed"] == 1  # the numbers moved with the marks
+
+    other = compare.compare("tfidf", "annotator2", "thorough", registry=reg)
+    assert other["available"] and other["n_units"] == 0  # nobody has marked anything as person 2
+    assert compare.compare("legalbert", "annotator1", "thorough", registry=reg) == {"system": "legalbert", "preset": "thorough", "annotator": "annotator1", "available": False, "reason": "no checkpoint"}
+    with pytest.raises(ValueError):
+        compare.compare("tfidf", "annotator1", "reckless", registry=reg)
+    with pytest.raises(ValueError):
+        compare.compare("llm", "annotator1", "balanced", registry=reg)

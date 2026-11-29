@@ -1,6 +1,8 @@
 // Types and small pure helpers for the two annotation workspaces (Indian-sample labelling and the blinded faithfulness study).
 // The shapes mirror what src/serve/study_api.py returns; only the fields the screens use are listed.
 
+import { LANG_CODE, type Language } from "@/lib/i18n";
+
 export type Annotator = "annotator1" | "annotator2";
 export const ANNOTATORS: { value: Annotator; label: string }[] = [
   { value: "annotator1", label: "Annotator 1" },
@@ -12,7 +14,31 @@ export interface LabelDef {
   i: number;
   name: string;
   definition: string;
+  /** the same category in Simple English and Hindi: name ("display"), definition and a one-line gist */
+  i18n?: Record<string, { display?: string; definition?: string; gist?: string }>;
 }
+
+/** A category's name and definition in the reader's language (English when there is no translation). */
+export function labelText(language: Language, l: LabelDef): { name: string; definition: string } {
+  const lc = LANG_CODE[language];
+  const x = lc === "en" ? undefined : l.i18n?.[lc];
+  return { name: x?.display || l.name, definition: x?.definition || l.definition };
+}
+
+/** One typical sentence for each category, to make the definition concrete. It stays English: it is contract wording. */
+export const LABEL_EXAMPLE: Record<string, string> = {
+  "Limitation of liability":
+    "We are not responsible for any loss you suffer, even if we caused it.",
+  "Unilateral termination":
+    "We may suspend or end your account at any time, with or without a reason.",
+  "Unilateral change":
+    "We may change these terms at any time. If you keep using the service, you accept the change.",
+  "Content removal": "We may delete anything you post at any time, without telling you why.",
+  "Contract by using": "By using this website you agree to these terms.",
+  "Choice of law": "These terms are governed by the laws of Singapore.",
+  Jurisdiction: "Only the courts at Bengaluru can hear any dispute under these terms.",
+  Arbitration: "All disputes will be settled only by arbitration, not in court.",
+};
 export interface FreshUnit {
   i: number;
   start: number;
@@ -241,3 +267,40 @@ export const pct = (x: number | null | undefined, digits = 0) =>
   x == null || Number.isNaN(x) ? "–" : `${(x * 100).toFixed(digits)}%`;
 export const num = (x: number | null | undefined, digits = 2) =>
   x == null || Number.isNaN(x) ? "–" : x.toFixed(digits);
+
+/* ── the checker against your marks (GET /api/fresh/compare) ─────────────────────────────────────── */
+export interface CompareRow {
+  marked: number;
+  flagged: number;
+  both: number;
+  missed: number;
+  extra: number;
+  precision: number | null;
+  recall: number | null;
+  f1: number | null;
+}
+export interface CompareEntry {
+  doc: string;
+  text: string;
+  marked: string[];
+  flagged: string[];
+  score: number;
+}
+export interface CompareResult {
+  system: string;
+  preset: string;
+  annotator: string;
+  available: boolean;
+  reason?: string;
+  n_units?: number;
+  n_docs?: number;
+  n_india_docs?: number;
+  any?: CompareRow & { agree: number | null };
+  per_label?: Record<string, CompareRow>;
+  macro_f1?: number | null;
+  n_labels_scored?: number;
+  missed?: CompareEntry[];
+  extra?: CompareEntry[];
+  n_missed?: number;
+  n_extra?: number;
+}

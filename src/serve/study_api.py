@@ -180,7 +180,10 @@ def study_export():
 # ----------------------------------------------------------------------------- fresh sample
 @router.get("/fresh/meta")
 def fresh_meta():
-    return {"labels": [{"i": i, "name": n, "definition": UTOS_DEFS[n]} for i, n in enumerate(UTOS_LABELS)]}
+    from src import i18n
+
+    # each category also comes with its name, definition and one-line gist in Simple English and Hindi (the same wording the review screen uses)
+    return {"labels": [{"i": i, "name": n, "definition": UTOS_DEFS[n], "i18n": i18n.label_i18n(n)} for i, n in enumerate(UTOS_LABELS)]}
 
 
 @router.get("/fresh/docs")
@@ -203,6 +206,16 @@ def fresh_add(body: DocIn):
         return fresh.add_doc(body.name, body.text, body.source_url, body.published, body.kind, body.region)
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+@router.delete("/fresh/docs/{doc_id}")
+def fresh_remove(doc_id: str):
+    if store.plan():  # the study items were drawn from these documents: removing one now would change what the study stands on
+        raise HTTPException(409, "the study items have already been picked using the Indian documents, so a document can no longer be removed")
+    try:
+        return fresh.remove_doc(doc_id)
+    except KeyError:
+        raise HTTPException(404, "unknown document")
 
 
 @router.get("/fresh/docs/{doc_id}")
@@ -239,3 +252,14 @@ def fresh_agreement():
 @router.get("/fresh/export")
 def fresh_export():
     return {"units": fresh.export_units()}
+
+
+@router.get("/fresh/compare")
+def fresh_compare(system: str = "tfidf", annotator: str = "annotator1", preset: str = "thorough"):
+    """The checker's flags against the marks one person made, worked out now (see src/study/compare.py)."""
+    from src.study import compare
+
+    try:
+        return compare.compare(system, annotator, preset)
+    except ValueError as e:
+        raise HTTPException(400, str(e))

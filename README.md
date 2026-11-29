@@ -66,8 +66,8 @@ Step-by-step instructions in simple English, **test documents and what to expect
   * **system comparison** (switch Legal-BERT on) and “only where both systems agree”;
   * a Hindi or other non-English document is refused with a clear message (the models read English only);
   * on phones the layout stacks; four sample documents: a US-style supply agreement, a US-style consumer ToS, a fictional Indian shop ToS and a fictional Indian works contract.
-* **Results** — every table and figure from `reports/tables/summary.json`; “not run yet” cards show the exact command for anything missing.
-* **Faithfulness study** and **Indian sample** — the annotation tools (keyboard-driven, forced completion, blinded; English only).
+* **Results** — live results at the top (what the checker found in the contract you last checked; the checker compared with *your* marks on the Indian documents, worked out on the spot from `GET /api/fresh/compare`), then every table and figure from `reports/tables/summary.json`; “not run yet” cards show the exact command for anything missing.
+* **Explanation study** (`Faithfulness study` in English) and **Indian documents** (`Indian sample`) — the annotation tools (keyboard-driven, forced completion, blinded). Both are in English, Simple English and Hindi, each with a short "What is this page for?" box.
 * **Method** — what each number means, and the limitations.
 
 ## Setup on macOS (Apple Silicon)

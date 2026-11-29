@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { api } from "@/lib/api";
+import { labelText, type LabelDef } from "@/lib/annotate";
+import { useLang } from "@/lib/language-context";
+
 /** useState that survives a reload (per-reader conveniences such as "which annotator am I"). Safe on the server and when storage is blocked. */
 export function useLocalState<T extends string>(key: string, initial: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(initial);
@@ -23,6 +27,38 @@ export function useLocalState<T extends string>(key: string, initial: T): [T, (v
     [key],
   );
   return [value, set];
+}
+
+let labelDefs: Promise<LabelDef[]> | null = null;
+
+/** The eight categories with their names and definitions in every language (empty until the server has answered). Asked once, shared by every screen. */
+export function useLabelDefs(): LabelDef[] {
+  const [defs, setDefs] = useState<LabelDef[]>([]);
+  useEffect(() => {
+    let live = true;
+    labelDefs ??= api.get<{ labels: LabelDef[] }>("/fresh/meta").then((m) => m.labels);
+    labelDefs
+      .then((d) => {
+        if (live) setDefs(d);
+      })
+      .catch(() => {
+        labelDefs = null; // try again next time
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return defs;
+}
+
+/** The eight category names in the reader’s language. The study screens get English names from the API; this looks each one up. */
+export function useLabelName(): (name: string) => string {
+  const language = useLang();
+  const defs = useLabelDefs();
+  return (name: string) => {
+    const l = defs.find((x) => x.name === name);
+    return l ? labelText(language, l).name : name;
+  };
 }
 
 /** Save text as a file through the browser (call from an event handler, never during render). */

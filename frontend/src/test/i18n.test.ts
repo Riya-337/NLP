@@ -4,6 +4,7 @@ import { join, relative } from "node:path";
 import * as ts from "typescript";
 import { describe, expect, it } from "vitest";
 
+import { ANNOTATORS, ERR, FAITH, KIND_LABEL, USEFULNESS } from "@/lib/annotate";
 import { LANG_CODE, LANGUAGES, t } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/messages";
 import { FAMILY_NAME, PROFILE_GROUPS, SAMPLES, STATE_LABEL, TIER_LABEL } from "@/lib/review";
@@ -11,8 +12,13 @@ import { FAMILY_NAME, PROFILE_GROUPS, SAMPLES, STATE_LABEL, TIER_LABEL } from "@
 const SRC = join(__dirname, "..");
 const DEVANAGARI = /[ऀ-ॿ]/;
 
-/** Screens that must be fully translated. The annotation screens (components/annotate) are research-team tools, English only by design. */
+/** Screens that must be fully translated, the two research pages (components/annotate) included. */
 const TRANSLATED_SCREENS = [
+  "components/annotate/FreshWorkspace.tsx",
+  "components/annotate/StudyWorkspace.tsx",
+  "components/annotate/StudyAnnotate.tsx",
+  "components/annotate/StudyReview.tsx",
+  "components/annotate/ui.tsx",
   "components/ReviewWorkspace.tsx",
   "components/Probe.tsx",
   "components/Glossary.tsx",
@@ -30,7 +36,12 @@ const SAME_EVERYWHERE = new Set([
   "GST",
   "Esc",
   "IN",
-
+  "Enter", // the key cap on a keyboard
+  "https://…", // example web address in a form box
+  // commands and file paths shown in code boxes
+  "python -m src.experiments.fresh_eval",
+  "python -m src.experiments.collect_utos_preds",
+  "reports/runs/&lt;system&gt;/utos_flagged.jsonl",
   "Clause Risk Lab — Clearer contract reviews", // page title / meta (server-rendered, not a screen)
 ]);
 /** Strings in these files that are page metadata or code, not text a reader sees. */
@@ -40,7 +51,7 @@ function walk(dir: string, out: string[] = []): string[] {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) {
-      if (!["ui", "annotate", "test"].includes(e.name)) walk(p, out);
+      if (!["ui", "test"].includes(e.name)) walk(p, out);
     } else if (/\.(ts|tsx)$/.test(e.name) && !/routeTree\.gen|\.d\.ts$/.test(e.name)) out.push(p);
   }
   return out;
@@ -65,13 +76,18 @@ function usedKeys(): Map<string, string> {
   for (const f of walk(SRC)) {
     const visit = (n: ts.Node) => {
       const arg = isT(n) ? n.arguments[1] : undefined;
-      // t(language, "a") or t(language, condition ? "a" : "b")
-      const parts = !arg
-        ? []
-        : ts.isConditionalExpression(arg)
-          ? [arg.whenTrue, arg.whenFalse]
-          : [arg];
-      for (const p of parts) if (ts.isStringLiteralLike(p)) keys.set(p.text, relative(SRC, f));
+      // t(language, "a"), t(language, condition ? "a" : "b" ...) (nested too), t(language, x ?? "a")
+      const literals = (e: ts.Expression): ts.Expression[] =>
+        ts.isConditionalExpression(e)
+          ? [...literals(e.whenTrue), ...literals(e.whenFalse)]
+          : ts.isParenthesizedExpression(e)
+            ? literals(e.expression)
+            : ts.isBinaryExpression(e) &&
+                e.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken
+              ? [...literals(e.left), ...literals(e.right)]
+              : [e];
+      for (const p of arg ? literals(arg) : [])
+        if (ts.isStringLiteralLike(p)) keys.set(p.text, relative(SRC, f));
       ts.forEachChild(n, visit);
     };
     visit(parse(f));
@@ -99,17 +115,55 @@ const DYNAMIC_KEYS = [
   "Faithfulness study",
   "Method",
   "RESEARCH SNAPSHOT",
-  "What the evaluations show.",
-  "A transparent overview of reported model results, evidence quality, and work still to be done.",
-  "INDIA-FOCUSED EVALUATION",
-  "Label Indian documents.",
-  "Prepare Indian contract samples and measure how well systems trained on US and EU text handle them.",
-  "HUMAN REVIEW STUDY",
-  "Do explanations follow the words?",
-  "A blinded study of whether plain-language reasons are supported by the exact quoted clause.",
+  "What the checker found, and how well it does.",
+  "The top of this page follows what you do: the contract you last checked and your marks on the Indian documents. The saved research figures come after.",
+  "TEST ON INDIAN DOCUMENTS",
+  "Test the checker on Indian documents.",
+  "Mark real Indian documents by hand, so the app can measure how well its checker works on them.",
+  "RATING STUDY",
+  "Do the reasons follow the words?",
+  "A small study: two people rate whether each plain-language reason really follows from the exact words of the clause, without knowing which tool wrote it.",
   "ABOUT THIS RESEARCH",
   "How to read this work.",
   "The numbers describe a research prototype—not legal advice, a prediction of legal outcomes, or a guarantee.",
+  // the two research pages: wording kept in tables (lib/annotate.ts) and shown through t() at the screen
+  ...ANNOTATORS.map((a) => a.label),
+  ...Object.values(KIND_LABEL),
+  ...FAITH.flatMap((f) => [f.label, f.help]),
+  ...ERR.map((x) => x.label),
+  ...USEFULNESS,
+  "India",
+  "Elsewhere",
+  "Yes",
+  "No",
+  "2 · operative language, nothing extra",
+  "1 · padded or clipped",
+  "0 · not the operative language",
+  "Protocol",
+  "Codebook",
+  "Annotate",
+  "Agreement",
+  "Adjudicate",
+  "Results (unblinds)",
+  "Freeze", // the button's name, shown as "{what}: done."
+  "Build sample",
+  "3 · Faithfulness (ordinal α)",
+  "2 · Span relevance (ordinal α)",
+  "4 · Usefulness (ordinal α)",
+  "1 · Span validity (Cohen κ)",
+  "Verbatim",
+  "Span relevance",
+  "Faithfulness",
+  "Usefulness",
+  "Comprehensiveness",
+  "Sufficiency (negated)",
+  "the study items have already been picked using the Indian documents, so a document can no longer be removed", // sent by the server
+  "settled by discussion",
+  "both agreed",
+  "Annotator 1’s label, disagreement not settled",
+  "Annotator 1 only",
+  "Annotator 2 only",
+  "Cohen's kappa on units both annotators labelled; per-label kappa is unstable when positives < ~10.", // sent by the server
   // the server's file-reading messages (shown through serverMessage in review.ts)
   "No text layer found - this looks like a scanned PDF. OCR is not included.",
   "Document truncated to the first {n} characters.",

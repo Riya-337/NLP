@@ -222,6 +222,7 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     }).then((r) => json<T>(r)),
+  del: <T>(path: string) => fetch(`/api${path}`, { method: "DELETE" }).then((r) => json<T>(r)),
   extract: (file: File) => {
     const fd = new FormData();
     fd.append("file", file);

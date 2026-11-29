@@ -69,6 +69,32 @@ def get(did: str) -> dict:
     raise KeyError(did)
 
 
+def remove_doc(did: str) -> dict:
+    """Remove one document and every annotator's marks on it. The sample is built by hand, so a wrong document
+    (a template that is not Indian, a duplicate) must be removable. Other documents and their marks are not touched.
+    The marks go first: if this stops half way, the document is still listed (just without marks), never the other way round."""
+    with _LOCK:
+        cur = docs()
+        if not any(d["id"] == did for d in cur):
+            raise KeyError(did)
+        dropped = 0
+        for a in ANNOTATORS:
+            p = _lp(a)
+            if not p.exists():
+                continue
+            keep = []
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                if json.loads(line)["doc_id"] == did:
+                    dropped += 1
+                else:
+                    keep.append(line)
+            p.write_text("".join(line + "\n" for line in keep), encoding="utf-8")
+        _docs_path().write_text(json.dumps([d for d in cur if d["id"] != did], ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"removed": did, "marks_removed": dropped}
+
+
 def units(did: str) -> list[dict]:
     d = get(did)
     return [{"i": u.idx, "start": u.start, "end": u.end, "kind": u.kind} for u in segment(did, d["text"]) if u.kind != "heading" and len(u.text.split()) >= 3]
@@ -148,12 +174,12 @@ def agreement() -> dict:
     return out
 
 
-def export_units() -> list[dict]:
-    """Annotator-1 labels as LexGLUE-style records (text, labels) for the contamination evaluation."""
+def export_units(annotator: str = "annotator1") -> list[dict]:
+    """One person's marks as LexGLUE-style records (text, labels) for the contamination evaluation and the live comparison."""
     out = []
     for d in docs():
         text = d["text"]
-        L = doc_labels(d["id"], "annotator1")
+        L = doc_labels(d["id"], annotator)
         for u in units(d["id"]):
             if u["i"] in L:
                 out.append({"doc_id": d["id"], "doc": d["name"], "kind": d.get("kind", "consumer-tos"), "region": d.get("region", "india"),

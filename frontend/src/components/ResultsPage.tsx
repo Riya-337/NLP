@@ -1,9 +1,11 @@
 import { FlaskConical, Info } from "lucide-react";
 
+import { LiveResults } from "@/components/LiveResults";
 import { Badge } from "@/components/ui/badge";
 import type { ResearchStatus } from "@/hooks/use-research-status";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language-context";
+import type { LiveCheck } from "@/lib/review";
 
 const fix3 = (x: number | undefined) => (x == null ? "—" : x.toFixed(3));
 
@@ -56,7 +58,15 @@ function Status({ tone, children }: { tone: "muted" | "amber" | "good"; children
 }
 
 /** The saved evaluation figures (read from the backend's results table) and an honest list of what is still missing, worked out from the real state. */
-export function ResultsPage({ status }: { status: ResearchStatus }) {
+export function ResultsPage({
+  status,
+  liveCheck,
+  goto,
+}: {
+  status: ResearchStatus;
+  liveCheck: LiveCheck | null;
+  goto: (s: "Review" | "Indian sample") => void;
+}) {
   const language = useLang();
   const { summary, fresh, study, lens } = status;
   const utos = summary?.utos;
@@ -71,6 +81,7 @@ export function ResultsPage({ status }: { status: ResearchStatus }) {
 
   return (
     <>
+      <LiveResults liveCheck={liveCheck} goto={goto} />
       <div className="preview-banner">
         <FlaskConical aria-hidden="true" />
         <div>
@@ -78,7 +89,7 @@ export function ResultsPage({ status }: { status: ResearchStatus }) {
           <span>
             {t(
               language,
-              "These are the project’s saved offline evaluation figures, not a live analysis of your contract.",
+              "These are the project’s saved offline evaluation figures. They do not change when you check a contract. Your own live results are above.",
             )}
           </span>
         </div>

@@ -64,6 +64,7 @@ import {
   saveTextStep,
   serverMessage,
   tierCounts,
+  familyCounts,
   lensFor,
   locate,
   mergeFindings,
@@ -77,6 +78,7 @@ import {
   visibleItems,
   type Item,
   type Language,
+  type LiveCheck,
   type ReviewState,
   type ReviewStates,
   type TierFilter,
@@ -113,12 +115,15 @@ export function ReviewWorkspace({
   active,
   onNotice,
   goto,
+  onSummary,
 }: {
   language: Language;
   /** false while another section is on screen: the keyboard shortcuts must then leave the keys alone */
   active: boolean;
   onNotice: (m: string) => void;
   goto: (s: "Method") => void;
+  /** told what the latest check found, so the Results page can show it live */
+  onSummary: (summary: LiveCheck | null) => void;
 }) {
   const lc = LANG_CODE[language];
   const [samples, setSamples] = useState<Record<string, string>>({});
@@ -188,6 +193,31 @@ export function ReviewWorkspace({
   const items = useMemo(() => filterByTier(shown, tierFilter), [shown, tierFilter]);
   const tierTotals = useMemo(() => tierCounts(shown), [shown]);
   const counts = useMemo(() => reviewCounts(allItems, states), [allItems, states]);
+  const liveSummary = useMemo<LiveCheck | null>(() => {
+    if (!analysis) return null;
+    return {
+      source: sourceLabel,
+      profile: analysis.profile,
+      chars: analysis.text.length,
+      seconds: analysis.seconds,
+      runs: Object.entries(analysis.runs).map(([system, r]) => ({
+        system,
+        status: r.status,
+        n: r.n,
+        seconds: r.seconds,
+        error: r.error,
+      })),
+      total: allItems.length,
+      families: familyCounts(allItems),
+      tiers: tierCounts(allItems),
+      rules: allItems.filter((i) => i.rule).length,
+      both: allItems.filter((i) => !i.rule && new Set(i.systems).size >= 2).length,
+      review: counts,
+    };
+  }, [analysis, sourceLabel, allItems, counts]);
+  useEffect(() => {
+    onSummary(liveSummary);
+  }, [liveSummary, onSummary]);
   const itemKeys = useMemo(() => items.map((i) => i.key), [items]);
 
   // The keyboard handler reads the selection and the card order through refs, so two quick key presses in a row

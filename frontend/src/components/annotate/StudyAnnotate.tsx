@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 
 import { Banner, Chip, Kbd, ProgressBar, Segmented, Spinner } from "@/components/annotate/ui";
 import { Button } from "@/components/ui/button";
-import { useLocalState, useWorkspaceKeys } from "@/hooks/use-annotate";
+import { useLabelName, useLocalState, useWorkspaceKeys } from "@/hooks/use-annotate";
 import { api } from "@/lib/api";
 import {
   ANNOTATORS,
@@ -20,23 +20,27 @@ import {
   type StudyLabel,
   type StudyState,
 } from "@/lib/annotate";
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/language-context";
 
 /** The clause with the highlighted span marked, and the explanation to judge. Nothing here reveals which system wrote it. */
 export function BlindedItemView({ item }: { item: BlindedItem }) {
+  const language = useLang();
+  const labelName = useLabelName();
   const parts = useMemo(() => highlightParts(item.context, item.evidence), [item]);
   return (
     <>
       <div className="ann-row">
-        <Chip tone="info">predicted type</Chip>
-        <b>{item.label}</b>
+        <Chip tone="info">{t(language, "predicted type")}</Chip>
+        <b>{labelName(item.label)}</b>
       </div>
-      <div className="ann-context" aria-label="Clause with the highlighted span">
+      <div className="ann-context" aria-label={t(language, "Clause with the highlighted span")}>
         {parts.map((p, i) =>
           p.mark ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>,
         )}
       </div>
       <div className="ann-explain">
-        <div className="ann-kicker">Explanation to judge</div>
+        <div className="ann-kicker">{t(language, "Explanation to judge")}</div>
         <div>{item.explanation}</div>
       </div>
     </>
@@ -91,6 +95,7 @@ export function StudyAnnotate({
   state: StudyState;
   refresh: () => Promise<void>;
 }) {
+  const language = useLang();
   const [who, setWho] = useLocalState<Annotator>("crisk.annotator", "annotator1");
   const [cur, setCur] = useState<NextItem | null>(null);
   const [hist, setHist] = useState<{ id: string; faithfulness: string }[]>([]);
@@ -184,38 +189,65 @@ export function StudyAnnotate({
     if (fx.focusClaim) setTimeout(() => claimRef.current?.focus(), 30);
   });
 
-  if (!state.built) return <Banner>Draw the sample first (Protocol tab).</Banner>;
+  if (!state.built) return <Banner>{t(language, "Draw the sample first (Protocol tab).")}</Banner>;
   const p = cur?.progress;
   return (
     <div>
       <div className="ann-row ann-wrap">
-        <span className="ann-muted">You are</span>
-        <Segmented label="Annotator" value={who} onChange={setWho} options={ANNOTATORS} />
+        <span className="ann-muted">{t(language, "You are")}</span>
+        <Segmented
+          label={t(language, "Annotator")}
+          value={who}
+          onChange={setWho}
+          options={ANNOTATORS}
+        />
         {p && (
           <div className="ann-grow">
             <div className="ann-small ann-muted">
-              {p.done}/{p.total} · pilot {p.by_phase.pilot.done}/{p.by_phase.pilot.total} · overlap{" "}
-              {p.by_phase.overlap.done}/{p.by_phase.overlap.total} · solo {p.by_phase.solo.done}/
-              {p.by_phase.solo.total}
+              {t(
+                language,
+                "{done}/{total} · pilot {pd}/{pt} · overlap {od}/{ot} · solo {sd}/{st}",
+                {
+                  done: p.done,
+                  total: p.total,
+                  pd: p.by_phase.pilot.done,
+                  pt: p.by_phase.pilot.total,
+                  od: p.by_phase.overlap.done,
+                  ot: p.by_phase.overlap.total,
+                  sd: p.by_phase.solo.done,
+                  st: p.by_phase.solo.total,
+                },
+              )}
             </div>
-            <ProgressBar value={p.done} max={p.total} label="Your progress" />
+            <ProgressBar value={p.done} max={p.total} label={t(language, "Your progress")} />
           </div>
         )}
       </div>
-      {err && <Banner tone="bad">{err}</Banner>}
+      {err && <Banner tone="bad">{t(language, err)}</Banner>}
       {!cur && !err && <Spinner />}
       {cur?.locked && (
         <Banner tone="warn">
-          The main round is locked until the pilot passes (α ≥ {cur.gate?.threshold}). Pilot pairs:{" "}
-          {cur.gate?.n}/{cur.gate?.needed}
-          {cur.gate?.alpha != null ? `, α = ${num(cur.gate.alpha)}` : ""}. Finish the pilot in both
-          annotator roles, check the Agreement tab, then continue, or override there with a recorded
-          reason.
+          {t(
+            language,
+            "The main round is locked until the pilot passes (α ≥ {threshold}). Pilot pairs: {n}/{needed}{alpha}. Finish the pilot in both annotator roles, check the Agreement tab, then continue, or override there with a recorded reason.",
+            {
+              threshold: cur.gate?.threshold ?? "",
+              n: cur.gate?.n ?? 0,
+              needed: cur.gate?.needed ?? 0,
+              alpha:
+                cur.gate?.alpha != null
+                  ? t(language, ", α = {alpha}", { alpha: num(cur.gate.alpha) })
+                  : "",
+            },
+          )}
         </Banner>
       )}
       {cur?.done && (
         <Banner tone="good">
-          All assigned items are labelled. Check the Agreement tab, then adjudicate disagreements.
+          {t(
+            language,
+            "All assigned items are labelled. Check the Agreement tab, then adjudicate disagreements.",
+          )}
         </Banner>
       )}
       {cur?.item && (
@@ -223,28 +255,39 @@ export function StudyAnnotate({
           <div className="ann-col">
             <div className="ann-row">
               <Chip tone="info">
-                {cur.phase === "pilot"
-                  ? "Pilot item"
-                  : cur.phase === "overlap"
-                    ? "Overlap item"
-                    : "Solo item"}
+                {t(
+                  language,
+                  cur.phase === "pilot"
+                    ? "Pilot item"
+                    : cur.phase === "overlap"
+                      ? "Overlap item"
+                      : "Solo item",
+                )}
               </Chip>
-              {cur.editing && <Chip tone="warn">editing a saved label</Chip>}
-              <span className="ann-muted ann-small">item {cur.item.id}</span>
+              {cur.editing && <Chip tone="warn">{t(language, "editing a saved label")}</Chip>}
+              <span className="ann-muted ann-small">
+                {t(language, "item {id}", { id: cur.item.id })}
+              </span>
             </div>
             <BlindedItemView item={cur.item} />
             <div className="ann-small ann-muted">
-              Judge <b>only against the highlighted span</b>. The surrounding text is there so you
-              can see whether the span was clipped or padded.
+              {t(
+                language,
+                "Judge only against the highlighted span. The surrounding text is there so you can see whether the span was clipped or padded.",
+              )}
             </div>
             {hist.length > 0 && (
               <div className="ann-small">
-                <span className="ann-muted">Go back: </span>
+                <span className="ann-muted">{t(language, "Go back:")} </span>
                 {hist.slice(-12).map((h) => (
                   <button
                     key={h.id}
                     type="button"
                     className="ann-chip ann-click"
+                    title={t(
+                      language,
+                      FAITH.find((f) => f.v === h.faithfulness)?.label ?? h.faithfulness,
+                    )}
                     onClick={() => void openSaved(h.id)}
                   >
                     {h.id.slice(0, 4)}·{h.faithfulness.slice(0, 1)}
@@ -258,7 +301,7 @@ export function StudyAnnotate({
               n={0}
               step={step}
               setStep={setStep}
-              title="1 · Is the highlight verbatim?"
+              title={t(language, "1 · Is the highlight verbatim?")}
               hint={
                 <>
                   <Kbd>y</Kbd> <Kbd>n</Kbd>
@@ -280,7 +323,7 @@ export function StudyAnnotate({
                       setStep(1);
                     }}
                   >
-                    {l}
+                    {t(language, l)}
                   </Choice>
                 ))}
               </div>
@@ -289,7 +332,7 @@ export function StudyAnnotate({
               n={1}
               step={step}
               setStep={setStep}
-              title="2 · Span relevance"
+              title={t(language, "2 · Span relevance")}
               hint={
                 <>
                   <Kbd>0</Kbd> <Kbd>1</Kbd> <Kbd>2</Kbd>
@@ -312,7 +355,7 @@ export function StudyAnnotate({
                       setStep(2);
                     }}
                   >
-                    {l}
+                    {t(language, l)}
                   </Choice>
                 ))}
               </div>
@@ -321,7 +364,7 @@ export function StudyAnnotate({
               n={2}
               step={step}
               setStep={setStep}
-              title="3 · Does every claim follow from the span?"
+              title={t(language, "3 · Does every claim follow from the span?")}
               hint={
                 <>
                   <Kbd>f</Kbd> <Kbd>p</Kbd> <Kbd>u</Kbd> <Kbd>c</Kbd>
@@ -338,7 +381,8 @@ export function StudyAnnotate({
                       setStep(f.v === "faithful" ? 4 : 3);
                     }}
                   >
-                    <b>{f.label}</b> <span className="ann-muted">— {f.help}</span>
+                    <b>{t(language, f.label)}</b>{" "}
+                    <span className="ann-muted">— {t(language, f.help)}</span>
                   </Choice>
                 ))}
               </div>
@@ -348,7 +392,7 @@ export function StudyAnnotate({
                 n={3}
                 step={step}
                 setStep={setStep}
-                title="Quote the first unsupported claim, then pick a category"
+                title={t(language, "Quote the first unsupported claim, then pick a category")}
                 hint={
                   <>
                     <Kbd>1</Kbd>–<Kbd>6</Kbd>
@@ -359,7 +403,10 @@ export function StudyAnnotate({
                   ref={claimRef}
                   type="text"
                   className="ann-input"
-                  placeholder="Copy the first claim in the explanation that the span does not support"
+                  placeholder={t(
+                    language,
+                    "Copy the first claim in the explanation that the span does not support",
+                  )}
                   value={form.first_unsupported_claim ?? ""}
                   onChange={(e) => setForm({ ...form, first_unsupported_claim: e.target.value })}
                   onKeyDown={(e) => {
@@ -380,7 +427,7 @@ export function StudyAnnotate({
                         setStep(4);
                       }}
                     >
-                      {i + 1} · {x.label}
+                      {i + 1} · {t(language, x.label)}
                     </Choice>
                   ))}
                 </div>
@@ -390,7 +437,7 @@ export function StudyAnnotate({
               n={4}
               step={step}
               setStep={setStep}
-              title="4 · Usefulness to a non-lawyer (judge apart from correctness)"
+              title={t(language, "4 · Usefulness to a non-lawyer (judge apart from correctness)")}
               hint={
                 <>
                   <Kbd>1</Kbd>–<Kbd>5</Kbd>
@@ -404,17 +451,24 @@ export function StudyAnnotate({
                     on={form.usefulness === i + 1}
                     onClick={() => setForm({ ...form, usefulness: i + 1 })}
                   >
-                    {l}
+                    {t(language, l)}
                   </Choice>
                 ))}
               </div>
             </Axis>
             <div className="ann-row">
               <Button disabled={!complete || busy} onClick={() => void submit()}>
-                {busy ? "Saving…" : cur.editing ? "Save changes" : "Save & next"} <Kbd>Enter</Kbd>
+                {busy
+                  ? t(language, "Saving…")
+                  : cur.editing
+                    ? t(language, "Save changes")
+                    : t(language, "Save & next")}{" "}
+                <Kbd>{t(language, "Enter")}</Kbd>
               </Button>
               {!complete && (
-                <span className="ann-small ann-muted">Complete every axis: there is no skip.</span>
+                <span className="ann-small ann-muted">
+                  {t(language, "Complete every axis: there is no skip.")}
+                </span>
               )}
             </div>
           </div>

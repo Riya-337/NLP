@@ -313,6 +313,31 @@ export function tierCounts(items: Item[]): Record<Tier, number> {
   return c;
 }
 
+/** What the Results page shows about the contract last checked on the Review page (worked out there, shown there, never saved). */
+export interface LiveCheck {
+  /** the sample's or file's name, as a translation key where it has one */
+  source: string;
+  profile: string;
+  chars: number;
+  seconds?: number | undefined;
+  runs: {
+    system: string;
+    status: "done" | "error";
+    n?: number | undefined;
+    seconds?: number | undefined;
+    error?: string | undefined;
+  }[];
+  total: number;
+  /** flags per kind of risk, most first */
+  families: { family: string; n: number }[];
+  tiers: Record<Tier, number>;
+  /** India rule checks that matched */
+  rules: number;
+  /** flags that both checkers found */
+  both: number;
+  review: { open: number; reviewed: number; lawyer: number; dismissed: number };
+}
+
 /** How many flags each kind of risk has, most first (ties in alphabetical order, so the order never jumps around). */
 export function familyCounts(items: Item[]): { family: string; n: number }[] {
   const m = new Map<string, number>();

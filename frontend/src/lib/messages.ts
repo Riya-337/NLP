@@ -12,7 +12,9 @@
  *
  * src/test/i18n.test.ts fails when a key used in the code is missing here, or when visible text bypasses t().
  */
-export const MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
+import { RESEARCH_MESSAGES } from "./messages-research";
+
+const BASE_MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
   // ── review screen: header, sample picker, banner ──────────────────────────────────────────────────
   "A clearer first read": ["An easier first read", "पहली बार पढ़ने का आसान तरीका"],
   "Understand what you’re signing.": [
@@ -468,13 +470,10 @@ export const MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
   "Help & method": ["Help and how it works", "सहायता और कार्यविधि"],
   Review: ["Check a contract", "समीक्षा"],
   Results: ["=", "परिणाम"],
-  "Indian sample": ["Indian documents", "भारतीय नमूना"],
-  "Faithfulness study": ["Explanation study", "विश्वसनीयता अध्ययन"],
+  "Indian sample": ["Indian documents", "भारतीय दस्तावेज़"],
+  "Faithfulness study": ["Explanation study", "स्पष्टीकरण अध्ययन"],
   Method: ["How it works", "कार्यविधि"],
-  "These annotation screens are tools for the research team and are in English only.": [
-    "These labelling screens are for the research team. They are in English only.",
-    "ये लेबल लगाने की स्क्रीन शोध-दल के औज़ार हैं और केवल अंग्रेज़ी में हैं।",
-  ],
+
   "Page not found": ["=", "पृष्ठ नहीं मिला"],
   "The page you’re looking for doesn’t exist or has been moved.": [
     "We cannot find this page. It may have moved.",
@@ -490,25 +489,16 @@ export const MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
 
   // ── research pages: headings ──────────────────────────────────────────────────────────────────────
   "RESEARCH SNAPSHOT": ["=", "शोध की झलक"],
-  "What the evaluations show.": ["What the tests show.", "मूल्यांकन क्या दिखाते हैं।"],
-  "A transparent overview of reported model results, evidence quality, and work still to be done.":
-    [
-      "A clear look at the saved results, how good the evidence is, and what work is still left.",
-      "दर्ज मॉडल-परिणामों, सबूत की गुणवत्ता और बाक़ी काम का पारदर्शी सार।",
-    ],
-  "INDIA-FOCUSED EVALUATION": ["=", "भारत-केंद्रित मूल्यांकन"],
-  "Label Indian documents.": ["=", "भारतीय दस्तावेज़ों पर लेबल लगाएँ।"],
-  "Prepare Indian contract samples and measure how well systems trained on US and EU text handle them.":
-    [
-      "Get Indian contract samples ready and measure how well tools trained on US and European text handle them.",
-      "भारतीय अनुबंधों के नमूने तैयार करें और मापें कि अमेरिकी और यूरोपीय पाठ पर प्रशिक्षित प्रणालियाँ उन्हें कितना सँभाल पाती हैं।",
-    ],
-  "HUMAN REVIEW STUDY": ["=", "मानव-समीक्षा अध्ययन"],
-  "Do explanations follow the words?": ["=", "क्या स्पष्टीकरण शब्दों से मेल खाते हैं?"],
-  "A blinded study of whether plain-language reasons are supported by the exact quoted clause.": [
-    "A study (with names hidden) of whether the easy-words reasons are backed up by the exact clause quoted.",
-    "एक अंध-अध्ययन कि सरल भाषा में दिए कारणों को उद्धृत खंड के सटीक शब्दों का समर्थन मिलता है या नहीं।",
+  "What the checker found, and how well it does.": [
+    "What the checker found, and how well it works.",
+    "जाँचकर्ता ने क्या पाया, और वह कितना अच्छा काम करता है।",
   ],
+  "The top of this page follows what you do: the contract you last checked and your marks on the Indian documents. The saved research figures come after.":
+    [
+      "The top of this page follows what you do: the last contract you checked and your marks on the Indian documents. The saved research numbers are below.",
+      "इस पेज का ऊपरी हिस्सा आपके काम के साथ बदलता है: आपका आख़िरी जाँचा अनुबंध और भारतीय दस्तावेज़ों पर आपके निशान। सहेजे हुए शोध-आँकड़े नीचे हैं।",
+    ],
+
   "ABOUT THIS RESEARCH": ["=", "इस शोध के बारे में"],
   "How to read this work.": ["=", "इस काम को कैसे पढ़ें।"],
   "The numbers describe a research prototype—not legal advice, a prediction of legal outcomes, or a guarantee.":
@@ -519,10 +509,10 @@ export const MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
 
   // ── research pages: results ───────────────────────────────────────────────────────────────────────
   "Reported research results": ["Saved research results", "दर्ज किए गए शोध-परिणाम"],
-  "These are the project’s saved offline evaluation figures, not a live analysis of your contract.":
+  "These are the project’s saved offline evaluation figures. They do not change when you check a contract. Your own live results are above.":
     [
-      "These numbers were measured earlier and saved. They are not a check of your contract.",
-      "ये परियोजना के पहले से मापे और सहेजे गए आँकड़े हैं, आपके अनुबंध की ताज़ा जाँच नहीं।",
+      "These numbers were measured earlier and saved. They do not change when you check a contract. Your own live results are above.",
+      "ये परियोजना के पहले से मापे और सहेजे गए आँकड़े हैं। अनुबंध जाँचने पर ये नहीं बदलते। आपके अपने लाइव नतीजे ऊपर हैं।",
     ],
   RESEARCH: ["=", "शोध"],
   "Unfair-ToS · TF-IDF": ["=", "Unfair-ToS · TF-IDF"],
@@ -707,4 +697,10 @@ export const MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
     "एक कॉलेज शोध-परियोजना, जो अनुबंध के मूल शब्दों पर टिके स्पष्टीकरणों पर केंद्रित है।",
   ],
   "Research prototype": ["=", "शोध प्रोटोटाइप"],
+};
+
+/** Everything the app says in Simple English and Hindi: the main screens plus the two research pages (messages-research.ts). */
+export const MESSAGES: Record<string, readonly [simple: string, hi: string]> = {
+  ...BASE_MESSAGES,
+  ...RESEARCH_MESSAGES,
 };
