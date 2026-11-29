@@ -1,0 +1,7 @@
+# USD per MILLION tokens, keyed by exact model string. Fill these from your provider's price page;
+# they are deliberately empty so the cost ledger never reports an invented number.
+# Local open-weights models need no entry (they are costed in GPU-seconds).
+#
+# claude-haiku-5-5:
+#   input: 0.0
+#   output: 0.0

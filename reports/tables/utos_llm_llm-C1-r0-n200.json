@@ -1,0 +1,284 @@
+{
+ "run_id": "llm-C1-r0-n200-utos",
+ "condition": "C1",
+ "run_idx": 0,
+ "n": 200,
+ "split": "test",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "k_demos": 0,
+ "backend": "local",
+ "metrics": {
+  "macro_f1": 0.0,
+  "micro_f1_8": 0.0,
+  "micro_f1_empty": 0.8877805486284289,
+  "macro_f1_empty": 0.10464432686654908,
+  "macro_auprc": 0.01916666666666667,
+  "per_label": [
+   {
+    "label": "Limitation of liability",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 3,
+    "auprc": 0.015,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     0.004821763602251407,
+     0.03351420705140199
+    ]
+   },
+   {
+    "label": "Unilateral termination",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 10,
+    "auprc": 0.05,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     0.02115901455767077,
+     0.08480446927374297
+    ]
+   },
+   {
+    "label": "Unilateral change",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5,
+    "auprc": 0.025,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     0.005135746008247859,
+     0.0452392050751495
+    ]
+   },
+   {
+    "label": "Content removal",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 1,
+    "auprc": 0.005,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     0.004575688073394496,
+     0.020230220991642314
+    ]
+   },
+   {
+    "label": "Contract by using",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 2,
+    "auprc": 0.01,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     0.004582443131833606,
+     0.026542277825711783
+    ]
+   },
+   {
+    "label": "Choice of law",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 2,
+    "auprc": 0.01,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     0.004608294930875576,
+     0.025224642095644217
+    ]
+   },
+   {
+    "label": "Jurisdiction",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0,
+    "auprc": null,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     null,
+     null
+    ]
+   },
+   {
+    "label": "Arbitration",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0,
+    "auprc": null,
+    "f1_ci": [
+     0.0,
+     0.0
+    ],
+    "auprc_ci": [
+     null,
+     null
+    ]
+   }
+  ],
+  "n": 200,
+  "n_flagged": 0,
+  "ci": {
+   "macro_f1": [
+    0.0,
+    0.0
+   ],
+   "micro_f1_8": [
+    0.0,
+    0.0
+   ],
+   "micro_f1_empty": [
+    0.8429522797842784,
+    0.9298703212496315
+   ],
+   "macro_auprc": [
+    0.013912764515035592,
+    0.031582512315270934
+   ]
+  },
+  "ece": 0.014375,
+  "reliability": [
+   {
+    "bin": 0,
+    "lo": 0.0,
+    "hi": 0.1,
+    "n": 1600,
+    "conf": 0.0,
+    "acc": 0.014375
+   },
+   {
+    "bin": 1,
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 2,
+    "lo": 0.2,
+    "hi": 0.30000000000000004,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 3,
+    "lo": 0.30000000000000004,
+    "hi": 0.4,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 4,
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 5,
+    "lo": 0.5,
+    "hi": 0.6000000000000001,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 6,
+    "lo": 0.6000000000000001,
+    "hi": 0.7000000000000001,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 7,
+    "lo": 0.7000000000000001,
+    "hi": 0.8,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 8,
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "bin": 9,
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   }
+  ]
+ },
+ "ledger": {
+  "n_findings": 0,
+  "over_budget": 0,
+  "parse_fail": 0,
+  "verify_dropped": 0,
+  "tokens_in": 113406,
+  "tokens_out": 600,
+  "wall_s": 376.0962641239166,
+  "calls": 200,
+  "grounding": {
+   "n": 0,
+   "exact": 0.0,
+   "normalised": 0.0,
+   "fuzzy": 0.0,
+   "failed": 0.0,
+   "repair_rate": 0.0,
+   "failure_rate": 0.0
+  },
+  "tokens_per_unit": {
+   "in": 567.03,
+   "out": 3.0
+  },
+  "seconds_per_1k_units": 1880.4813206195831,
+  "usd": null,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct"
+ },
+ "parse_failure_rate": 0.0,
+ "cache": {
+  "hits": 0,
+  "misses": 200
+ },
+ "wall_seconds_this_process": 384.2,
+ "note": "LLM confidence is verbalised, not a calibrated probability; ties at 0 make AUPRC a step function. Run with the JSON prefill: Qwen2.5-1.5B answered {\"findings\": [{}]} for every clause (see llm_prefill_probe.json).",
+ "json_prefill": true
+}

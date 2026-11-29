@@ -1,0 +1,33 @@
+{
+ "run_id": "tfidf-utos",
+ "git_sha": "7cd721978ed0009d2cdc71a885e3ada63cc6f037",
+ "config": {
+  "system": "tfidf",
+  "dataset": "unfair_tos"
+ },
+ "libs": {
+  "torch": "2.5.1",
+  "transformers": "4.46.3",
+  "scikit-learn": "1.5.2",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "pandas": "2.2.3",
+  "rapidfuzz": "3.14.6",
+  "spacy": "3.8.18",
+  "textstat": "0.7.13",
+  "tokenizers": "0.20.3",
+  "python": "3.11.18"
+ },
+ "model_version": null,
+ "seeds": {
+  "python": 42,
+  "numpy": 42
+ },
+ "started": "2026-11-29T17:09:32",
+ "metrics": {
+  "macro_f1": 0.7726098705281019,
+  "micro_f1_8": 0.7479674796747967,
+  "micro_f1_empty": 0.9519704433497537
+ },
+ "wall_clock_s": 18.7
+}

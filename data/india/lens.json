@@ -1,0 +1,143 @@
+{
+  "version": "0.1",
+  "reviewed_by": null,
+  "disclaimer": "Review pointers, not legal advice and not statements about whether any clause is enforceable. Entries marked 'to verify' were written from general knowledge and MUST be checked against the primary text (India Code / Gazette / the judgment) by you or a lawyer before being relied on or cited.",
+  "groups": {
+    "consumer": "consumers dealing with a trader or service provider",
+    "employee": "employees / contractors",
+    "b2b": "businesses dealing with each other",
+    "government": "contracts with the Union, a State or a public authority"
+  },
+  "entries": [
+    {
+      "id": "ica-27",
+      "labels": ["Non-Compete", "Exclusivity", "Competitive Restriction Exception", "No-Solicit Of Customers", "No-Solicit Of Employees"],
+      "title": "Restraint of trade",
+      "statute": "Indian Contract Act, 1872",
+      "section": "s.27",
+      "gist": "An agreement that restrains a person from exercising a lawful profession, trade or business is void to that extent. Restraints that operate during the contract (for example while employed) are generally treated differently from restraints that apply after it ends.",
+      "applies_to": ["employee", "b2b"],
+      "elsewhere": "Some other legal systems test a post-termination restraint for reasonableness instead of treating it as void to that extent.",
+      "check": "Is the restraint during the term, or after it? Read s.27 and its exception on India Code.",
+      "status": "verified-secondary",
+      "source": "https://www.livelaw.in/articles/premature-resignation-in-employment-contracts-and-supreme-court-judgment-vijaya-bank-vs-prashant-narnaware-analysis-302338"
+    },
+    {
+      "id": "ica-74",
+      "labels": ["Liquidated Damages"],
+      "title": "Liquidated damages and penalties",
+      "statute": "Indian Contract Act, 1872",
+      "section": "s.74",
+      "gist": "Indian law does not draw the English-style line between liquidated damages and penalties. Where a sum is named for breach, the court awards reasonable compensation up to that amount; the clause is not automatically void.",
+      "applies_to": ["b2b", "employee", "consumer", "government"],
+      "elsewhere": "Some systems separate genuine pre-estimates of loss from penalties and give effect only to the former; in India the question is what reasonable compensation is.",
+      "check": "Is the stated sum a ceiling on compensation? Is it proportionate to the likely loss?",
+      "status": "verified-secondary",
+      "source": "https://www.livelaw.in/amp/columns/indian-contract-act-section-74-liquidated-damages-penalty-specific-relief-act-201203"
+    },
+    {
+      "id": "cpa-2-46",
+      "labels": ["Unilateral change", "Unilateral termination", "Limitation of liability", "Content removal", "Contract by using"],
+      "title": "Unfair contract (consumer)",
+      "statute": "Consumer Protection Act, 2019",
+      "section": "s.2(46); ss.49(2), 59(2)",
+      "gist": "The Act defines an 'unfair contract' as one between a trader or service provider and a consumer whose terms cause a significant change in the consumer's rights, and lets the State and National Consumer Commissions declare such terms null and void. In force since 20 July 2020.",
+      "applies_to": ["consumer"],
+      "elsewhere": "Rules of this kind protect consumers specifically; the same wording between two businesses is not tested under this Act.",
+      "check": "Is the other party a 'consumer'? Read the full list in s.2(46) (for example penalties and unreasonable charges) on India Code.",
+      "status": "verified-definition",
+      "source": "https://taxguru.in/corporate-law/power-declare-terms-contract-null-void-under-consumer-protection-act-2019.html"
+    },
+    {
+      "id": "cpa-forum",
+      "labels": ["Jurisdiction", "Arbitration", "Choice of law"],
+      "title": "Where a consumer can bring a complaint",
+      "statute": "Consumer Protection Act, 2019",
+      "section": "check ss.34 and 47 (pecuniary and territorial jurisdiction)",
+      "gist": "The Act has its own rules on where a consumer may file a complaint, and consumer remedies have been treated as additional to other forums. A clause that pushes a consumer to a distant court or to arbitration should be read against these provisions.",
+      "applies_to": ["consumer"],
+      "elsewhere": "Forum and arbitration clauses are commonly honoured as written between businesses.",
+      "check": "Does the clause restrict where a consumer may file? Check current case law on arbitration clauses in consumer contracts.",
+      "status": "to-verify",
+      "source": null
+    },
+    {
+      "id": "arb-act",
+      "labels": ["Arbitration"],
+      "title": "Arbitration clauses",
+      "statute": "Arbitration and Conciliation Act, 1996",
+      "section": "check Part I and the provisions on appointment",
+      "gist": "Governs arbitration in India. Points worth reading in any clause: the seat, who appoints the arbitrator, and whether one party controls the appointment.",
+      "applies_to": ["b2b", "government", "consumer"],
+      "elsewhere": "Institutional rules and seats outside India raise different questions about court supervision.",
+      "check": "Seat? Appointment procedure? Is one side choosing the arbitrator?",
+      "status": "to-verify",
+      "source": null
+    },
+    {
+      "id": "ica-28",
+      "labels": ["Jurisdiction", "Choice of law"],
+      "title": "Agreements restricting legal proceedings",
+      "statute": "Indian Contract Act, 1872",
+      "section": "s.28",
+      "gist": "An agreement that absolutely restricts a party from enforcing rights through ordinary legal proceedings is void to that extent. Courts have treated a clause choosing one among several courts that already have jurisdiction differently from a clause that ousts every court.",
+      "applies_to": ["b2b", "consumer", "employee", "government"],
+      "elsewhere": "Choice-of-forum clauses are often more freely honoured in other systems.",
+      "check": "Does the named court already have jurisdiction over the dispute? Does the clause exclude every court?",
+      "status": "to-verify",
+      "source": null
+    },
+    {
+      "id": "copyright-19",
+      "labels": ["Ip Ownership Assignment"],
+      "title": "Assignment of copyright",
+      "statute": "Copyright Act, 1957",
+      "section": "s.19 (and s.17 on first ownership)",
+      "gist": "An assignment of copyright must be in writing and should identify the work, the rights, the duration and the territory; default rules apply where duration or territory are not stated.",
+      "applies_to": ["employee", "b2b"],
+      "elsewhere": "'In perpetuity, worldwide' assignments are common elsewhere; Indian law has default limits when the contract is silent.",
+      "check": "Does the clause state duration and territory? Check the defaults in s.19.",
+      "status": "to-verify",
+      "source": null
+    },
+    {
+      "id": "dpdp-2023",
+      "labels": ["Contract by using", "Unilateral change"],
+      "title": "Consent to data processing",
+      "statute": "Digital Personal Data Protection Act, 2023",
+      "section": "check the consent and notice provisions (s.6 and related)",
+      "gist": "Consent to processing personal data is expected to be free, specific, informed and given by a clear affirmative action, with a notice describing the purpose. Accepting terms merely by using a service, or changing them silently, should be read against this.",
+      "applies_to": ["consumer"],
+      "elsewhere": "Comparable consent rules exist in some other jurisdictions with different wording and scope.",
+      "check": "Is there a clear affirmative step? Does a notice say what data is used and why?",
+      "status": "to-verify",
+      "source": null
+    },
+    {
+      "id": "stamp",
+      "labels": [],
+      "title": "Stamp duty",
+      "statute": "Indian Stamp Act, 1899 and State stamp laws",
+      "section": "varies by State",
+      "gist": "Agreements in India are generally subject to stamp duty under central or State law, which affects whether a document can be relied on in proceedings until duty and any penalty are paid.",
+      "applies_to": ["b2b", "consumer", "employee", "government"],
+      "elsewhere": "Stamp duty on private agreements is not a feature of every legal system.",
+      "check": "Is the agreement stamped as required in the relevant State?",
+      "status": "to-verify",
+      "source": null
+    },
+    {
+      "id": "art-299",
+      "labels": [],
+      "title": "Government contracts",
+      "statute": "Constitution of India",
+      "section": "Art. 299",
+      "gist": "Contracts made on behalf of the Union or a State must be expressed in the name of the President or the Governor and executed by authorised persons; this affects government and public-authority agreements.",
+      "applies_to": ["government"],
+      "elsewhere": "Private-sector contracts have no equivalent formality.",
+      "check": "Is the agreement with a public authority? Check who executes it and in whose name.",
+      "status": "to-verify",
+      "source": null
+    }
+  ]
+}

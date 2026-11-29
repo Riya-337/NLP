@@ -1,0 +1,1831 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "subset_n": 200,
+ "conditions": {
+  "with_json_prefill": {
+   "answered": 200,
+   "distinct_answers": 1,
+   "most_common_answer": [
+    "{\"findings\": [{}]}",
+    200
+   ],
+   "clauses_with_any_flag": 0,
+   "gold_positive_clauses": 22,
+   "exact_label_match": 178,
+   "quotes_found_verbatim": "0/0",
+   "rows": [
+    {
+     "test_index": 3,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 7,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 12,
+     "gold": [
+      "Contract by using"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 23,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 25,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 31,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 41,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 48,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 57,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 73,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 75,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 77,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 79,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 88,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 106,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 108,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 116,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 120,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 122,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 126,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 128,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 131,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 139,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 163,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 180,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 182,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 190,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 198,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 209,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 228,
+     "gold": [
+      "Unilateral termination",
+      "Content removal"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 238,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 248,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 252,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 292,
+     "gold": [
+      "Unilateral change"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 303,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 304,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 307,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 340,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 351,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 361,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 362,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 374,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 379,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 380,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 395,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 396,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 433,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 434,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 444,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 458,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 459,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 477,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 479,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 491,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 505,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 509,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 532,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 546,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 554,
+     "gold": [
+      "Limitation of liability"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 555,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 559,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 564,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 567,
+     "gold": [
+      "Choice of law"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 572,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 576,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 583,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 586,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 589,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 604,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 611,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 616,
+     "gold": [
+      "Unilateral change"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 618,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 625,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 636,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 639,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 653,
+     "gold": [
+      "Unilateral change"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 660,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 662,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 672,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 683,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 684,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 695,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 715,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 719,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 720,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 736,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 753,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 764,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 774,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 775,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 778,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 781,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 789,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 794,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 798,
+     "gold": [
+      "Unilateral change"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 828,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 832,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 851,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 853,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 862,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 870,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 871,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 887,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 890,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 896,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 897,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 900,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 920,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 936,
+     "gold": [
+      "Limitation of liability"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 941,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 944,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 954,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 955,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 959,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 968,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 974,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 984,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1001,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1004,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1011,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1017,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1034,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1038,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1048,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1062,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1064,
+     "gold": [
+      "Unilateral change"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1065,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1072,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1073,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1074,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1098,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1113,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1124,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1137,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1152,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1156,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1159,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1165,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1169,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1170,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1176,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1183,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1184,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1187,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1188,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1197,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1212,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1217,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1228,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1233,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1237,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1243,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1247,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1254,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1288,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1295,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1307,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1309,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1319,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1321,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1322,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1326,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1334,
+     "gold": [
+      "Limitation of liability"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1362,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1371,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1377,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1380,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1387,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1392,
+     "gold": [
+      "Unilateral termination"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1428,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1434,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1438,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1450,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1453,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1456,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1462,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1473,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1474,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1475,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1484,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1485,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1498,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1511,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1524,
+     "gold": [
+      "Choice of law"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1530,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1535,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1537,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1538,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1539,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1540,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1544,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1547,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1548,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1555,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1559,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1566,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1570,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1591,
+     "gold": [
+      "Contract by using"
+     ],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1592,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    },
+    {
+     "test_index": 1596,
+     "gold": [],
+     "predicted": [],
+     "parsed": true,
+     "quotes_exact": [],
+     "raw_answer": "{\"findings\": [{}]}"
+    }
+   ]
+  },
+  "without_prefill": {
+   "answered": 10,
+   "distinct_answers": 10,
+   "most_common_answer": [
+    "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"These terms govern your access to and use of the site, services and collective content (defined below), and constitute a binding legal agreement between you and academia.edu.\",\n      \"quote_start_hint\": 23,\n",
+    1
+   ],
+   "clauses_with_any_flag": 10,
+   "gold_positive_clauses": 1,
+   "exact_label_match": 1,
+   "quotes_found_verbatim": "5/10",
+   "rows": [
+    {
+     "test_index": 3,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      false
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"These terms govern your access to and use of the site, services and collective content (defined below), and constitute a binding legal agreement between you and academia.edu.\",\n      \"quote_start_hint\": 23,\n"
+    },
+    {
+     "test_index": 7,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      true
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"a person who completes academia.edu 's account registration process\",\n      \"quote_start_hint\": 23,\n      \"risk_level\": \"high\",\n      \"explanation\": \"The use of the term 'member' implies that users are bound"
+    },
+    {
+     "test_index": 12,
+     "gold": [
+      "Contract by using"
+     ],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      true
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"by accessing or using the site or services or by downloading or posting any content from or on the site or through the services\",\n      \"quote_start_hint\": 23,\n      \"risk_level\": \"high\",\n      \"explanation\""
+    },
+    {
+     "test_index": 23,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      false
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"in order to access certain features of the site and services and to post any member content on the site or through the services you must register to create an account ( `` account '' ) and become a member.\","
+    },
+    {
+     "test_index": 25,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      false
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"we will extract the personal information you have provided to the sns ( such as your `` real '' name , email address and other information you make publicly available via the sns ) from the account you have "
+    },
+    {
+     "test_index": 31,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      false
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"you are responsible for safeguarding your password.\",\n      \"quote_start_hint\": 7,\n      \"risk_level\": \"high\",\n      \"explanation\": \"The use of 'responsible' implies a contractual obligation, suggesting user"
+    },
+    {
+     "test_index": 41,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      true
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"as part of our order processing procedures\",\n      \"quote_start_hint\": 8,\n      \"risk_level\": \"high\",\n      \"explanation\": \"The use of 'we' implies the user is bound by these procedures upon ordering.\",\n    "
+    },
+    {
+     "test_index": 48,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      true
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"your next payment date is likely to be february 28th\",\n      \"quote_start_hint\": 5,\n      \"risk_level\": \"high\",\n      \"explanation\": \"The use of 'likely' suggests reliance on future events, indicating implic"
+    },
+    {
+     "test_index": 57,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      false
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"you may cancel your subscription at any time.\",\n      \"quote_start_hint\": 5,\n      \"risk_level\": \"high\",\n      \"explanation\": \"The ability to cancel the subscription immediately upon request creates a strong"
+    },
+    {
+     "test_index": 73,
+     "gold": [],
+     "predicted": [
+      "Contract by using"
+     ],
+     "parsed": true,
+     "quotes_exact": [
+      true
+     ],
+     "raw_answer": "```json\n{\n  \"findings\": [\n    {\n      \"label\": \"Contract by using\",\n      \"verbatim_quote\": \"subject to your compliance with the terms and conditions of these terms\",\n      \"quote_start_hint\": 23,\n      \"risk_level\": \"high\",\n      \"explanation\": \"The user is bound by the terms merely by using or acc"
+    }
+   ]
+  }
+ },
+ "positive_probe_6": {
+  "with_json_prefill": "6/6 answered {\"findings\": [{}]} (no finding)",
+  "without_prefill": [
+   {
+    "gold": "Arbitration",
+    "first_label": "Arbitration"
+   },
+   {
+    "gold": "Contract by using",
+    "first_label": "Contract by using"
+   },
+   {
+    "gold": "Unilateral change",
+    "first_label": "Contract by using"
+   },
+   {
+    "gold": "Contract by using",
+    "first_label": "Contract by using"
+   },
+   {
+    "gold": "Unilateral termination",
+    "first_label": "Contract by using"
+   },
+   {
+    "gold": "Unilateral termination",
+    "first_label": "Unilateral termination"
+   }
+  ],
+  "without_prefill_correct_first_label": "4/6"
+ }
+}

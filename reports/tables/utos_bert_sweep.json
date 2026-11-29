@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "loss": "bce_pw",
+   "lr": 2e-05,
+   "best_dev_macro_f1": 0.7954967543022187,
+   "best_epoch": 10,
+   "test_macro_f1": 0.7696658079187839
+  },
+  {
+   "loss": "bce_pw",
+   "lr": 3e-05,
+   "best_dev_macro_f1": 0.8057567935134713,
+   "best_epoch": 10,
+   "test_macro_f1": 0.8029278019022601
+  },
+  {
+   "loss": "bce_pw",
+   "lr": 5e-05,
+   "best_dev_macro_f1": 0.7961738778142055,
+   "best_epoch": 5,
+   "test_macro_f1": 0.75551107783062
+  },
+  {
+   "loss": "focal",
+   "lr": 2e-05,
+   "best_dev_macro_f1": 0.8094916063182317,
+   "best_epoch": 5,
+   "test_macro_f1": 0.7773395900499687
+  },
+  {
+   "loss": "focal",
+   "lr": 3e-05,
+   "best_dev_macro_f1": 0.8127980990617188,
+   "best_epoch": 9,
+   "test_macro_f1": 0.7729846542346541
+  },
+  {
+   "loss": "focal",
+   "lr": 5e-05,
+   "best_dev_macro_f1": 0.8079191336615231,
+   "best_epoch": 5,
+   "test_macro_f1": 0.7688208937240126
+  }
+ ],
+ "selected": {
+  "loss": "focal",
+  "lr": 3e-05,
+  "best_dev_macro_f1": 0.8127980990617188,
+  "best_epoch": 9,
+  "test_macro_f1": 0.7729846542346541
+ },
+ "criterion": "best dev macro-F1 (tuned thresholds), seed 42, legalbert"
+}
