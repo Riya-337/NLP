@@ -47,3 +47,6 @@ frontend/.nitro
 
 # a virtual environment that is a symlink (".venv/" with a slash does not match a symlink)
 .venv
+
+# the submission documents carry names and USNs: never commit them
+submission/
